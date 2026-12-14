@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ICSC Pocket — Kas & Kantong Digital Tim ICSC</title>
+  <title>ICSC Pocket V1.2.0 — Kas & Kantong Digital Tim ICSC</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Plus Jakarta Sans -->
@@ -91,7 +91,7 @@
             <span class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight">ICSC Pocket</span>
             <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-              Open Ledger
+              Open Ledger · PIN
             </span>
           </div>
           <p class="text-[11px] text-slate-500 hidden sm:block">Kas &amp; Kantong Digital Departemen ICSC</p>
@@ -148,7 +148,7 @@
   <!-- ========================================================= -->
   <!-- MAIN CONTENT AREA                                         -->
   <!-- ========================================================= -->
-  <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-3 flex items-center justify-between gap-2"><span id="api-status" role="status" class="text-xs font-semibold text-emerald-800">Memuat...</span><button id="api-refresh" onclick="loadRemote()" class="hidden text-xs font-bold text-emerald-700 underline">Muat ulang data</button></div>
+  <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-3 flex items-center justify-between gap-2"><span id="api-status" role="status" class="text-xs font-semibold text-emerald-800">Memuat...</span><div class="flex flex-wrap justify-end items-center gap-3"><button id="pin-change-btn" type="button" onclick="changeTreasurerPIN()" class="hidden text-xs font-bold text-emerald-700 underline">Ganti PIN</button><button id="api-refresh" onclick="loadRemote()" class="hidden text-xs font-bold text-emerald-700 underline">Muat ulang data</button></div></div>
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 pb-safe">
 
     <!-- ======================================================= -->
@@ -662,7 +662,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="trx-amount" class="block text-xs font-bold text-slate-700 mb-1">Nominal (Rp) <span class="text-rose-500">*</span></label>
-            <input type="text" id="trx-amount" inputmode="numeric" oninput="handleCurrencyInput(this)" placeholder="Contoh: 50.000 atau 100.000" required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-base font-extrabold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-600" />
+            <input type="text" id="trx-amount" inputmode="numeric" oninput="handleCurrencyInput(this); updateTransactionAllocationPreview()" placeholder="Contoh: 50.000 atau 100.000" required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-base font-extrabold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-600" />
           </div>
           <div>
             <label for="trx-date" class="block text-xs font-bold text-slate-700 mb-1">Tanggal Transaksi <span class="text-rose-500">*</span></label>
@@ -673,8 +673,8 @@
         <!-- Kantong & Kategori -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="trx-pocket" class="block text-xs font-bold text-slate-700 mb-1">Keperluan / Alokasi Kantong</label>
-            <select id="trx-pocket" data-searchable="true" data-search-placeholder="Cari kantong..." class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:border-emerald-600"></select>
+            <label for="trx-pocket" class="block text-xs font-bold text-slate-700 mb-1"><span id="trx-pocket-label">Sumber alokasi pengeluaran</span> <span class="text-rose-500">*</span></label>
+            <select id="trx-pocket" onchange="updateTransactionAllocationPreview()" data-searchable="true" data-search-placeholder="Cari kantong..." class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:border-emerald-600"></select>
           </div>
           <div>
             <label for="trx-category" class="block text-xs font-bold text-slate-700 mb-1">Kategori</label>
@@ -693,7 +693,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="trx-method" class="block text-xs font-bold text-slate-700 mb-1">Metode Pembayaran</label>
-            <select id="trx-method" data-searchable="true" data-search-placeholder="Cari metode..." class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:border-emerald-600">
+            <select id="trx-method" onchange="updateTransactionAllocationPreview()" data-searchable="true" data-search-placeholder="Cari metode..." class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:border-emerald-600">
               <option value="Transfer">Transfer Rekening BCA</option>
               <option value="Tunai">Tunai Laci Kas</option>
             </select>
@@ -704,6 +704,7 @@
           </div>
         </div>
 
+        <div id="trx-allocation-preview" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3 space-y-1 text-xs text-slate-700" aria-live="polite"></div>
         <!-- Deskripsi -->
         <div>
           <label for="trx-desc" class="block text-xs font-bold text-slate-700 mb-1">Keterangan Transaksi <span class="text-rose-500">*</span></label>
@@ -1108,8 +1109,21 @@
   <!-- ========================================================= -->
   <!-- JAVASCRIPT APPLICATION STATE & LOGIC                      -->
   <!-- ========================================================= -->
-  <script>
+  <dialog id="pin-dialog" aria-labelledby="pin-title" class="fixed inset-0 m-auto w-[min(92vw,360px)] max-h-[90vh] overflow-y-auto rounded-3xl border border-stone-200 p-0 bg-white text-slate-900 shadow-2xl backdrop:bg-slate-900/60">
+  <form id="pin-form" class="p-5 space-y-4" autocomplete="off">
+    <div class="flex items-center gap-3"><span class="bg-emerald-50 text-emerald-700 rounded-xl p-3"><i data-lucide="shield-check" class="w-5 h-5"></i></span><div><h2 id="pin-title" class="font-extrabold text-base">Otorisasi Bendahara</h2><p class="text-xs text-slate-500">PIN diperlukan setiap perubahan.</p></div></div>
+    <div id="pin-summary" class="bg-stone-50 rounded-xl p-3 text-sm font-bold whitespace-pre-line break-words"></div>
+    <label class="block text-xs font-bold text-slate-700" for="pin-input">PIN bendahara (6 digit)</label>
+    <input id="pin-input" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="off" class="w-full rounded-xl border border-stone-300 p-3 text-center tracking-[0.45em] text-xl focus:outline-emerald-700" />
+    <div id="pin-keypad" class="grid grid-cols-3 gap-2"></div>
+    <div id="pin-new-fields" class="hidden space-y-2"><label class="block text-xs font-bold" for="pin-new">PIN baru</label><input id="pin-new" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off" class="w-full rounded-xl border border-stone-300 p-3"/><label class="block text-xs font-bold" for="pin-confirm">Ulangi PIN baru</label><input id="pin-confirm" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off" class="w-full rounded-xl border border-stone-300 p-3"/></div>
+    <p id="pin-message" role="alert" class="text-xs text-rose-700"></p>
+    <div class="flex gap-2"><button id="pin-cancel" type="button" class="flex-1 rounded-xl border border-stone-200 p-3 text-xs font-bold">Batal</button><button type="submit" class="flex-1 rounded-xl bg-emerald-700 p-3 text-xs font-bold text-white">Otorisasi</button></div>
+  </form>
+</dialog>
+<script>
     const API_URL = "https://script.google.com/macros/s/AKfycbyM7hNuDe-vhLq_pqMK7z3UFX7MX87_40zX0ZKotMS74miCk8g1-xzO7GA_K3lENpg1/exec";
+    const PIN_PROTOCOL = "TREASURER_PIN_V1";
     const STORAGE_KEY = 'ICSC_POCKET_STATE_V3';
     const DEFAULT_DUES_FEE = 50000;
     const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
@@ -1279,7 +1293,7 @@
 
     const REMOTE = API_URL.trim() !== "" && API_URL !== "URL_WEB_APP_APPS_SCRIPT_DISINI";
     let appState = REMOTE ? emptyLedger() : loadState();
-    let revisionToken = null, busy = false, onlineReady = !REMOTE;
+    let revisionToken = null, busy = false, onlineReady = false, pinReady = false;
     let activeTypeFilter = 'ALL';
     let hideBalance = false;
     let migrationDraftDues = [];
@@ -1362,11 +1376,7 @@ function applyLedgerAction(source,action,p,id,today){
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     }
 
-    function resetDemoData() {
-      if(REMOTE) return showToast('Reset demo tidak tersedia pada database online.', 'error');
-      if(!confirm('Reset seluruh data lokal menjadi data contoh?')) return;
-      try { localStorage.removeItem(STORAGE_KEY); appState=loadState(); saveState(appState); refreshAllUI(); showToast('Data demo di-reset.'); } catch(e) {showToast(e.message,'error');}
-    }
+    function resetDemoData() { showToast('Reset tanpa PIN tidak tersedia.','error'); }
 
     // =========================================================
     // FORMATTING HELPERS (INDONESIAN RUPIAH & DD/MM/YYYY)
@@ -1556,7 +1566,8 @@ function applyLedgerAction(source,action,p,id,today){
             </div>
           </div>
 
-          <div class="pt-3 border-t border-stone-100 flex items-center gap-2">
+          <div class="pt-3 border-t border-stone-100 flex flex-wrap items-center gap-2">
+            <button onclick="openTransactionModal('Keluar','${uiId(pkt.id)}')" class="w-full py-2.5 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center justify-center gap-1.5"><i data-lucide="arrow-up-right" class="w-4 h-4"></i> Catat Pengeluaran dari Kantong</button>
             <button onclick="openManageKantongModal('${uiId(pkt.id)}', 'add')" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
               <i data-lucide="plus" class="w-3.5 h-3.5 text-lime-300"></i>
               <span>Tambah Dana</span>
@@ -1860,14 +1871,14 @@ function applyLedgerAction(source,action,p,id,today){
     }
     function updateOpnamePic(){const sel=document.getElementById('opname-pic'),input=document.getElementById('opname-pic-manual'),manual=sel.value==='OTHER';input.classList.toggle('hidden',!manual);input.required=manual;if(!manual)input.value=sel.options[sel.selectedIndex]?.text||'';}
 
-    function openTransactionModal(defaultType = 'Keluar') {
+    function openTransactionModal(defaultType = 'Keluar', preferredPocket = '') {
       syncMemberDropdowns();
 
       const pocketSelect = document.getElementById('trx-pocket');
-      pocketSelect.innerHTML = `<option value="main">💳 Umum / Operasional</option>`;
-      appState.pockets.forEach(p => {
-        pocketSelect.innerHTML += `<option value="${escapeHTML(p.id)}">${escapeHTML(p.emoji)} ${escapeHTML(p.name)}</option>`;
-      });
+      pocketSelect.replaceChildren(new Option('Pilih sumber / tujuan alokasi…',''),new Option('Umum / Operasional','main'));
+      appState.pockets.forEach(p => pocketSelect.add(new Option(`${p.emoji} ${p.name} · ${formatRupiah(p.current)}`,p.id)));
+      pocketSelect.value = defaultType==='Keluar'&&appState.pockets.length ? '' : 'main';
+      if(preferredPocket && Array.from(pocketSelect.options).some(o=>o.value===preferredPocket))pocketSelect.value=preferredPocket;
 
       document.getElementById('trx-date').value = todayID();
       document.getElementById('trx-receipt-file').value='';
@@ -1879,6 +1890,8 @@ function applyLedgerAction(source,action,p,id,today){
       lastAutoGeneratedDesc = '';
       document.getElementById('receipt-file-label').textContent = 'Upload Foto Struk / Bukti Transfer';
       setFormTrxType(defaultType);
+      if(preferredPocket && Array.from(pocketSelect.options).some(o=>o.value===preferredPocket))pocketSelect.value=preferredPocket;
+      updateTransactionAllocationPreview();
       refreshAllSearchableSelects();
 
       const modal = document.getElementById('transaction-modal');
@@ -1912,8 +1925,28 @@ function applyLedgerAction(source,action,p,id,today){
         duesSection.classList.remove('hidden');
         handleDuesSelectionChange();
       }
+      const sel=document.getElementById('trx-pocket');
+      document.getElementById('trx-pocket-label').textContent=type==='Keluar'?'Sumber alokasi pengeluaran':'Tujuan alokasi pemasukan';
+      if(type==='Masuk'&&!sel.value)sel.value='main';
+      if(type==='Keluar'&&appState.pockets.length&&sel.value==='main')sel.value='';
       refreshAllSearchableSelects();
+      updateTransactionAllocationPreview();
       lucide.createIcons();
+    }
+
+    function updateTransactionAllocationPreview(){
+      const el=document.getElementById('trx-allocation-preview');if(!el)return;
+      const type=val('trx-type-input'),amount=amt('trx-amount'),id=val('trx-pocket'),method=val('trx-method'),b=ledgerTotals(appState),p=appState.pockets.find(x=>x.id===id);
+      const physical=method==='Tunai'?b.tunai:b.rekening, expense=type==='Keluar';
+      const used=p?Math.min(p.current,amount):0,excess=expense&&p?amount-used:0;
+      const cashAfter=b.totalSaldo+(expense?-amount:amount),allocationAfter=b.totalKantong+(p?(expense?-used:amount):0);
+      const lines=['Satu kas ICSC: '+formatRupiah(b.totalSaldo),'Saldo '+(method==='Tunai'?'Tunai Laci':'Rekening BCA')+': '+formatRupiah(physical)];
+      if(!id)lines.push('Pilih Umum / Operasional atau salah satu kantong.');
+      else if(p)lines.push('Alokasi '+p.name+': '+formatRupiah(p.current)+(amount?' → '+formatRupiah(expense?p.current-used:p.current+amount):''));
+      else lines.push('Umum / Operasional — alokasi kantong lain tidak berubah.');
+      if(id&&amount){lines.push('Total kas setelah transaksi: '+formatRupiah(cashAfter));if(excess)lines.push('Kelebihan '+formatRupiah(excess)+' dibebankan pada kas umum; kantong lain tidak dipotong.');if(cashAfter-allocationAfter<0)lines.push('Perhatian: alokasi melebihi saldo kas sebesar '+formatRupiah(allocationAfter-cashAfter)+'.');}
+      if(expense&&amount>physical)lines.push('Saldo metode pembayaran tidak mencukupi. Pilih metode yang sesuai.');
+      el.replaceChildren(...lines.map((line,i)=>{const d=document.createElement('p');d.textContent=line;if(i===0)d.className='font-extrabold text-emerald-900';if(line.startsWith('Perhatian:')||line.startsWith('Kelebihan'))d.className='font-bold text-amber-800';if(line.startsWith('Saldo metode'))d.className='font-bold text-rose-700';return d;}));
     }
 
     function handleDuesSelectionChange() {
@@ -1966,6 +1999,8 @@ function applyLedgerAction(source,action,p,id,today){
       e.preventDefault(); if(busy) return;
       const type=val('trx-type-input'), m=val('trx-dues-member'), member=type==='Masuk'&&m!=='NONE'?appState.teamDues[Number(m)]:null;
       const payload={type,date:val('trx-date'),amount:amt('trx-amount'),pocketId:val('trx-pocket'),category:val('trx-category'),method:val('trx-method'),pic:val('trx-pic'),description:val('trx-desc'),duesMember:member?member.name:'',duesMonth:member?Number(val('trx-dues-month')):-1};
+      if(!payload.pocketId)return showToast('Pilih sumber / tujuan alokasi terlebih dahulu.','error');
+      try{applyLedgerAction(appState,'ADD_TRANSACTION',payload,'preview-'+Date.now(),todayID());}catch(err){return showToast(err.message,'error');}
       const file=document.getElementById('trx-receipt-file').files[0];
       if(await mutate('ADD_TRANSACTION',payload,file)) closeTransactionModal();
     }
@@ -2739,29 +2774,29 @@ Mohon transfer ke *BCA Kas ICSC* atau setor tunai ke bendahara ya tim, lalu lang
     function val(id){return document.getElementById(id).value.trim();}
     function amt(id){return parseRupiahInput(val(id));}
     function statusText(text){document.getElementById('api-status').textContent=text;}
-    async function apiCall(action,payload,id){
+    async function apiCall(action,payload,id,pin){
       if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(API_URL.trim()))throw new Error('API_URL harus URL Web App /exec.');
       const isGet=action==='GET_ALL_STATE'; const abort=new AbortController();const timeout=setTimeout(()=>abort.abort(),60000);
-      try{const response=await fetch(API_URL.trim()+(isGet?'?action=GET_ALL_STATE&_='+Date.now():''),{method:isGet?'GET':'POST',redirect:'follow',credentials:'omit',signal:abort.signal,...(isGet?{}:{headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,payload,requestId:id,revision:revisionToken})})});
+      try{const response=await fetch(API_URL.trim()+(isGet?'?action=GET_ALL_STATE&_='+Date.now():''),{method:isGet?'GET':'POST',redirect:'follow',credentials:'omit',signal:abort.signal,...(isGet?{}:{headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,payload,requestId:id,revision:revisionToken,authProtocol:PIN_PROTOCOL,pin})})});
       if(!response.ok)throw new Error('HTTP '+response.status);const result=await response.json();if(!result.ok){const e=new Error(result.error||'API gagal');e.code=result.code;throw e;}return result;
       }finally{clearTimeout(timeout);}
     }
-    async function loadRemote(){if(!REMOTE||busy)return;busy=true;onlineReady=false;statusText('Menghubungkan ke Google Sheets…');try{const r=await apiCall('GET_ALL_STATE');appState=r.state;revisionToken=r.revision;onlineReady=true;document.querySelectorAll('[id$="-modal"]').forEach(m=>{m.classList.add('hidden');m.classList.remove('flex');});refreshAllUI();statusText('Online • Google Sheets • '+new Date().toLocaleTimeString('id-ID'));}catch(e){statusText('Koneksi gagal • perubahan diblokir. Muat ulang data.');showToast(e.message,'error');}finally{busy=false;}}
+    async function loadRemote(){if(!REMOTE||busy)return;busy=true;onlineReady=false;statusText('Menghubungkan ke Google Sheets…');try{const r=await apiCall('GET_ALL_STATE');appState=r.state;revisionToken=r.revision;pinReady=r.security?.protocol===PIN_PROTOCOL&&r.security.configured===true;onlineReady=true;document.getElementById('pin-change-btn').classList.toggle('hidden',!pinReady);document.querySelectorAll('[id$="-modal"]').forEach(m=>{m.classList.add('hidden');m.classList.remove('flex');});refreshAllUI();statusText(pinReady?'Online • Google Sheets • PIN Protected':'Online • hanya baca • PIN belum siap / backend lama');}catch(e){pinReady=false;statusText('Koneksi gagal • perubahan diblokir. Muat ulang data.');showToast(e.message,'error');}finally{busy=false;}}
     function readReceipt(file){return new Promise((resolve,reject)=>{if(file.size>5*1024*1024||!['image/jpeg','image/png','image/webp','image/gif','application/pdf'].includes(file.type))return reject(new Error('Lampiran JPG/PNG/WEBP/GIF/PDF maksimal 5 MB.'));const reader=new FileReader();reader.onerror=()=>reject(new Error('File gagal dibaca.'));reader.onload=()=>resolve({name:file.name,mime:file.type,base64:String(reader.result).split(',')[1]});reader.readAsDataURL(file);});}
     let savingInert=[],savingFocus=null;
     function setSavingUI(active,message){const layer=document.getElementById('saving-overlay');if(active){if(layer.classList.contains('hidden')){savingFocus=document.activeElement;savingInert=Array.from(document.body.children).filter(el=>el!==layer&&el.id!=='toast-container'&&el.tagName!=='SCRIPT'&&el.tagName!=='DATALIST').map(el=>[el,el.inert]);savingInert.forEach(([el])=>el.inert=true);layer.classList.remove('hidden');layer.classList.add('flex');layer.focus();}document.getElementById('saving-message').textContent=message||'Sedang mengirim perubahan ke database. Jangan tutup halaman.';}else{layer.classList.add('hidden');layer.classList.remove('flex');savingInert.forEach(([el,prior])=>el.inert=prior);savingInert=[];if(savingFocus&&savingFocus.isConnected)savingFocus.focus();savingFocus=null;}}
     window.addEventListener('beforeunload',e=>{if(busy&& !document.getElementById('saving-overlay').classList.contains('hidden')){e.preventDefault();e.returnValue='';}});
-    async function mutate(action,payload,file){if(busy||!onlineReady){showToast('Data belum siap atau sedang menyimpan.','error');return false;}busy=true;let sent=false;const id=globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);statusText('Menyimpan…');setSavingUI(true,file?'Menyiapkan lampiran bukti…':'Memproses perubahan…');
-      try{await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));if(file){const r=await readReceipt(file);if(REMOTE)payload.receipt=r;else{payload.receiptFile=r.name;payload.receiptUrl='data:'+r.mime+';base64,'+r.base64;}}
-        setSavingUI(true,REMOTE?'Mengirim data dan menunggu konfirmasi Google Sheets…':'Menyimpan data di browser…');
-        if(REMOTE){sent=true;const r=await apiCall(action,payload,id);appState=r.state;revisionToken=r.revision;}
-        else{const next=applyLedgerAction(appState,action,payload,id,todayID());saveState(next);appState=next;}
-        refreshAllUI();statusText(REMOTE?'Online • Google Sheets • tersimpan':'Mode lokal • data tersimpan di browser');showToast('Data berhasil disimpan.');return true;
-      }catch(e){if(REMOTE&&sent&&e.code!=='ERROR'){onlineReady=false;statusText('Status belum terkonfirmasi / data berubah • muat ulang sebelum mengulangi.');}else statusText(REMOTE?'Online • penyimpanan ditolak':'Mode lokal • penyimpanan gagal');showToast(e.message,'error');return false;}finally{busy=false;setSavingUI(false);}}
+    function pinSummary(action,p){const labels={ADD_TRANSACTION:p.type==='Masuk'?'Uang masuk':'Pengeluaran',SAVE_POCKET:'Perubahan kantong',DELETE_POCKET:'Hapus kantong',UPDATE_DUES:'Perubahan anggota / iuran',SAVE_MIGRATION:'Migrasi saldo / iuran',SAVE_OPNAME:'Simpan cash opname',CHANGE_PIN:'Ganti PIN bendahara'};const lines=[labels[action]||action];if(p.amount!==undefined)lines.push('Rp '+Number(p.amount).toLocaleString('id-ID'));if(p.description)lines.push(p.description);if(p.method)lines.push(p.method);if(p.pocketId){const k=appState.pockets.find(x=>x.id===p.pocketId);lines.push((action==='ADD_TRANSACTION'?(p.type==='Keluar'?'Sumber alokasi: ':'Tujuan alokasi: '):'Kantong: ')+(k?k.name:'Umum / Operasional'));if(action==='ADD_TRANSACTION'&&p.type==='Keluar'&&k){const used=Math.min(k.current,p.amount);lines.push('Alokasi terpakai: '+formatRupiah(used));if(p.amount>used)lines.push('Dari kas umum: '+formatRupiah(p.amount-used));}}if(p.name)lines.push(p.name);if(p.pic)lines.push('PIC: '+p.pic);if(action==='SAVE_MIGRATION')lines.push('Periksa saldo dan histori sebelum mengonfirmasi.');return lines.join('\n');}
+    function askTreasurerPIN(action,payload){return new Promise(resolve=>{const dialog=document.getElementById('pin-dialog'),form=document.getElementById('pin-form'),input=document.getElementById('pin-input'),newPin=document.getElementById('pin-new'),confirmPin=document.getElementById('pin-confirm'),message=document.getElementById('pin-message'),changing=action==='CHANGE_PIN';form.reset();message.textContent='';document.getElementById('pin-summary').textContent=pinSummary(action,payload);document.getElementById('pin-new-fields').classList.toggle('hidden',!changing);newPin.required=confirmPin.required=changing;newPin.disabled=confirmPin.disabled=!changing;let result=null;const keypad=document.getElementById('pin-keypad');keypad.replaceChildren();for(const n of ['1','2','3','4','5','6','7','8','9','Clear','0','⌫']){const b=document.createElement('button');b.type='button';b.className='bg-stone-100 hover:bg-emerald-50 rounded-xl p-2 font-bold';b.textContent=n;b.onclick=()=>{input.value=n==='Clear'?'':n==='⌫'?input.value.slice(0,-1):(input.value+n).slice(0,6);};keypad.append(b);}form.onsubmit=e=>{e.preventDefault();if(!/^\d{6}$/.test(input.value)){message.textContent='Masukkan 6 digit PIN.';return;}if(changing&&(!/^\d{6}$/.test(newPin.value)||newPin.value!==confirmPin.value)){message.textContent='PIN baru harus 6 digit dan kedua isian sama.';return;}result={pin:input.value,...(changing?{newPin:newPin.value}:{})};dialog.close();};document.getElementById('pin-cancel').onclick=()=>dialog.close();dialog.onclose=()=>{form.reset();input.value=newPin.value=confirmPin.value='';form.onsubmit=null;dialog.onclose=null;resolve(result);};dialog.showModal();input.focus();});}
+    async function changeTreasurerPIN(){await mutate('CHANGE_PIN',{});}
+    async function mutate(action,payload,file){if(busy||!onlineReady||!REMOTE||!pinReady){showToast('Perubahan diblokir. Koneksi dan PIN backend harus siap.','error');return false;}busy=true;let sent=false,auth=null;const id=globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+      try{auth=await askTreasurerPIN(action,payload);if(!auth)return false;statusText('Menyimpan…');setSavingUI(true,file?'Menyiapkan lampiran bukti…':'Memproses perubahan…');await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));if(file)payload.receipt=await readReceipt(file);if(action==='CHANGE_PIN')payload.newPin=auth.newPin;
+        setSavingUI(true,'Mengirim data dan menunggu konfirmasi Google Sheets…');sent=true;const r=await apiCall(action,payload,id,auth.pin);if(r.security?.protocol!==PIN_PROTOCOL)throw new Error('Backend tidak mendukung otorisasi PIN.');appState=r.state;revisionToken=r.revision;pinReady=r.security.configured===true;refreshAllUI();statusText('Online • Google Sheets • tersimpan • PIN Protected');showToast(action==='CHANGE_PIN'?'PIN berhasil diganti.':'Data berhasil disimpan.');return true;
+      }catch(e){if(sent&&!['ERROR','PIN_REQUIRED','PIN_INVALID','PIN_LOCKED','PIN_NOT_CONFIGURED'].includes(e.code)){onlineReady=false;statusText('Status belum terkonfirmasi / data berubah • muat ulang sebelum mengulangi.');}else{if(e.code==='PIN_NOT_CONFIGURED'){pinReady=false;document.getElementById('pin-change-btn').classList.add('hidden');}statusText('Online • perubahan ditolak');}showToast(e.message,'error');return false;}finally{if(auth){auth.pin='';auth.newPin='';}delete payload.newPin;busy=false;setSavingUI(false);}}
     window.addEventListener('DOMContentLoaded', () => {
       refreshAllUI();
       if(REMOTE){document.getElementById('reset-demo-btn').classList.add('hidden');document.getElementById('api-refresh').classList.remove('hidden');loadRemote();}
-      else statusText('Mode lokal / demo • belum terhubung ke Google Sheets');
+      else {document.getElementById('reset-demo-btn').classList.add('hidden');statusText('Mode lokal • hanya baca • PIN memerlukan backend');}
     });
   </script>
 </body>

@@ -10,8 +10,8 @@
   <meta name="apple-mobile-web-app-title" content="ICSC Pocket">
   <meta name="application-name" content="ICSC Pocket">
   <link rel="manifest" href="./manifest.json">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=155">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=155">
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Plus Jakarta Sans -->
@@ -83,7 +83,76 @@
     @media(max-width:360px){.pin-dots{gap:11px}.icsc-header-actions button{padding-inline:7px}.hero-bank-card button>span{font-size:9px}.pin-key{min-height:46px}}
 
     .pwa-tools{max-width:72rem;box-sizing:border-box;width:100%;margin:10px auto 0;padding:0 16px;display:flex;justify-content:flex-end;gap:8px;align-items:center}.pwa-install{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid #bfdcf6;border-radius:12px;background:white;color:#005ca9;font-family:inherit;font-size:12px;font-weight:700;line-height:1.3;cursor:pointer;min-height:40px}.pwa-install[hidden],.pwa-tools[hidden]{display:none!important}.pwa-install:active{background:#e0f2fe}.pwa-install:focus-visible{outline:2px solid #005ca9;outline-offset:2px}#pwa-dialog{box-sizing:border-box;max-width:min(92vw,420px);width:100%;margin:auto;padding:0;border:1px solid #dbeafe;border-radius:20px;background:white;color:#12365b;box-shadow:0 14px 50px #00376d33}#pwa-dialog::backdrop{background:#0f172a99}#pwa-dialog header{background:#005ca9;color:white;padding:15px 20px;font-weight:800}#pwa-dialog .pwa-content{padding:20px;font-size:14px;line-height:1.65}#pwa-dialog button{width:100%;border:0;border-radius:12px;background:#005ca9;color:white;padding:12px;margin-top:15px;font-weight:700;cursor:pointer}#pwa-dialog ol{list-style:decimal;padding-left:20px}#pwa-dialog p{margin:8px 0}#pwa-dialog img{border-radius:16px;margin:0 auto 10px;display:block}@media(display-mode:standalone){.pwa-tools{display:none!important}}
-  </style>
+
+    /* V1.5.0 Blue Banking: mobile-first visual layer, no financial engine changes. */
+    :root{color-scheme:light;--brand:#005ca9;--navy:#00376d;--ink:#132c46;--muted:#53677b;--line:#dce6f0;--surface:#fff;--canvas:#f3f7fc}
+    *,*::before,*::after{box-sizing:border-box} [hidden]{display:none!important} body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.5} button,summary,input,select,textarea{font-family:inherit} button,summary{touch-action:manipulation} button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #75b8ef;outline-offset:2px} button:disabled{opacity:.48;cursor:not-allowed} .app-header{background:white;padding-top:env(safe-area-inset-top)}
+    .app-header .icsc-header-layout{padding-top:12px;padding-bottom:10px}.app-header .icsc-brand>div:first-child{border-radius:13px}.app-header .icsc-brand>div:nth-child(2)>div>span:first-child{font-size:17px;letter-spacing:-.035em}.app-header .icsc-desktop-nav{background:#f1f6fb;border-color:var(--line);gap:5px}.app-header .desk-nav-btn{min-height:44px}.app-header .desk-nav-btn[aria-current=page]{background:var(--brand);color:white}.app-header .icsc-header-actions button:last-child{background:var(--brand)}
+    .app-status-wrap{padding-top:12px}.app-status{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:#fff}.status-info{display:flex;align-items:flex-start;gap:8px;min-width:0}.status-info>div{min-width:0}.status-info #api-status{display:block;line-height:1.35;font-size:11px;color:var(--navy);overflow-wrap:anywhere}.status-caption{display:block;color:var(--muted);font-size:10px;margin-top:2px}.status-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}#connection-dot{width:8px;height:8px;border-radius:100%;background:#e0a035;flex:none;margin-top:4px}#connection-dot[data-state=online]{background:#16805d}#connection-dot[data-state=loading]{background:#287bc0}#connection-dot[data-state=notice]{background:#c15b22}.status-button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;min-width:40px;padding:0 10px;border:1px solid var(--line);border-radius:11px;color:var(--brand);font-size:12px;font-weight:700;cursor:pointer;background:#f8fbff}.status-button.hidden,.settings-panel button.hidden{display:none!important}.status-button svg{width:18px;height:18px;flex:none}.settings-menu{position:relative}.settings-menu summary{list-style:none}.settings-menu summary::-webkit-details-marker{display:none}.settings-panel{position:absolute;right:0;top:calc(100% + 8px);width:220px;z-index:40;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 38px #153c6026;padding:6px}.settings-panel p{font-size:11px;color:var(--muted);padding:8px 10px}.settings-panel button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 10px;border-radius:10px;color:var(--ink);font-size:13px;text-align:left;font-weight:650}.settings-panel button:hover{background:#edf5fd}.settings-panel svg{width:18px;height:18px;color:var(--brand)}
+    .home-primary{display:flex;flex-direction:column;gap:12px;min-width:0}.hero-bank-card{background:radial-gradient(ellipse at 100% 0%,#238bd0 0%,transparent 53%),linear-gradient(125deg,#00376d,#005ca9 85%);box-shadow:0 8px 20px #00376d20;justify-content:flex-start;min-width:0}.balance-top{gap:6px;align-items:flex-start;flex-wrap:wrap}.balance-main{min-width:0;flex:1 1 180px}.balance-main>div{gap:7px}.balance-top>div:last-child{white-space:nowrap;flex:none}.hero-bank-card #hero-total-saldo{font-size:clamp(25px,4vw,38px);line-height:1.24;letter-spacing:-.045em;overflow-wrap:anywhere;min-width:0}.hero-bank-card #balance-visibility{width:36px;height:36px;min-height:36px!important;flex-shrink:0;display:grid;place-items:center;padding:0;border-radius:100%;background:#ffffff22}.hero-bank-card #balance-visibility svg{width:17px;height:17px}.hero-bank-card .balance-pocket{min-height:0;text-align:left;border:0;background:#ffffff1a;display:block;min-width:0}.hero-bank-card #hero-kas-utama,.hero-bank-card #hero-total-kantong{font-size:clamp(13px,3.6vw,19px);overflow-wrap:anywhere;line-height:1.4}.hero-bank-card .grid>div{min-width:0}.quick-actions{background:white;border:1px solid var(--line);border-radius:20px;padding:12px 8px;gap:4px;box-shadow:0 2px 6px #00376d06}.quick-actions button{min-height:74px;padding:4px 1px;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--brand);border-radius:13px;min-width:0}.quick-actions button>div{height:44px;width:44px;border-radius:50%;background:#e6f2ff;color:var(--brand);display:grid;place-items:center;flex:none}.quick-actions button:nth-child(2)>div{background:#fff0f3;color:#be3150}.quick-actions button:nth-child(3)>div{background:#e5f6ec;color:#16804c}.quick-actions button>div svg{width:21px;height:21px}.quick-actions button>span{color:var(--ink);font-size:11px;font-weight:700;text-align:center;line-height:1.25;overflow-wrap:anywhere}.quick-actions button:hover,.quick-actions button:active{background:#f1f7fd}.home-secondary{min-width:0}.home-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.home-kpis>div{min-width:0;border-color:var(--line)}.flow-card>div:first-child{gap:4px}.flow-card>div:first-child>span:last-child{flex-shrink:0}.flow-card [id^=kpi-kas]{font-size:clamp(16px,3.8vw,22px);overflow-wrap:anywhere;line-height:1.35}.fund-card{grid-column:1/-1;grid-row:1}.fund-card>div:nth-child(2){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}.fund-card>div:nth-child(2)>div{display:flex;flex-direction:column;gap:5px;border-radius:12px;background:#f3f7fc;padding:10px;min-width:0}.fund-card>div:nth-child(2)>div>span:last-child{font-size:16px;overflow-wrap:anywhere}.ledger-card{border-color:var(--line)}.ledger-card>div:first-child{border-radius:24px 24px 0 0}.ledger-filters .filter-tabs{background:#edf3f9;border-radius:13px;padding:4px;gap:4px;min-width:0}.filter-tabs button{min-height:38px;border-radius:10px}.filter-tabs button.bg-slate-900{background:var(--brand)}.filter-inputs{min-width:0}.filter-inputs input,.filter-inputs button{min-height:44px}.filter-inputs>div{min-width:0}.ledger-result{display:flex;justify-content:space-between;align-items:center;padding:8px 16px;background:#f8fbff;border-bottom:1px solid var(--line);font-size:11px;color:var(--muted)}.ledger-result button{color:var(--brand);font-weight:700;min-height:32px}.ledger-mobile-row{width:100%;text-align:left;min-height:76px;gap:8px}.ledger-mobile-row>div:first-child{flex:1;min-width:0}.ledger-mobile-row>div:last-child{max-width:45%;overflow-wrap:anywhere}.ledger-mobile-row>div:first-child>div:last-child>div:first-child{white-space:normal;overflow-wrap:anywhere;font-size:13px}.ledger-mobile-row>div:last-child>div:first-child{font-size:13px}.ledger-mobile-row:hover{background:#f8fbff}
+    .dues-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.dues-search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);padding:0 12px;min-height:44px;border-radius:12px;flex:1 1 210px;background:#fff}.dues-search svg{width:18px;height:18px;color:var(--brand);flex:none}.dues-search input{min-width:0;flex:1;width:100%;font-size:13px;background:transparent;outline:none}.dues-month-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;background:#f3f7fc;border:1px solid var(--line);border-radius:12px;flex:1 1 auto}.dues-month-nav button{display:grid;place-items:center;min-height:42px;min-width:42px;color:var(--brand)}.dues-month-nav strong{font-size:12px;white-space:nowrap;color:var(--navy)}.dues-view-toggle{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);color:var(--brand);font-size:12px;font-weight:750}.dues-table-wrap{border-color:var(--line)}#dues-table:not(.month-only){min-width:950px}#dues-table th,#dues-table td{vertical-align:middle}#dues-table td:first-child,#dues-table th:first-child{max-width:165px;white-space:normal;overflow-wrap:anywhere}#dues-table button{min-height:40px;min-width:48px}#dues-table.month-only th,#dues-table.month-only td{padding-left:8px;padding-right:8px}#dues-table.month-only td:last-child{font-size:11px}.pocket-summary>div{min-width:0;overflow-wrap:anywhere}
+    main section>div, main section>div>div{min-width:0} main section h2{color:var(--ink);letter-spacing:-.02em} form input:not([type=radio]):not([type=checkbox]):not([type=hidden]):not([type=file]):not(.pin-native),form select,form textarea{min-height:44px;max-width:100%} form button[type=submit]{min-height:46px} form label{line-height:1.45} #pin-dialog,#edit-dialog{border-color:var(--line);box-shadow:0 16px 50px #00376d3b}#pin-keypad button{border:1px solid #e4edf6;background:#f5f9fd;border-radius:14px}#pin-keypad button:active{background:#dbeafe}#pin-summary{border:1px solid var(--line);background:#f3f7fc;color:var(--navy)}.pin-entry{min-height:54px}.pin-dots span{width:15px;height:15px}.ss-open-panel{max-width:calc(100vw - 32px)}.ss-options button{min-height:44px}.ss-options button>span{white-space:normal;overflow-wrap:anywhere}.ss-search{min-height:40px}
+    @media(min-width:1024px){.home-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-bank-card{flex:1}.home-primary .quick-actions{flex:none}.home-secondary{gap:12px}.app-header .icsc-header-layout{gap:10px 16px}}
+    @media(max-width:767px){.app-header .icsc-header-layout{padding:9px 16px;min-height:60px}.app-header .icsc-brand>div:first-child{width:37px;height:37px}.app-header .icsc-brand>div:nth-child(2)>div>span:first-child{font-size:16px}.desktop-action-label{display:none}.app-status-wrap{padding-top:9px}.app-status{padding:9px;gap:6px}.status-caption{font-size:10px}.status-actions{gap:5px}.status-button{padding:0 8px;min-width:40px}.pwa-tools{margin-top:8px}.pwa-install{min-height:40px}.home-overview{gap:12px}.home-primary{gap:10px}.hero-bank-card{padding:18px 15px;border-radius:21px}.hero-bank-card .grid{margin-top:14px;padding-top:12px;gap:8px}.hero-bank-card .grid>div,.hero-bank-card .balance-pocket{padding:10px}.quick-actions{padding:9px 5px}.quick-actions button{min-height:70px}.quick-actions button>span{font-size:10px}.home-secondary{gap:12px}.home-kpis>div{padding:12px}.fund-card>div:nth-child(2){gap:7px}.fund-card>div:nth-child(2)>div{padding:8px}.fund-card>div:nth-child(2)>div>span:last-child{font-size:15px}.ledger-filters{gap:8px}.filter-tabs button{flex:1;padding-inline:7px;font-size:11px}.filter-inputs{grid-template-columns:minmax(0,1fr);gap:8px}.ledger-mobile-row{padding:12px 10px}.ledger-mobile-row>div:first-child{gap:8px}.ledger-mobile-row>div:first-child>div:first-child{width:34px;height:34px}.ledger-mobile-row>div:first-child>div:first-child svg{width:18px;height:18px}.ledger-mobile-row>div:last-child{max-width:43%}.pocket-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pocket-summary>div:last-child{grid-column:1/-1}.pocket-summary>div{padding:12px}.pocket-summary>div>div{font-size:16px}#view-iuran>div,#view-kantong>div:first-child,#view-opname>div{padding:15px}.dues-toolbar{gap:6px}.dues-search{flex:1 1 100%}.dues-month-nav{flex:1 1 0}.dues-view-toggle{padding:0 10px}.app-dock{padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 22px #00376d12}.app-dock .mob-nav-btn{min-height:53px;border-radius:13px}.app-dock .mob-nav-btn[aria-current=page]{background:#eaf4ff;color:var(--brand)}.app-dock .mob-nav-btn>span:last-child{font-size:10px;white-space:nowrap}.app-dock>div>div:nth-child(3){margin-top:-9px}.app-dock>div>div:nth-child(3)>button{width:48px;height:48px;border-radius:17px;background:var(--brand);color:#fff}.app-dock #unpaid-dot-badge{right:4px;top:0}.pb-safe{padding-bottom:calc(6.5rem + env(safe-area-inset-bottom))}main{padding-top:14px!important}#pin-dialog,#edit-dialog{width:100%;max-width:460px;margin:auto auto 0;max-height:94dvh;border-radius:24px 24px 0 0}#pin-form{padding-bottom:calc(18px + env(safe-area-inset-bottom))}form input:not([type=radio]):not([type=checkbox]):not([type=hidden]):not([type=file]):not(.pin-native),form select,form textarea,.ss-search{font-size:16px!important}#dues-search,#filter-search{font-size:16px}#pin-keypad button{min-height:53px}}
+    @media(max-width:360px){.quick-actions button>div{width:38px;height:38px}.quick-actions button>span{font-size:10px}.hero-bank-card #hero-total-saldo{font-size:25px}.status-caption{display:none}.dues-month-nav button{min-width:34px}.dues-month-nav strong{font-size:11px}.pin-dots{gap:12px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}.icsc-spinner{animation-duration:2s!important;animation-iteration-count:infinite!important}}
+
+  
+    /* V1.5.1 Transaction Experience (retained) */
+    #transaction-modal .trx-shell{max-width:620px;max-height:94vh;max-height:94dvh;min-height:0;color:var(--ink)}
+    .trx-form{display:flex;flex-direction:column;min-height:0;flex:1;overflow:hidden}
+    .trx-scroll{padding:18px 20px;overflow-y:auto;overscroll-behavior:contain;min-height:0;display:flex;flex-direction:column;gap:14px}
+    .trx-scroll>*,.trx-scroll .grid>div{min-width:0}.trx-scroll label{font-size:12px;font-weight:700;color:var(--ink)}
+    .trx-scroll input:not([type=hidden]):not([type=file]),.trx-scroll select,.trx-scroll .relative>button{min-height:46px;border-radius:12px;border-color:var(--line);font-size:14px}
+    .trx-scroll .ss-label{white-space:normal;overflow-wrap:anywhere;line-height:1.3}.trx-scroll .ss-open-panel{position:relative;top:auto;margin-top:5px;min-width:0;max-width:100%;z-index:10;box-shadow:0 5px 15px #00376d15}
+    #trx-amount{font-size:26px;font-weight:800;color:var(--navy);letter-spacing:-.035em;background:#f3f7fc;padding:10px 12px;min-height:58px}
+    .trx-section-label{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--brand);text-transform:uppercase;padding-top:5px;border-top:1px solid var(--line)}
+    .trx-income-kind{display:grid;gap:8px}.trx-income-kind.hidden{display:none!important}.trx-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.trx-choice-grid button{min-height:44px;padding:8px;border-radius:12px;border:1px solid var(--line);font-size:12px;font-weight:700;line-height:1.3}.trx-choice-grid button[aria-pressed=true]{background:#e6f2ff;border-color:#86b9e8;color:var(--navy)}
+    .trx-preview{display:grid;gap:8px;border-radius:16px;background:#f3f7fc;border:1px solid var(--line);padding:14px;font-size:12px;overflow-wrap:anywhere}.trx-preview-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:8px}.trx-preview-row strong{text-align:right;font-weight:800;min-width:0;overflow-wrap:anywhere}.trx-preview-total{border-top:1px solid #ceddeb;padding-top:10px;margin-top:2px;font-weight:700}.trx-preview-total strong{font-size:18px;color:var(--navy);line-height:1.3}.trx-preview-note{border-radius:10px;padding:9px;background:#fff;color:var(--muted);font-size:11px}.trx-preview-note.warn{background:#fff5db;color:#92400e}.trx-preview-note.error{background:#fff0f3;color:#a61b3d;font-weight:700}
+    .trx-footer{display:flex;flex-shrink:0;gap:10px;padding:12px 20px max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:white;box-shadow:0 -5px 18px #00376d0a}.trx-footer button{min-height:48px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px}.trx-footer button:first-child{flex:0 0 30%}.trx-help{font-size:11px;color:var(--muted);margin-top:5px}.trx-receipt-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:var(--muted)}.trx-receipt-meta button{min-height:44px;color:#a61b3d;font-weight:700}
+    @media(max-width:639px){#transaction-modal .trx-shell{max-height:96vh;max-height:96dvh}.trx-scroll{padding:14px 16px;gap:12px}.trx-scroll input:not([type=hidden]):not([type=file]),.trx-scroll .ss-search{font-size:16px}.trx-footer{padding-left:16px;padding-right:16px}.trx-scroll #trx-amount{font-size:26px}}
+
+
+    /* V1.5.4 Kantong Dana + Member Experience — V1.5.3 baseline */
+    .pk-panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;min-width:0}
+    .pk-hero{background:linear-gradient(125deg,#00376d,#005ca9);color:#fff;border-radius:20px;padding:20px;min-width:0}
+    .pk-hero small,.pk-hero .pk-muted{color:#dbeafe}.pk-hero .pk-bar{background:#ffffff33}.pk-hero .pk-bar span{background:#93c5fd}
+    .pk-bar{height:8px;border-radius:999px;overflow:hidden;background:#e5edf7}.pk-bar span{display:block;height:100%;border-radius:999px;background:#005ca9;transition:width .2s ease}
+    .pk-card{display:flex;flex-direction:column;gap:13px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 3px 12px #00376d09}
+    .pk-card h3,.pk-hero h2,.pk-row-title{overflow-wrap:anywhere}.pk-amount{font-size:clamp(19px,4.8vw,26px);font-weight:800;line-height:1.2;letter-spacing:-.025em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+    .pk-mini{min-width:195px;max-width:250px;text-align:left;border:1px solid var(--line);background:#f3f7fc;border-radius:16px;padding:13px;scroll-snap-align:start;flex-shrink:0}.pk-mini .pk-amount{font-size:18px}
+    .pk-btn{min-height:44px;border-radius:12px;padding:9px 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:12px;font-weight:750;color:#005ca9;background:#e6f2ff;border:1px solid transparent;line-height:1.3;cursor:pointer;text-align:center}.pk-btn.primary{background:#005ca9;color:white}.pk-btn.outline{background:white;border-color:var(--line);color:var(--ink)}.pk-btn.danger{color:#a61b3d;background:#fff0f3}.pk-btn:disabled{opacity:.5;cursor:not-allowed}.pk-btn:focus-visible,.pk-mini:focus-visible{outline:3px solid #0079c8;outline-offset:2px}
+    .pk-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pk-actions button{min-width:0}.pk-actions .pk-wide{grid-column:1/-1}.pk-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pk-toolbar input{flex:1 1 170px;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;background:white;font-size:16px}.pk-filters{display:flex;flex-wrap:wrap;gap:6px}.pk-filters button{min-height:44px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;background:white;color:var(--ink)}.pk-filters button[aria-pressed=true]{background:#005ca9;color:white;border-color:#005ca9}
+    .pk-history-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,auto);gap:10px;border-top:1px solid var(--line);padding:13px 0;align-items:start}.pk-history-row strong{overflow-wrap:anywhere}.pk-history-row .pk-btn{min-height:44px}.pk-history-row p{overflow-wrap:anywhere}.pk-summary-line{display:flex;justify-content:space-between;align-items:start;gap:10px;font-size:12px}.pk-summary-line strong{overflow-wrap:anywhere;text-align:right;min-width:0}.pk-empty{border:1px dashed #bfcede;border-radius:16px;padding:24px;text-align:center;color:#526579;background:#f8fbff;grid-column:1/-1}.pk-note{font-size:12px;line-height:1.5;color:#526579}.pk-warning{background:#fff5db;color:#92400e;border-radius:12px;padding:11px;font-size:12px;line-height:1.45}.pk-warning.hidden{display:none!important}
+    #pk-detail.hidden,#pk-list.hidden{display:none!important}#manage-kantong-modal>div{max-height:94dvh;overflow-y:auto}#manage-kantong-modal .pk-panel{padding:12px;background:#f3f7fc;border-radius:14px}
+    @media(max-width:639px){.pk-panel,.pk-hero{padding:15px}.pk-card{padding:14px}.pk-mini{min-width:178px}.pk-history-row{grid-template-columns:minmax(0,1fr) minmax(0,42%)}.pk-actions{gap:7px}.pk-hero .pk-amount{font-size:25px}}
+
+  
+    /* V1.5.5 Motion system: cosmetic only; no ledger or PIN changes. */
+    :root{--motion-fast:130ms;--motion-normal:220ms;--motion-ease:cubic-bezier(.2,.75,.25,1)}
+    .icsc-brand>div:first-child{box-shadow:0 2px 7px #00376d24;outline:1px solid #d8e9f6;outline-offset:1px}
+    .icsc-brand>div:nth-child(2)>div>span:first-child{font-weight:800;letter-spacing:-.045em}
+    button:not(:disabled),summary{transition:background-color var(--motion-fast) ease,color var(--motion-fast) ease,border-color var(--motion-fast) ease,box-shadow var(--motion-fast) ease,transform var(--motion-fast) var(--motion-ease)}
+    button:not(:disabled):active,summary:active{transform:scale(.975)}
+    .mob-nav-btn[aria-current=page]>span:first-child:not(#unpaid-dot-badge){transition:background-color var(--motion-normal) ease,transform var(--motion-normal) var(--motion-ease);transform:translateY(-2px)}
+    @keyframes icsc-view-in{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+    .motion-view-in{animation:icsc-view-in var(--motion-normal) var(--motion-ease) both}
+    @keyframes icsc-value-in{from{opacity:.62;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+    .motion-value-in{animation:icsc-value-in var(--motion-normal) var(--motion-ease) both}
+    @keyframes icsc-dialog-in{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+    dialog[open]{animation:icsc-dialog-in var(--motion-normal) var(--motion-ease) both}
+    [id$="-modal"]:not(.hidden)>:first-child,#saving-overlay:not(.hidden)>:first-child{animation:icsc-dialog-in var(--motion-normal) var(--motion-ease) both}
+    .pin-dots span{transition:background-color var(--motion-fast) ease,transform var(--motion-fast) var(--motion-ease)}.pin-dots .filled{transform:scale(1.08)}
+    @keyframes icsc-shimmer{0%{background-position:160% 0}100%{background-position:-60% 0}}
+    .motion-skeleton{position:relative;display:block;width:min(100%,14rem);height:1.05em;border-radius:7px;background:linear-gradient(105deg,#e1e9f2 25%,#f6f9fc 45%,#e1e9f2 65%);background-size:220% 100%;animation:icsc-shimmer 1.4s linear infinite}
+    .hero-bank-card .motion-skeleton{background-image:linear-gradient(105deg,#ffffff24 25%,#ffffff60 45%,#ffffff24 65%)}
+    .motion-balance-pending{color:transparent!important;min-height:1.1em;position:relative}.motion-balance-pending .motion-skeleton{position:absolute;inset:0 auto 0 0;margin:auto 0}
+    #toast-container{width:min(380px,calc(100vw - 24px));right:12px;top:calc(72px + env(safe-area-inset-top));gap:8px}
+    .motion-toast{display:flex;align-items:flex-start;gap:10px;background:#fff;color:#132c46;border:1px solid #dce6f0;border-left:4px solid #16805d;padding:12px;border-radius:14px;box-shadow:0 6px 22px #132c4620;font-size:12px;line-height:1.5;pointer-events:auto;animation:icsc-dialog-in var(--motion-normal) var(--motion-ease) both}
+    .motion-toast[data-type="error"]{border-left-color:#be3150}.motion-toast .toast-symbol{color:#16805d;flex:none;margin-top:2px}.motion-toast[data-type="error"] .toast-symbol{color:#be3150}.motion-toast .toast-copy{flex:1;min-width:0;overflow-wrap:anywhere}.motion-toast .toast-close{min-width:34px;min-height:34px;display:grid;place-items:center;color:#53677b;border-radius:8px;margin:-3px -3px -3px 0}.motion-toast .toast-close:hover{background:#f3f7fc}.motion-toast strong{display:block;font-size:12px;margin-bottom:2px}
+    @media(max-width:767px){#toast-container{top:auto;bottom:calc(86px + env(safe-area-inset-bottom));right:12px}.motion-toast .toast-close{min-width:44px;min-height:44px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}button:not(:disabled):active,summary:active,.pin-dots .filled,.mob-nav-btn[aria-current=page]>span:first-child:not(#unpaid-dot-badge){transform:none!important}}
+</style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-sky-200 selection:text-blue-950">
 
@@ -93,11 +162,11 @@
   <!-- ========================================================= -->
   <!-- TOP HEADER BAR (DESKTOP & MOBILE)                         -->
   <!-- ========================================================= -->
-  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-stone-200/80">
+  <header class="app-header sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-stone-200/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 icsc-header-layout">
       <!-- Brand Identity -->
       <div class="flex items-center gap-3 icsc-brand">
-        <div class="w-10 h-10 shrink-0 rounded-2xl overflow-hidden bg-blue-800"><img src="./icon-192.png" alt="" width="40" height="40" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="w-10 h-10 shrink-0 rounded-2xl overflow-hidden bg-blue-800"><img src="./icon-192.png?v=155" alt="" width="40" height="40" style="width:100%;height:100%;object-fit:cover"></div>
         <div>
           <div class="flex items-center gap-2">
             <span class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight">ICSC Pocket</span>
@@ -111,18 +180,18 @@
       </div>
 
       <!-- Desktop Navigation Tabs with Distinct Color-Coded Module Icons -->
-      <nav class="hidden md:flex icsc-desktop-nav items-center gap-1.5 bg-stone-100 p-1 rounded-2xl border border-stone-200/80">
-        <button id="desk-nav-home" onclick="switchTab('home')" class="desk-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white transition cursor-pointer">
+      <nav aria-label="Navigasi utama" class="hidden md:flex icsc-desktop-nav items-center gap-1.5 bg-stone-100 p-1 rounded-2xl border border-stone-200/80">
+        <button id="desk-nav-home" aria-current="page" onclick="switchTab('home')" class="desk-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white transition cursor-pointer">
           <span class="w-5 h-5 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center">
             <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
           </span>
           <span>Beranda &amp; Mutasi</span>
         </button>
-        <button id="desk-nav-kantong" onclick="switchTab('kantong')" class="desk-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/70 transition cursor-pointer">
+        <button id="desk-nav-kantong" onclick="closePocketDetail();switchTab('kantong')" class="desk-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/70 transition cursor-pointer">
           <span class="w-5 h-5 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center">
             <i data-lucide="piggy-bank" class="w-3.5 h-3.5"></i>
           </span>
-          <span>Kantong Goals</span>
+          <span>Kantong Dana</span>
           <span id="desk-badge-kantong" class="px-1.5 py-0.2 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800">3</span>
         </button>
         <button id="desk-nav-iuran" onclick="switchTab('iuran')" class="desk-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/70 transition cursor-pointer">
@@ -160,9 +229,9 @@
   <!-- ========================================================= -->
   <!-- MAIN CONTENT AREA                                         -->
   <!-- ========================================================= -->
-  <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-3 flex items-center justify-between gap-2"><span id="api-status" role="status" class="text-xs font-semibold text-blue-800">Memuat...</span><div class="flex flex-wrap justify-end items-center gap-3"><button id="locations-btn" type="button" onclick="openLocations()" class="text-xs font-bold text-blue-700 underline">Lokasi Dana</button><button id="pin-change-btn" type="button" onclick="changeTreasurerPIN()" class="hidden text-xs font-bold text-blue-700 underline">Ganti PIN</button><button id="api-refresh" onclick="loadRemote()" class="hidden text-xs font-bold text-blue-700 underline">Muat ulang data</button></div></div>
+  <div class="app-status-wrap max-w-6xl w-full mx-auto px-4 sm:px-6"><div class="app-status"><div class="status-info"><span id="connection-dot" aria-hidden="true"></span><div><span id="api-status" role="status" class="text-xs font-semibold text-blue-800">Memuat...</span><span class="status-caption">Buku kas terbuka · perubahan dengan PIN</span></div></div><div class="status-actions"><button id="api-refresh" type="button" onclick="loadRemote()" class="hidden status-button" aria-label="Muat ulang data" title="Muat ulang data"><i data-lucide="refresh-cw"></i><span class="desktop-action-label">Muat ulang</span></button><details id="settings-menu" class="settings-menu"><summary class="status-button" aria-label="Pengaturan" title="Pengaturan"><i data-lucide="settings-2"></i><span class="desktop-action-label">Pengaturan</span></summary><div class="settings-panel"><p>Pengaturan kas</p><button id="locations-btn" type="button" onclick="document.getElementById('settings-menu').open=false;openLocations()"><i data-lucide="landmark"></i> Lokasi Dana</button><button id="pin-change-btn" type="button" onclick="document.getElementById('settings-menu').open=false;changeTreasurerPIN()" class="hidden"><i data-lucide="lock-keyhole"></i> Ganti PIN</button><button type="button" onclick="document.getElementById('settings-menu').open=false;openTeamModal()"><i data-lucide="users"></i> Kelola Tim</button><button type="button" onclick="document.getElementById('settings-menu').open=false;openMigrationModal()"><i data-lucide="database-backup"></i> Migrasi Awal</button></div></details></div></div></div>
   <div id="pwa-tools" class="pwa-tools" hidden><button type="button" id="pwa-install" class="pwa-install"><span aria-hidden="true">↓</span> Instal Aplikasi</button></div>
-  <dialog id="pwa-dialog" aria-labelledby="pwa-dialog-title"><header id="pwa-dialog-title">Instal ICSC Pocket</header><div class="pwa-content"><img src="./icon-192.png" alt="" width="68" height="68"><p id="pwa-help"></p><ol id="pwa-steps"></ol><p>Data kas dan PIN tetap menggunakan server yang sama. Internet diperlukan.</p><button id="pwa-close" type="button">Tutup</button></div></dialog>
+  <dialog id="pwa-dialog" aria-labelledby="pwa-dialog-title"><header id="pwa-dialog-title">Instal ICSC Pocket</header><div class="pwa-content"><img src="./icon-192.png?v=155" alt="" width="68" height="68"><p id="pwa-help"></p><ol id="pwa-steps"></ol><p>Data kas dan PIN tetap menggunakan server yang sama. Internet diperlukan.</p><button id="pwa-close" type="button">Tutup</button></div></dialog>
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 pb-safe">
 
     <!-- ======================================================= -->
@@ -171,15 +240,15 @@
     <section id="view-home" class="space-y-6">
 
       <!-- Top Grid: Hero Neo-Bank Card + Monthly KPIs -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="home-overview grid grid-cols-1 lg:grid-cols-12 gap-5">
         <!-- Hero Virtual Cash Card (5 cols) -->
-        <div class="lg:col-span-5 hero-bank-card rounded-3xl p-5 sm:p-6 text-white shadow-lg shadow-blue-950/10 flex flex-col justify-between relative overflow-hidden">
-          <div class="flex items-center justify-between">
-            <div>
+        <div class="lg:col-span-5 home-primary"><div class="hero-bank-card rounded-3xl p-5 sm:p-6 text-white shadow-lg shadow-blue-950/10 flex flex-col justify-between relative overflow-hidden">
+          <div class="balance-top flex items-center justify-between">
+            <div class="balance-main">
               <span class="text-[11px] font-bold uppercase tracking-wider text-blue-200">Total Saldo Kas ICSC</span>
               <div class="flex items-center gap-2.5 mt-1">
                 <h1 id="hero-total-saldo" class="text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums">Rp 0</h1>
-                <button onclick="toggleHideBalance()" class="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-blue-100 transition cursor-pointer" title="Sembunyikan / Tampilkan Saldo">
+                <button id="balance-visibility" aria-label="Sembunyikan saldo ringkasan" aria-pressed="false" onclick="toggleHideBalance()" class="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-blue-100 transition cursor-pointer" title="Sembunyikan / Tampilkan Saldo">
                   <i id="eye-icon" data-lucide="eye" class="w-4 h-4"></i>
                 </button>
               </div>
@@ -189,24 +258,25 @@
             </div>
           </div>
 
-          <!-- Split Kas Utama vs Kantong Goals -->
+          <!-- Split Kas Utama vs Kantong Dana -->
           <div class="grid grid-cols-2 gap-3 mt-5 pt-4 border-t border-white/15">
             <div class="bg-white/10 rounded-2xl p-3">
               <div class="text-[10px] font-semibold text-blue-200">Kas Utama (Bebas)</div>
               <div id="hero-kas-utama" class="text-sm sm:text-base font-extrabold text-white tabular-nums mt-0.5">Rp 0</div>
             </div>
-            <div onclick="switchTab('kantong')" class="bg-white/10 hover:bg-white/15 rounded-2xl p-3 cursor-pointer transition">
+            <button type="button" onclick="closePocketDetail();switchTab('kantong')" class="balance-pocket bg-white/10 hover:bg-white/15 rounded-2xl p-3 cursor-pointer transition text-left">
               <div class="flex items-center justify-between text-[10px] font-semibold text-sky-200">
-                <span>Kantong Goals</span>
+                <span>Kantong Dana</span>
                 <span>›</span>
               </div>
               <div id="hero-total-kantong" class="text-sm sm:text-base font-extrabold text-sky-200 tabular-nums mt-0.5">Rp 0</div>
-            </div>
+            </button>
           </div>
 
           <p id="allocation-warning" class="hidden mt-3 text-xs font-bold text-amber-100" role="status"></p>
-          <!-- Native M-Banking Quick Action Dock -->
-          <div class="grid grid-cols-4 gap-2 mt-5">
+          </div>
+          <!-- Quick actions are independent of the balance card -->
+          <div class="quick-actions grid grid-cols-4 gap-2" aria-label="Aksi cepat">
             <button onclick="openTransactionModal('Masuk')" class="flex flex-col items-center gap-1.5 py-2 rounded-2xl bg-white/10 hover:bg-white/20 transition cursor-pointer">
               <div class="w-8 h-8 rounded-full bg-sky-300 text-blue-950 flex items-center justify-center">
                 <i data-lucide="arrow-down-left" class="w-4 h-4"></i>
@@ -235,10 +305,10 @@
         </div>
 
         <!-- Right 7 Columns: Cashflow KPIs & Pocket Carousel -->
-        <div class="lg:col-span-7 flex flex-col justify-between gap-4">
+        <div class="lg:col-span-7 home-secondary flex flex-col gap-4">
           <!-- 3 Compact Financial Cards -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div class="bg-white rounded-2xl border border-stone-200/80 p-4 shadow-2xs">
+          <div class="home-kpis grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="flow-card bg-white rounded-2xl border border-stone-200/80 p-4 shadow-2xs">
               <div class="flex items-center justify-between text-xs font-bold text-slate-500">
                 <span>Masuk Bulan Ini</span>
                 <span class="w-7 h-7 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
@@ -249,7 +319,7 @@
               <div id="kpi-masuk-count" class="text-[11px] text-slate-400 mt-0.5">0 transaksi</div>
             </div>
 
-            <div class="bg-white rounded-2xl border border-stone-200/80 p-4 shadow-2xs">
+            <div class="flow-card bg-white rounded-2xl border border-stone-200/80 p-4 shadow-2xs">
               <div class="flex items-center justify-between text-xs font-bold text-slate-500">
                 <span>Keluar Bulan Ini</span>
                 <span class="w-7 h-7 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
@@ -260,9 +330,9 @@
               <div id="kpi-keluar-count" class="text-[11px] text-slate-400 mt-0.5">0 transaksi</div>
             </div>
 
-            <div class="bg-white rounded-2xl border border-stone-200/80 p-4 shadow-2xs">
+            <div class="fund-card bg-white rounded-2xl border border-stone-200/80 p-4 shadow-2xs">
               <div class="flex items-center justify-between text-xs font-bold text-slate-500">
-                <span>Posisi Penyimpanan</span>
+                <span>Lokasi Dana</span>
                 <span class="w-7 h-7 rounded-xl bg-stone-100 text-slate-700 flex items-center justify-center">
                   <i data-lucide="landmark" class="w-3.5 h-3.5"></i>
                 </span>
@@ -280,16 +350,16 @@
             </div>
           </div>
 
-          <!-- Horizontal Swipeable Kantong Goals Preview -->
+          <!-- Horizontal Swipeable Kantong Dana Preview -->
           <div class="bg-white rounded-3xl border border-stone-200/80 p-4 shadow-2xs">
             <div class="flex items-center justify-between mb-3">
               <div class="flex items-center gap-2">
                 <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center">
                   <i data-lucide="piggy-bank" class="w-3.5 h-3.5"></i>
                 </span>
-                <h2 class="text-xs sm:text-sm font-extrabold text-slate-900">Kantong Goals Tim ICSC</h2>
+                <h2 class="text-xs sm:text-sm font-extrabold text-slate-900">Kantong Dana Tim ICSC</h2>
               </div>
-              <button onclick="switchTab('kantong')" class="text-xs font-bold text-blue-700 hover:underline cursor-pointer">
+              <button onclick="closePocketDetail();switchTab('kantong')" class="text-xs font-bold text-blue-700 hover:underline cursor-pointer">
                 Kelola Semua ›
               </button>
             </div>
@@ -299,11 +369,11 @@
       </div>
 
       <!-- Ledger Mutasi Kas Card -->
-      <div class="bg-white rounded-3xl border border-stone-200/80 shadow-2xs overflow-hidden">
+      <div class="ledger-card bg-white rounded-3xl border border-stone-200/80 shadow-2xs">
         <div class="p-4 sm:p-5 border-b border-stone-100 space-y-3.5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 class="text-base font-extrabold text-slate-900">Buku Mutasi Kas Terbuka</h2>
+              <h2 class="text-base font-extrabold text-slate-900">Riwayat Transaksi</h2>
               <p class="text-xs text-slate-500">Riwayat transaksi tersinkron setelah simpan atau muat ulang</p>
             </div>
 
@@ -324,14 +394,14 @@
           </div>
 
           <!-- Filters Bar -->
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <div class="ledger-filters flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="filter-tabs flex items-center gap-1.5 overflow-x-auto no-scrollbar">
               <button id="filter-type-ALL" onclick="setTypeFilter('ALL')" class="type-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white transition cursor-pointer shrink-0">Semua</button>
               <button id="filter-type-Masuk" onclick="setTypeFilter('Masuk')" class="type-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-stone-100 text-slate-600 hover:bg-stone-200/70 transition cursor-pointer shrink-0">Uang Masuk</button>
               <button id="filter-type-Keluar" onclick="setTypeFilter('Keluar')" class="type-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-stone-100 text-slate-600 hover:bg-stone-200/70 transition cursor-pointer shrink-0">Pengeluaran</button>
             </div>
 
-            <div class="grid grid-cols-2 gap-2 w-full sm:w-auto sm:grid-cols-[180px_208px]">
+            <div class="filter-inputs grid grid-cols-2 gap-2 w-full sm:w-auto sm:grid-cols-[180px_208px]">
               <select id="filter-category" data-searchable="true" data-search-placeholder="Cari kategori..." onchange="renderTransactions()" class="px-3 py-1.5 rounded-xl border border-stone-200 bg-stone-50 text-xs font-semibold text-slate-700 focus:outline-none focus:border-blue-600">
                 <option value="ALL">Semua Kategori</option>
                 <option value="Iuran Rutin">Iuran Rutin</option>
@@ -345,12 +415,13 @@
               </select>
               <div class="relative min-w-0 w-full">
                 <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                <input type="text" id="filter-search" oninput="renderTransactions()" placeholder="Cari PIC / ket..." class="w-full pl-8 pr-3 py-1.5 rounded-xl border border-stone-200 bg-stone-50 text-xs font-medium text-slate-800 focus:outline-none focus:border-blue-600" />
+                <input type="text" id="filter-search" oninput="renderTransactions()" aria-label="Cari transaksi" placeholder="Cari transaksi..." class="w-full pl-8 pr-3 py-1.5 rounded-xl border border-stone-200 bg-stone-50 text-xs font-medium text-slate-800 focus:outline-none focus:border-blue-600" />
               </div>
             </div>
           </div>
         </div>
 
+        <div class="ledger-result"><span id="ledger-count" aria-live="polite">0 transaksi</span><button type="button" onclick="clearLedgerFilters()">Reset filter</button></div>
         <!-- Desktop Table -->
         <div class="hidden md:block overflow-x-auto">
           <table class="w-full text-left border-collapse">
@@ -383,45 +454,49 @@
     </section>
 
     <!-- ======================================================= -->
-    <!-- TAB 2: KANTONG TABUNGAN / GOALS TIM                     -->
+    <!-- TAB 2: KANTONG DANA TIM                     -->
     <!-- ======================================================= -->
     <section id="view-kantong" class="hidden space-y-5">
-      <div class="bg-white rounded-3xl border border-stone-200/80 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Goal-Based Pockets</span>
-          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">Kantong Tabungan &amp; Tujuan Tim ICSC</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Kantong adalah alokasi tujuan, bukan rekening terpisah. Seluruh uang tetap satu kas.</p>
+      <div id="pk-list" class="space-y-4">
+        <div class="pk-panel flex flex-wrap items-center justify-between gap-3">
+          <div class="min-w-0"><p class="text-xs font-bold text-blue-700">ALOKASI KAS ICSC</p><h2 class="text-xl font-extrabold">Kantong Dana</h2><p class="pk-note mt-1">Atur peruntukan uang dari satu kas, bukan rekening terpisah.</p></div>
+          <button type="button" class="pk-btn primary" onclick="openCreateKantongModal()"><i data-lucide="plus" class="w-4 h-4"></i> Buat Kantong</button>
         </div>
-        <button onclick="openCreateKantongModal()" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-extrabold shadow-xs transition cursor-pointer shrink-0">
-          <i data-lucide="plus-circle" class="w-4 h-4 text-sky-200"></i>
-          <span>+ Buat Kantong Baru</span>
-        </button>
+        <div class="pk-hero space-y-3">
+          <div><small>Total alokasi kantong</small><div id="kantong-summary-allocated" class="pk-amount mt-1">Rp 0</div></div>
+          <div class="grid grid-cols-2 gap-3"><div><small>Kas Utama (Bebas)</small><p id="kantong-summary-main" class="font-extrabold break-words">Rp 0</p></div><div><small>Kantong aktif</small><p id="kantong-summary-count" class="font-extrabold">0 Kantong</p></div></div>
+          <p id="pk-total-label" class="pk-muted text-xs"></p>
+        </div>
+        <div id="pk-overallocated" class="pk-warning hidden" role="status"></div>
+        <div class="pk-toolbar"><input id="pk-search" type="search" aria-label="Cari kantong" placeholder="Cari nama kantong..." oninput="renderPocketGrid()"><span id="pk-count" class="text-xs font-semibold text-slate-500"></span></div>
+        <div id="kantong-full-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
-
-      <!-- Summary Strip -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div class="bg-white rounded-2xl border border-stone-200/80 p-4">
-          <span class="text-xs font-bold text-slate-500">Total Dana di Kantong</span>
-          <div id="kantong-summary-allocated" class="text-xl font-extrabold text-blue-700 tabular-nums mt-1">Rp 0</div>
-        </div>
-        <div class="bg-white rounded-2xl border border-stone-200/80 p-4">
-          <span class="text-xs font-bold text-slate-500">Sisa Kas Utama (Operasional)</span>
-          <div id="kantong-summary-main" class="text-xl font-extrabold text-slate-900 tabular-nums mt-1">Rp 0</div>
-        </div>
-        <div class="bg-white rounded-2xl border border-stone-200/80 p-4">
-          <span class="text-xs font-bold text-slate-500">Kantong Aktif</span>
-          <div id="kantong-summary-count" class="text-xl font-extrabold text-slate-900 tabular-nums mt-1">0 Kantong</div>
+      <div id="pk-detail" class="hidden space-y-4">
+        <button type="button" id="pk-back" class="pk-btn outline" onclick="closePocketDetail()"><i data-lucide="chevron-left" class="w-4 h-4"></i> Semua kantong</button>
+        <div id="pk-detail-body"></div>
+        <div class="pk-panel space-y-3">
+          <div><h3 class="text-base font-extrabold">Riwayat kantong</h3><p class="pk-note">Mutasi kas dan perpindahan alokasi dibedakan. Nominal pengeluaran adalah nilai transaksi aktual.</p></div>
+          <div class="pk-filters" role="group" aria-label="Filter riwayat kantong">
+            <button type="button" data-ph-filter="all" aria-pressed="true" onclick="setPocketHistoryFilter('all')">Semua</button><button type="button" data-ph-filter="in" aria-pressed="false" onclick="setPocketHistoryFilter('in')">Uang masuk</button><button type="button" data-ph-filter="out" aria-pressed="false" onclick="setPocketHistoryFilter('out')">Pengeluaran</button><button type="button" data-ph-filter="allocation" aria-pressed="false" onclick="setPocketHistoryFilter('allocation')">Alokasi internal</button>
+          </div>
+          <p id="pk-history-count" class="text-xs text-slate-500" aria-live="polite"></p><div id="pk-history"></div>
+          <button type="button" id="pk-more" class="pk-btn outline w-full hidden" onclick="pocketHistoryLimit+=15;renderPocketHistory()">Tampilkan lebih banyak</button>
         </div>
       </div>
-
-      <!-- Pockets Grid -->
-      <div id="kantong-full-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
     <!-- ======================================================= -->
     <!-- TAB 3: MATRIKS IURAN ANGGOTA (NOMINAL FLEKSIBEL)        -->
     <!-- ======================================================= -->
     <section id="view-iuran" class="hidden space-y-5">
+      <div id="member-profile" class="hidden space-y-3" aria-label="Profil iuran anggota"></div>
+      <div id="member-overview" class="pk-panel space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2"><div><h2 class="text-lg font-extrabold">Anggota Tim</h2><p class="pk-note">Pilih nama untuk melihat riwayat iuran individual.</p></div><button class="pk-btn outline" type="button" onclick="openTeamModal()"><i data-lucide="users" class="w-4 h-4"></i> Kelola Tim</button></div>
+        <div class="grid grid-cols-2 gap-2"><div class="rounded-xl bg-blue-50 p-3"><p class="pk-note">Anggota aktif</p><strong id="member-active" class="text-xl text-blue-800">0</strong></div><div class="rounded-xl bg-slate-50 p-3"><p class="pk-note">Anggota nonaktif</p><strong id="member-inactive" class="text-xl">0</strong></div></div>
+        <div class="pk-toolbar"><input id="member-search" type="search" placeholder="Cari anggota…" aria-label="Cari profil anggota" oninput="renderMemberOverview()"></div>
+        <div class="pk-filters" role="group" aria-label="Filter anggota"><button type="button" data-member-filter="all" onclick="setMemberFilter('all')" aria-pressed="true">Semua</button><button type="button" data-member-filter="active" onclick="setMemberFilter('active')" aria-pressed="false">Aktif</button><button type="button" data-member-filter="inactive" onclick="setMemberFilter('inactive')" aria-pressed="false">Nonaktif</button></div>
+        <p id="member-count" class="pk-note" role="status"></p><div id="member-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2"></div><button id="member-more" class="pk-btn outline w-full hidden" type="button" onclick="memberLimit+=12;renderMemberOverview()">Tampilkan lebih banyak</button>
+      </div>
       <div class="bg-white rounded-3xl border border-stone-200/80 p-5 shadow-2xs space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
@@ -432,7 +507,7 @@
               </span>
             </div>
             <p class="text-xs text-slate-500 mt-1">
-              Menampilkan nominal aktual per anggota. Klik sel untuk koreksi nominal aktual (tidak menambah saldo kas), atau gunakan <strong>Migrasi Awal</strong> untuk centang bulan lalu sekaligus.
+              Pilih anggota dan bulan untuk koreksi iuran atau saldo kas. Gunakan Migrasi Awal untuk histori pembayaran.
             </p>
           </div>
 
@@ -466,9 +541,12 @@
           </div>
         </div>
 
+        <!-- Matrix view filters: presentation only, totals remain global. -->
+        <div class="dues-toolbar"><label class="dues-search"><i data-lucide="search"></i><input id="dues-search" type="search" placeholder="Cari nama anggota" aria-label="Cari nama anggota" oninput="applyDuesView()"></label><div class="dues-month-nav"><button type="button" id="dues-prev" onclick="moveDuesMonth(-1)" aria-label="Bulan sebelumnya"><i data-lucide="chevron-left"></i></button><strong id="dues-month-label" aria-live="polite">Semua bulan</strong><button type="button" id="dues-next" onclick="moveDuesMonth(1)" aria-label="Bulan berikutnya"><i data-lucide="chevron-right"></i></button></div><button type="button" id="dues-view-toggle" class="dues-view-toggle" onclick="toggleDuesView()">Per bulan</button></div>
+        <p id="dues-view-info" class="text-xs text-slate-500" role="status"></p>
         <!-- Matrix Table -->
-        <div class="overflow-x-auto border border-stone-200 rounded-2xl">
-          <table class="w-full text-left border-collapse text-xs">
+        <div class="dues-table-wrap overflow-x-auto border border-stone-200 rounded-2xl">
+          <table id="dues-table" class="w-full text-left border-collapse text-xs">
             <thead>
               <tr class="bg-stone-50 border-b border-stone-200 text-[11px] font-extrabold text-slate-600">
                 <th class="py-3 px-4 sticky left-0 bg-stone-50 z-10 border-r border-stone-200">Nama Anggota</th>
@@ -567,7 +645,7 @@
   <!-- ========================================================= -->
   <!-- NATIVE MOBILE M-BANKING BOTTOM NAVIGATION DOCK            -->
   <!-- ========================================================= -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-stone-200 px-2 py-1.5">
+  <nav aria-label="Navigasi mobile" class="app-dock md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-stone-200 px-2 py-1.5">
     <div class="grid grid-cols-5 items-center">
       <button id="mob-nav-home" aria-current="page" onclick="switchTab('home')" class="mob-nav-btn flex flex-col items-center justify-center py-1 text-blue-700 font-extrabold cursor-pointer">
         <span class="w-7 h-7 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
@@ -575,7 +653,7 @@
         </span>
         <span class="text-[10px] mt-0.5">Beranda</span>
       </button>
-      <button id="mob-nav-kantong" onclick="switchTab('kantong')" class="mob-nav-btn flex flex-col items-center justify-center py-1 text-slate-500 font-semibold cursor-pointer">
+      <button id="mob-nav-kantong" onclick="closePocketDetail();switchTab('kantong')" class="mob-nav-btn flex flex-col items-center justify-center py-1 text-slate-500 font-semibold cursor-pointer">
         <span class="w-7 h-7 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
           <i data-lucide="piggy-bank" class="w-4 h-4"></i>
         </span>
@@ -608,19 +686,19 @@
   <!-- ========================================================= -->
   <!-- MODAL 1: DIRECT ENTRY TRANSACTION MODAL                   -->
   <!-- ========================================================= -->
-  <div id="transaction-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/60 backdrop-blur-xs">
-    <div class="bg-white rounded-t-3xl sm:rounded-3xl border border-stone-200 shadow-2xl w-full max-w-lg overflow-hidden animate-pop-up max-h-[92vh] flex flex-col">
+  <div id="transaction-modal" role="dialog" aria-modal="true" aria-labelledby="trx-modal-title" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div class="trx-shell bg-white rounded-t-3xl sm:rounded-3xl border border-stone-200 shadow-2xl w-full overflow-hidden animate-pop-up flex flex-col">
       <div class="px-5 py-4 border-b border-stone-100 flex items-center justify-between bg-stone-50/70">
         <div>
-          <h3 class="text-base font-extrabold text-slate-900">Catat Transaksi Kas ICSC</h3>
-          <p class="text-xs text-slate-500">Direct entry terbuka • Saldo langsung ter-update</p>
+          <h3 id="trx-modal-title" class="text-base font-extrabold text-slate-900">Catat Transaksi</h3>
+          <p class="text-xs text-slate-500">Hanya bendahara dapat menyimpan dengan PIN.</p>
         </div>
-        <button onclick="closeTransactionModal()" class="p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-stone-200/60 cursor-pointer">
+        <button type="button" aria-label="Tutup transaksi" onclick="closeTransactionModal()" class="p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-stone-200/60 cursor-pointer">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
-      <form onsubmit="submitTransaction(event)" class="p-5 space-y-4 overflow-y-auto">
+      <form id="trx-form" onsubmit="submitTransaction(event)" class="trx-form"><div id="trx-scroll" class="trx-scroll">
         <input type="hidden" id="trx-type-input" value="Keluar" />
 
         <!-- Type Switcher -->
@@ -635,14 +713,31 @@
           </button>
         </div>
 
+        <div class="trx-section-label">01 · Nominal & tanggal</div>
+        <!-- Nominal & Tanggal -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="trx-amount" class="block text-xs font-bold text-slate-700 mb-1">Nominal (Rp) <span class="text-rose-500">*</span></label>
+            <input type="text" id="trx-amount" autocomplete="off" inputmode="numeric" oninput="handleCurrencyInput(this); updateTransactionAllocationPreview()" placeholder="0" required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-base font-extrabold text-slate-900 tabular-nums focus:outline-none focus:border-blue-600" />
+          </div>
+          <div>
+            <label for="trx-date" class="block text-xs font-bold text-slate-700 mb-1">Tanggal Transaksi <span class="text-rose-500">*</span></label>
+            <input type="date" id="trx-date" required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-xs font-bold text-slate-800 focus:outline-none focus:border-blue-600" />
+          </div>
+        </div>
+
+        <div id="trx-income-kind" class="trx-income-kind hidden">
+          <span class="trx-section-label">Jenis pemasukan</span>
+          <div class="trx-choice-grid"><button type="button" id="trx-kind-general" aria-pressed="true" onclick="setIncomeKind(false)">Dana umum / lainnya</button><button type="button" id="trx-kind-dues" aria-pressed="false" onclick="setIncomeKind(true)">Iuran anggota</button></div>
+        </div>
         <!-- Dues Member Linker (Shown when Uang Masuk is active) -->
         <div id="dues-payment-section" class="hidden p-3.5 rounded-2xl bg-blue-50/80 border border-blue-200 space-y-3">
           <div class="flex items-center justify-between">
             <span class="text-xs font-extrabold text-blue-900 flex items-center gap-1.5">
               <i data-lucide="user-check" class="w-4 h-4 text-blue-700"></i>
-              Pembayaran Iuran Anggota?
+              Pembayaran Iuran Anggota
             </span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-blue-700 border border-blue-200">Nominal Fleksibel</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-blue-700 border border-blue-200">Setoran aktual</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
@@ -672,18 +767,7 @@
           </p>
         </div>
 
-        <!-- Nominal & Tanggal -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="trx-amount" class="block text-xs font-bold text-slate-700 mb-1">Nominal (Rp) <span class="text-rose-500">*</span></label>
-            <input type="text" id="trx-amount" inputmode="numeric" oninput="handleCurrencyInput(this); updateTransactionAllocationPreview()" placeholder="Contoh: 50.000 atau 100.000" required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-base font-extrabold text-slate-900 tabular-nums focus:outline-none focus:border-blue-600" />
-          </div>
-          <div>
-            <label for="trx-date" class="block text-xs font-bold text-slate-700 mb-1">Tanggal Transaksi <span class="text-rose-500">*</span></label>
-            <input type="date" id="trx-date" required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-xs font-bold text-slate-800 focus:outline-none focus:border-blue-600" />
-          </div>
-        </div>
-
+        <div class="trx-section-label">02 · Peruntukan & lokasi dana</div>
         <!-- Kantong & Kategori -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
@@ -692,7 +776,7 @@
           </div>
           <div>
             <label for="trx-category" class="block text-xs font-bold text-slate-700 mb-1">Kategori</label>
-            <select id="trx-category" data-searchable="true" data-search-placeholder="Cari kategori..." class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:border-blue-600">
+            <select id="trx-category" onchange="syncTrxCategoryKind()" data-searchable="true" data-search-placeholder="Cari kategori..." class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:border-blue-600">
               <option value="Konsumsi Rapat">Konsumsi Rapat</option>
               <option value="Iuran Rutin">Iuran Rutin</option>
               <option value="Dana Perusahaan">Dana Perusahaan</option>
@@ -718,7 +802,7 @@
           </div>
         </div>
 
-        <div id="trx-allocation-preview" class="rounded-2xl border border-blue-200 bg-blue-50/70 p-3 space-y-1 text-xs text-slate-700" aria-live="polite"></div>
+        <div class="trx-section-label">03 · Keterangan & bukti</div>
         <!-- Deskripsi -->
         <div>
           <label for="trx-desc" class="block text-xs font-bold text-slate-700 mb-1">Keterangan Transaksi <span class="text-rose-500">*</span></label>
@@ -733,25 +817,29 @@
             <span id="receipt-file-label" class="text-xs font-semibold text-slate-600 truncate">Upload Foto Struk / Bukti Transfer</span>
             <input type="file" id="trx-receipt-file" accept="image/jpeg,image/png,image/webp,image/gif,application/pdf" onchange="handleReceiptSelect(this)" class="hidden" />
           </label>
+          <div id="trx-receipt-meta" class="trx-receipt-meta" hidden><span id="trx-receipt-size"></span><button type="button" onclick="clearTrxReceipt()">Hapus lampiran</button></div>
+          <p class="trx-help">JPG, PNG, WEBP, GIF, atau PDF · maks. 5 MB</p>
         </div>
-
-        <div class="pt-1 flex gap-2.5">
+        <div class="trx-section-label">04 · Ringkasan transaksi</div>
+        <div id="trx-allocation-preview" class="trx-preview" aria-live="polite"></div>
+        </div>
+        <div class="trx-footer">
           <button type="button" onclick="closeTransactionModal()" class="flex-1 py-3 rounded-2xl border border-stone-200 text-xs font-bold text-slate-600 cursor-pointer">Batal</button>
-          <button type="submit" class="flex-1 py-3 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-extrabold shadow-xs cursor-pointer">Simpan Transaksi</button>
+          <button type="submit" id="trx-submit" class="flex-1 py-3 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-extrabold shadow-xs cursor-pointer"> <i data-lucide="lock-keyhole" class="w-4 h-4"></i> Lanjut ke PIN</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- ========================================================= -->
-  <!-- MODAL 2: CREATE KANTONG GOALS MODAL                       -->
+  <!-- MODAL 2: CREATE KANTONG DANA MODAL                       -->
   <!-- ========================================================= -->
   <div id="create-kantong-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/60 backdrop-blur-xs">
     <div class="bg-white rounded-t-3xl sm:rounded-3xl border border-stone-200 shadow-2xl w-full max-w-md overflow-hidden animate-pop-up">
       <div class="px-5 py-4 border-b border-stone-100 flex items-center justify-between bg-stone-50/70">
         <div>
-          <h3 class="text-base font-extrabold text-slate-900">Buat Kantong Goals Baru</h3>
-          <p class="text-xs text-slate-500">Pisahkan tabungan tim untuk tujuan tertentu</p>
+          <h3 class="text-base font-extrabold text-slate-900">Buat Kantong Dana Baru</h3>
+          <p class="text-xs text-slate-500">Atur dana sesuai keperluan tim, tanpa target wajib</p>
         </div>
         <button onclick="closeCreateKantongModal()" class="p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-stone-200/60 cursor-pointer">
           <i data-lucide="x" class="w-5 h-5"></i>
@@ -773,16 +861,12 @@
         </div>
 
         <div>
-          <label for="new-kantong-name" class="block text-xs font-bold text-slate-700 mb-1.5">Nama Kantong / Tujuan <span class="text-rose-500">*</span></label>
+          <label for="new-kantong-name" class="block text-xs font-bold text-slate-700 mb-1.5">Nama Kantong / Keperluan <span class="text-rose-500">*</span></label>
           <input type="text" id="new-kantong-name" placeholder="Contoh: Bukber Tim ICSC 2027" required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-sm font-semibold text-slate-900 focus:outline-none focus:border-blue-600" />
         </div>
 
         <label class="block text-xs font-bold text-slate-700">PIC / Pelapor *<input id="new-kantong-pic" required list="icsc-members-datalist" class="mt-1 w-full px-3 py-2 rounded-xl border border-stone-200" placeholder="Nama pelapor" /></label>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="new-kantong-target" class="block text-xs font-bold text-slate-700 mb-1.5">Target Dana (Rp) <span class="text-rose-500">*</span></label>
-            <input type="text" id="new-kantong-target" inputmode="numeric" oninput="handleCurrencyInput(this)" placeholder="2.500.000" required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:border-blue-600" />
-          </div>
+        <div class="grid grid-cols-1 gap-3">
           <div>
             <label for="new-kantong-initial" class="block text-xs font-bold text-slate-700 mb-1.5">Alokasi Awal (Opsional)</label>
             <input type="text" id="new-kantong-initial" inputmode="numeric" oninput="handleCurrencyInput(this)" placeholder="0" class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:border-blue-600" />
@@ -807,7 +891,7 @@
           <span id="mk-emoji" class="text-2xl">🏖️</span>
           <div>
             <h3 id="mk-title" class="text-base font-extrabold text-slate-900">Kelola Kantong</h3>
-            <p id="mk-subtitle" class="text-xs text-slate-500 tabular-nums">Terkumpul: Rp 0</p>
+            <p id="mk-subtitle" class="text-xs text-slate-500 tabular-nums">Alokasi: Rp 0</p>
           </div>
         </div>
         <button onclick="closeManageKantongModal()" class="p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-stone-200/60 cursor-pointer">
@@ -821,16 +905,16 @@
 
         <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-stone-100 border border-stone-200/80">
           <button type="button" id="mk-mode-add" onclick="setKantongMoveMode('add')" class="py-2 rounded-xl text-xs font-extrabold bg-blue-700 text-white transition cursor-pointer">
-            + Tambah Dana
+            + Alokasikan
           </button>
           <button type="button" id="mk-mode-withdraw" onclick="setKantongMoveMode('withdraw')" class="py-2 rounded-xl text-xs font-bold text-slate-600 transition cursor-pointer">
-            Tarik ke Kas Utama
+            Kembalikan ke Kas Utama
           </button>
         </div>
 
         <div>
-          <label for="mk-amount" class="block text-xs font-bold text-slate-700 mb-1.5">Nominal Transfer (Rp) <span class="text-rose-500">*</span></label>
-          <input type="text" id="mk-amount" inputmode="numeric" oninput="handleCurrencyInput(this)" placeholder="250.000" required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-lg font-extrabold text-slate-900 tabular-nums focus:outline-none focus:border-blue-600" />
+          <label for="mk-amount" class="block text-xs font-bold text-slate-700 mb-1.5">Nominal Alokasi (Rp) <span class="text-rose-500">*</span></label>
+          <input type="text" id="mk-amount" inputmode="numeric" oninput="handleCurrencyInput(this);updatePocketMovePreview()" placeholder="250.000" required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-lg font-extrabold text-slate-900 tabular-nums focus:outline-none focus:border-blue-600" />
         </div>
 
         <div>
@@ -838,9 +922,10 @@
           <input type="text" id="mk-pic" data-searchable="true" list="icsc-members-datalist" placeholder="Nama pelapor..." required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-blue-600" />
         </div>
 
+        <div id="mk-preview" class="pk-panel space-y-2" aria-live="polite"></div>
         <div class="pt-1 flex gap-2.5">
           <button type="button" onclick="closeManageKantongModal()" class="flex-1 py-2.5 rounded-2xl border border-stone-200 text-xs font-bold text-slate-600 cursor-pointer">Batal</button>
-          <button type="submit" class="flex-1 py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold cursor-pointer">Konfirmasi</button>
+          <button id="mk-submit" type="submit" class="pk-btn primary flex-1" disabled>Lanjut ke PIN</button>
         </div>
       </form>
     </div>
@@ -856,7 +941,7 @@
           <i data-lucide="trash-2" class="w-5 h-5"></i>
         </div>
         <div>
-          <h3 class="text-base font-extrabold text-slate-900">Hapus Kantong Goals?</h3>
+          <h3 class="text-base font-extrabold text-slate-900">Hapus Kantong Dana?</h3>
           <p id="delete-kantong-msg" class="text-xs text-slate-500 mt-1 leading-relaxed">
             Kantong akan dihapus dan saldonya otomatis dikembalikan ke Kas Utama.
           </p>
@@ -1027,7 +1112,7 @@
             <span class="text-xs font-extrabold text-slate-900">1. Saldo Awal Fisik &amp; Pembagian per Kantong</span>
           </div>
           <p class="text-[11px] text-slate-500">
-            Masukkan saldo akhir aktual. Sistem mencatat jurnal selisih (riwayat lama tetap tersimpan), lalu tentukan saldo masing-masing <strong>Kantong Goals</strong>.
+            Masukkan saldo akhir aktual. Sistem mencatat jurnal selisih (riwayat lama tetap tersimpan), lalu tentukan saldo masing-masing <strong>Kantong Dana</strong>.
           </p>
 
           <!-- Total Physical Cash & Bank -->
@@ -1045,7 +1130,7 @@
           <!-- Per-Pocket Initial Balance Inputs -->
           <div class="pt-2 border-t border-stone-200/80 space-y-2.5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-              <span class="text-[11px] font-extrabold text-slate-800">Rincian Saldo Awal Tiap Kantong Goals:</span>
+              <span class="text-[11px] font-extrabold text-slate-800">Rincian Saldo Awal Tiap Kantong Dana:</span>
               <span id="mig-kas-utama-preview" class="text-[11px] font-extrabold text-blue-700 tabular-nums">
                 Sisa Kas Utama (Operasional): Rp 0
               </span>
@@ -1354,7 +1439,7 @@ function applyLedgerAction(source,action,p,id,today){
   add({date,type,pocketId:p.pocketId,pocketName,category,description,method,amount,receiptFile:p.receiptFile||'',receiptUrl:p.receiptUrl||'',merchant:type==='Masuk'?'PENERIMAAN KAS ICSC':'PENGELUARAN KAS ICSC',duesMember,duesMonth});balanceCheck();break;}
  case 'SAVE_POCKET': {
   const prior=ledgerTotals(s);
-  if(p.mode==='create'){const a={id:'pkt-'+id,name:textValue(p.name,'Nama kantong',100),emoji:p.emoji,target:money(p.target,true),current:money(p.initial)};requireRule(['🏖️','🎁','🛡️','🍽️','💻','🎯'].includes(a.emoji),'Ikon tidak valid.');requireRule(!s.pockets.some(x=>x.name.toLowerCase()===a.name.toLowerCase()),'Nama kantong sudah digunakan.');s.pockets.push(a);allocation(a,a.current);}
+  if(p.mode==='create'){const a={id:'pkt-'+id,name:textValue(p.name,'Nama kantong',100),emoji:p.emoji,target:money(p.target===undefined?0:p.target),current:money(p.initial)};requireRule(['🏖️','🎁','🛡️','🍽️','💻','🎯'].includes(a.emoji),'Ikon tidak valid.');requireRule(!s.pockets.some(x=>x.name.toLowerCase()===a.name.toLowerCase()),'Nama kantong sudah digunakan.');s.pockets.push(a);allocation(a,a.current);}
   else {const a=pocket(p.pocketId),amount=money(p.amount,true);requireRule(['add','withdraw'].includes(p.mode),'Mode kantong tidak valid.');const delta=p.mode==='add'?amount:-amount;a.current+=delta;allocation(a,delta);}
   const next=ledgerTotals(s);requireRule(next.totalKantong<=prior.totalKantong||next.kasUtama>=0,'Alokasi baru melebihi kas tersedia.');balanceCheck();break;}
  case 'DELETE_POCKET':{const a=pocket(p.pocketId);allocation(a,-a.current);s.pockets=s.pockets.filter(x=>x.id!==a.id);break;}
@@ -1450,7 +1535,7 @@ function applyLedgerAction(source,action,p,id,today){
     }
 
     // =========================================================
-    // BALANCE CALCULATIONS (KAS UTAMA VS KANTONG GOALS)
+    // BALANCE CALCULATIONS (KAS UTAMA VS KANTONG DANA)
     // =========================================================
     function calculateBalances() {
       let tunai = 0;
@@ -1502,26 +1587,35 @@ function applyLedgerAction(source,action,p,id,today){
 
     function toggleHideBalance() {
       hideBalance = !hideBalance;
+      const b=document.getElementById('balance-visibility');b.setAttribute('aria-pressed',String(hideBalance));b.setAttribute('aria-label',hideBalance?'Tampilkan saldo ringkasan':'Sembunyikan saldo ringkasan');
       const eyeIcon = document.getElementById('eye-icon');
       eyeIcon.setAttribute('data-lucide', hideBalance ? 'eye-off' : 'eye');
       updateKPIs();
       lucide.createIcons();
     }
 
+    const motionBalanceIds=['hero-total-saldo','hero-kas-utama','hero-total-kantong','kpi-kas-masuk','kpi-kas-keluar','kpi-saldo-tunai','kpi-saldo-rekening'];
+    let motionHasSnapshot=false;
+    function motionPending(active,failed=false){
+      if(motionHasSnapshot)return;
+      for(const id of motionBalanceIds){const el=document.getElementById(id);el.classList.toggle('motion-balance-pending',active);el.querySelector('.motion-skeleton')?.remove();if(active){el.textContent='';const sk=document.createElement('span');sk.className='motion-skeleton';sk.setAttribute('aria-hidden','true');el.append(sk);el.setAttribute('aria-label','Memuat saldo');}else{el.removeAttribute('aria-label');if(failed)el.textContent='—';}}
+      document.getElementById('view-home').setAttribute('aria-busy',String(active));
+    }
+    function motionSetValue(id,value){const el=document.getElementById(id);if(el.textContent===value&&!el.querySelector('.motion-skeleton'))return;el.textContent=value;el.classList.remove('motion-balance-pending','motion-value-in');el.removeAttribute('aria-label');if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!hideBalance){void el.offsetWidth;el.classList.add('motion-value-in');}}
     function updateKPIs() {
       const stats = calculateBalances();
       document.getElementById('hero-period').textContent=MONTHS_SHORT[Number(todayID().slice(5,7))-1]+' '+todayID().slice(0,4);
       const mask = (val) => (hideBalance ? 'Rp •••••••' : formatRupiah(val));
 
-      document.getElementById('hero-total-saldo').textContent = mask(stats.totalSaldo);
-      document.getElementById('hero-kas-utama').textContent = mask(stats.kasUtama);
-      document.getElementById('hero-total-kantong').textContent = mask(stats.totalKantong);
+      motionSetValue('hero-total-saldo',mask(stats.totalSaldo));
+      motionSetValue('hero-kas-utama',mask(stats.kasUtama));
+      motionSetValue('hero-total-kantong',mask(stats.totalKantong));
       const warning=document.getElementById('allocation-warning');warning.classList.toggle('hidden',stats.kasUtama>=0);warning.textContent=stats.kasUtama<0?(hideBalance?'Alokasi melebihi saldo kas.':'Alokasi melebihi kas sebesar '+formatRupiah(-stats.kasUtama)+'.')+' Pengeluaran tetap mengikuti saldo fisik.':'';
 
-      document.getElementById('kpi-kas-masuk').textContent = formatRupiah(stats.masukBulanIni);
-      document.getElementById('kpi-kas-keluar').textContent = formatRupiah(stats.keluarBulanIni);
-      document.getElementById('kpi-saldo-tunai').textContent = formatRupiah(stats.tunai);
-      document.getElementById('kpi-saldo-rekening').textContent = formatRupiah(stats.rekening);
+      motionSetValue('kpi-kas-masuk',formatRupiah(stats.masukBulanIni));
+      motionSetValue('kpi-kas-keluar',formatRupiah(stats.keluarBulanIni));
+      motionSetValue('kpi-saldo-tunai',formatRupiah(stats.tunai));
+      motionSetValue('kpi-saldo-rekening',formatRupiah(stats.rekening));
       document.getElementById('kpi-masuk-count').textContent = `${stats.masukCount} transaksi`;
       document.getElementById('kpi-keluar-count').textContent = `${stats.keluarCount} transaksi`;
 
@@ -1536,102 +1630,59 @@ function applyLedgerAction(source,action,p,id,today){
     }
 
     // =========================================================
-    // RENDER KANTONG GOALS (CAROUSEL & FULL GRID)
+    // RENDER KANTONG DANA (CAROUSEL & FULL GRID)
     // =========================================================
-    function renderKantong() {
-      const carousel = document.getElementById('home-kantong-carousel');
-      const fullGrid = document.getElementById('kantong-full-grid');
-      carousel.innerHTML = '';
-      fullGrid.innerHTML = '';
-
-      appState.pockets.forEach(pkt => {
-        const pct = Math.min(100, Math.round((pkt.current / pkt.target) * 100));
-
-        const miniCard = document.createElement('div');
-        miniCard.className = 'min-w-[215px] sm:min-w-[235px] bg-stone-50/90 hover:bg-white rounded-2xl border border-stone-200/80 p-3.5 transition snap-start flex flex-col justify-between cursor-pointer group';
-        miniCard.onclick = () => openManageKantongModal(pkt.id);
-        miniCard.innerHTML = `
-          <div>
-            <div class="flex items-center justify-between gap-2">
-              <span class="w-9 h-9 rounded-xl bg-white border border-stone-200/70 flex items-center justify-center text-lg shadow-2xs">${escapeHTML(pkt.emoji)}</span>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-50 text-blue-700 tabular-nums">${pct}%</span>
-            </div>
-            <div class="mt-2.5 font-extrabold text-xs text-slate-900 truncate group-hover:text-blue-700 transition">${escapeHTML(pkt.name)}</div>
-            <div class="text-sm font-extrabold text-slate-900 tabular-nums mt-0.5">${formatRupiah(pkt.current)}</div>
-            <div class="text-[10px] text-slate-400 tabular-nums">Target ${formatRupiah(pkt.target)}</div>
-          </div>
-          <div class="mt-3">
-            <div class="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden">
-              <div class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
-            </div>
-          </div>
-        `;
-        carousel.appendChild(miniCard);
-
-        const fullCard = document.createElement('div');
-        fullCard.className = 'bg-white rounded-3xl border border-stone-200/80 p-5 shadow-2xs flex flex-col justify-between space-y-4';
-        fullCard.innerHTML = `
-          <div>
-            <div class="flex items-start justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <div class="w-12 h-12 rounded-2xl bg-stone-50 border border-stone-200/80 flex items-center justify-center text-2xl shrink-0">
-                  ${escapeHTML(pkt.emoji)}
-                </div>
-                <div>
-                  <h3 class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHTML(pkt.name)}</h3>
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 mt-0.5 tabular-nums">
-                    Tercapai ${pct}%
-                  </span>
-                </div>
-              </div>
-              <button onclick="openDeleteKantongModal('${uiId(pkt.id)}')" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer" title="Hapus Kantong">
-                <i data-lucide="trash-2" class="w-4 h-4"></i>
-              </button>
-            </div>
-
-            <div class="mt-4 space-y-2">
-              <div class="flex items-baseline justify-between">
-                <span class="text-xl font-extrabold text-slate-900 tabular-nums">${formatRupiah(pkt.current)}</span>
-                <span class="text-xs font-semibold text-slate-400 tabular-nums">dari ${formatRupiah(pkt.target)}</span>
-              </div>
-              <div class="w-full h-2.5 bg-stone-100 rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-blue-700 to-sky-500 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="pt-3 border-t border-stone-100 flex flex-wrap items-center gap-2">
-            <button onclick="openTransactionModal('Keluar','${uiId(pkt.id)}')" class="w-full py-2.5 px-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold flex items-center justify-center gap-1.5"><i data-lucide="arrow-up-right" class="w-4 h-4"></i> Catat Pengeluaran dari Kantong</button>
-            <button onclick="openManageKantongModal('${uiId(pkt.id)}', 'add')" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
-              <i data-lucide="plus" class="w-3.5 h-3.5 text-sky-300"></i>
-              <span>Tambah Dana</span>
-            </button>
-            <button onclick="openManageKantongModal('${uiId(pkt.id)}', 'withdraw')" class="py-2.5 px-3 rounded-xl border border-stone-200 hover:bg-stone-50 text-slate-700 text-xs font-bold transition cursor-pointer">
-              Tarik
-            </button>
-          </div>
-        `;
-        fullGrid.appendChild(fullCard);
-      });
-
-      const addSlot = document.createElement('button');
-      addSlot.onclick = openCreateKantongModal;
-      addSlot.className = 'min-w-[140px] rounded-2xl border-2 border-dashed border-stone-200 hover:border-blue-600 bg-stone-50/50 hover:bg-blue-50/30 p-3.5 flex flex-col items-center justify-center gap-1.5 text-slate-500 hover:text-blue-700 transition shrink-0 cursor-pointer';
-      addSlot.innerHTML = `
-        <div class="w-9 h-9 rounded-full bg-white border border-stone-200 flex items-center justify-center">
-          <i data-lucide="plus" class="w-4 h-4"></i>
-        </div>
-        <span class="text-xs font-bold">Kantong Baru</span>
-      `;
-      carousel.appendChild(addSlot);
-
-      lucide.createIcons();
+    let selectedPocketId=null,pocketHistoryFilter='all',pocketHistoryLimit=15;
+    function pocketHistoryModel(s,id,filter='all'){
+      return s.transactions.filter(t=>t.pocketId===id).filter(t=>filter==='all'||(filter==='allocation'?t.category==='Alokasi Kantong':t.category!=='Alokasi Kantong'&&t.type===(filter==='in'?'Masuk':'Keluar'))).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+    }
+    function pocketMoveModel(s,id,mode,amount){
+      const p=s.pockets.find(x=>x.id===id),b=ledgerTotals(s),n=Number(amount);if(!p||!['add','withdraw'].includes(mode)||!Number.isSafeInteger(n)||n<0)return null;
+      const delta=mode==='add'?n:-n;
+      return {total:b.totalSaldo,freeBefore:b.kasUtama,freeAfter:b.kasUtama-delta,pocketBefore:p.current,pocketAfter:p.current+delta,valid:n>0&&(mode==='add'?n<=Math.max(0,b.kasUtama):n<=p.current)};
+    }
+    function pocketActions(id){return `<div class="pk-actions"><button type="button" class="pk-btn primary" onclick="openManageKantongModal('${id}','add')"><i data-lucide="plus" class="w-4 h-4"></i> Alokasikan</button><button type="button" class="pk-btn outline" onclick="openManageKantongModal('${id}','withdraw')"><i data-lucide="arrow-left-right" class="w-4 h-4"></i> Kembalikan</button><button type="button" class="pk-btn outline" onclick="openTransactionModal('Masuk','${id}')"><i data-lucide="arrow-down-left" class="w-4 h-4"></i> Uang masuk</button><button type="button" class="pk-btn outline" onclick="openTransactionModal('Keluar','${id}')"><i data-lucide="arrow-up-right" class="w-4 h-4"></i> Pengeluaran</button></div>`;}
+    function renderKantong(){
+      const carousel=document.getElementById('home-kantong-carousel');carousel.replaceChildren();
+      appState.pockets.forEach(pkt=>{const button=document.createElement('button');button.type='button';button.className='pk-mini';button.onclick=()=>openPocketDetail(pkt.id);button.innerHTML=`<div class="flex items-center justify-between gap-2"><span class="text-xl">${escapeHTML(pkt.emoji)}</span></div><div class="font-bold text-sm mt-2 break-words">${escapeHTML(pkt.name)}</div><div class="pk-amount mt-1 mb-2">${formatRupiah(pkt.current)}</div><p class="pk-note mt-2">Alokasi dana</p>`;carousel.append(button);});
+      const add=document.createElement('button');add.type='button';add.className='pk-mini border-dashed flex flex-col items-center justify-center gap-2';add.onclick=openCreateKantongModal;add.innerHTML='<i data-lucide="plus-circle" class="w-6 h-6 text-blue-700"></i><span class="text-xs font-bold">Kantong Baru</span>';carousel.append(add);
+      const b=ledgerTotals(appState);
+      document.getElementById('pk-total-label').textContent='Total kas '+formatRupiah(b.totalSaldo);
+      const w=document.getElementById('pk-overallocated');w.classList.toggle('hidden',b.kasUtama>=0);w.textContent=b.kasUtama<0?'Alokasi melebihi kas '+formatRupiah(-b.kasUtama)+'. Pengeluaran tetap mengikuti saldo fisik.':'';
+      renderPocketGrid();if(selectedPocketId)renderPocketDetail();lucide.createIcons();
+    }
+    function renderPocketGrid(){
+      const grid=document.getElementById('kantong-full-grid'),q=val('pk-search').trim().toLowerCase();grid.replaceChildren();
+      const items=appState.pockets.filter(x=>x.name.toLowerCase().includes(q));
+      document.getElementById('pk-count').textContent=items.length+' dari '+appState.pockets.length+' kantong';
+      for(const x of items){const id=uiId(x.id),card=document.createElement('article');card.className='pk-card';card.innerHTML=`<div class="flex items-start gap-3"><span class="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center text-xl shrink-0">${escapeHTML(x.emoji)}</span><div class="min-w-0 flex-1"><h3 class="font-extrabold">${escapeHTML(x.name)}</h3><p class="pk-note">Kantong Dana</p></div></div><div><p class="pk-note">Alokasi saat ini</p><div class="pk-amount">${formatRupiah(x.current)}</div></div><button type="button" class="pk-btn primary w-full" onclick="openPocketDetail('${id}')">Detail & riwayat <i data-lucide="chevron-right" class="w-4 h-4"></i></button>`;grid.append(card);}
+      if(!items.length){const empty=document.createElement('div');empty.className='pk-empty';empty.innerHTML=appState.pockets.length?'Tidak ada kantong yang cocok.':'<p class="font-bold mb-2">Belum ada kantong</p><p class="pk-note mb-3">Buat kantong dana pertama untuk tim Anda.</p><button type="button" class="pk-btn primary" onclick="openCreateKantongModal()">Buat Kantong</button>';grid.append(empty);}lucide.createIcons();
+    }
+    function openPocketDetail(id){if(!appState.pockets.some(p=>p.id===id))return;selectedPocketId=id;pocketHistoryFilter='all';pocketHistoryLimit=15;switchTab('kantong');renderPocketDetail();document.getElementById('pk-back').focus({preventScroll:true});}
+    function closePocketDetail(){selectedPocketId=null;document.getElementById('pk-detail').classList.add('hidden');document.getElementById('pk-list').classList.remove('hidden');document.getElementById('pk-detail-body').replaceChildren();document.getElementById('pk-history').replaceChildren();window.scrollTo(0,0);}
+    function renderPocketDetail(){
+      const x=appState.pockets.find(p=>p.id===selectedPocketId);if(!x){closePocketDetail();return;}const id=uiId(x.id),b=ledgerTotals(appState);
+      document.getElementById('pk-list').classList.add('hidden');document.getElementById('pk-detail').classList.remove('hidden');
+      document.getElementById('pk-detail-body').innerHTML=`<div class="space-y-3"><div class="pk-hero space-y-3"><div class="flex items-center gap-3"><span class="text-3xl">${escapeHTML(x.emoji)}</span><div class="min-w-0"><small>Kantong Dana</small><h2 class="font-extrabold text-xl">${escapeHTML(x.name)}</h2></div></div><div><small>Alokasi saat ini</small><div class="pk-amount">${formatRupiah(x.current)}</div></div></div><div class="pk-panel space-y-3"><h3 class="font-extrabold">Kelola alokasi</h3><p class="pk-note">Alokasikan / kembalikan dana tidak mengubah total kas. Uang masuk / pengeluaran mengubah kas fisik.</p><div class="pk-summary-line"><span>Kas Utama (Bebas)</span><strong>${formatRupiah(b.kasUtama)}</strong></div>${pocketActions(id)}</div><div class="pk-panel flex items-center justify-between flex-wrap gap-2"><div class="min-w-0"><p class="text-sm font-bold">Hapus kantong</p><p class="pk-note">Alokasi dikembalikan ke Kas Utama; histori tetap tercatat.</p></div><button type="button" class="pk-btn danger" onclick="openDeleteKantongModal('${id}')"><i data-lucide="trash-2" class="w-4 h-4"></i> Hapus</button></div></div>`;
+      renderPocketHistory();lucide.createIcons();
+    }
+    function setPocketHistoryFilter(f){pocketHistoryFilter=f;pocketHistoryLimit=15;renderPocketHistory();}
+    function renderPocketHistory(){
+      const list=document.getElementById('pk-history'),all=pocketHistoryModel(appState,selectedPocketId,pocketHistoryFilter);list.replaceChildren();
+      document.querySelectorAll('[data-ph-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.phFilter===pocketHistoryFilter)));
+      document.getElementById('pk-history-count').textContent=Math.min(all.length,pocketHistoryLimit)+' dari '+all.length+' catatan';document.getElementById('pk-more').classList.toggle('hidden',all.length<=pocketHistoryLimit);
+      for(const t of all.slice(0,pocketHistoryLimit)){const allocation=t.category==='Alokasi Kantong',isIn=t.type==='Masuk',r=document.createElement('div');r.className='pk-history-row';r.innerHTML=`<div class="min-w-0"><p class="font-bold text-sm pk-row-title">${escapeHTML(t.description||t.category)}</p><p class="pk-note">${escapeHTML(formatDateID(t.date))} · ${allocation?'Alokasi internal':escapeHTML(locationLabel(t.method))}</p><p class="pk-note">PIC: ${escapeHTML(t.pic||'—')}</p><span class="text-xs font-bold ${allocation?'text-slate-600':isIn?'text-blue-700':'text-rose-700'}">${allocation?(isIn?'Alokasi masuk':'Pengembalian alokasi'):(isIn?'Uang masuk':'Pengeluaran')}</span></div><div class="text-right min-w-0"><strong class="block text-sm ${allocation?'text-slate-700':isIn?'text-blue-700':'text-rose-700'}">${isIn?'+':'−'}${formatRupiah(t.amount)}</strong></div>`;if(!allocation){const btn=document.createElement('button');btn.type='button';btn.className='pk-btn outline mt-2';btn.textContent='Detail / bukti';btn.onclick=()=>openReceiptModal(t.id);r.lastElementChild.append(btn);}list.append(r);}
+      if(!all.length){const d=document.createElement('p');d.className='pk-empty';d.textContent='Belum ada catatan untuk filter ini.';list.append(d);}lucide.createIcons();
+    }
+    function updatePocketMovePreview(){
+      const model=pocketMoveModel(appState,val('mk-id'),val('mk-mode'),amt('mk-amount')),el=document.getElementById('mk-preview'),button=document.getElementById('mk-submit');if(!model){el.textContent='Kantong atau nominal tidak valid.';button.disabled=true;return;}
+      const mode=val('mk-mode'),available=mode==='add'?Math.max(0,model.freeBefore):model.pocketBefore;
+      el.innerHTML=`<p class="pk-note font-bold">Perubahan alokasi (bukan mutasi kas)</p><div class="pk-summary-line"><span>Maks. ${mode==='add'?'alokasi':'pengembalian'}</span><strong>${formatRupiah(available)}</strong></div><div class="pk-summary-line"><span>Alokasi setelah perubahan</span><strong>${formatRupiah(model.pocketAfter)}</strong></div><div class="pk-summary-line"><span>Kas Utama setelah perubahan</span><strong>${formatRupiah(model.freeAfter)}</strong></div><div class="pk-summary-line"><span>Total kas tetap</span><strong>${formatRupiah(model.total)}</strong></div>${!model.valid&&amt('mk-amount')>0?'<p class="pk-warning">Nominal melebihi alokasi yang tersedia.</p>':''}`;button.disabled=!model.valid;
     }
 
     function openCreateKantongModal() {
       document.getElementById("new-kantong-pic").value="";
       document.getElementById('new-kantong-name').value = '';
-      document.getElementById('new-kantong-target').value = '';
       document.getElementById('new-kantong-initial').value = '';
       const modal = document.getElementById('create-kantong-modal');
       modal.classList.remove('hidden');
@@ -1654,7 +1705,7 @@ function applyLedgerAction(source,action,p,id,today){
     }
 
     async function submitNewKantong(e) {
-      e.preventDefault(); if(await mutate('SAVE_POCKET',{mode:'create',name:val('new-kantong-name'),target:amt('new-kantong-target'),initial:amt('new-kantong-initial'),emoji:val('new-kantong-emoji'),pic:val('new-kantong-pic')})) closeCreateKantongModal();
+      e.preventDefault(); if(await mutate('SAVE_POCKET',{mode:'create',name:val('new-kantong-name'),initial:amt('new-kantong-initial'),emoji:val('new-kantong-emoji'),pic:val('new-kantong-pic')})) closeCreateKantongModal();
     }
 
     function openManageKantongModal(pocketId, mode = 'add') {
@@ -1665,7 +1716,7 @@ function applyLedgerAction(source,action,p,id,today){
       document.getElementById('mk-emoji').textContent = pkt.emoji;
       document.getElementById('mk-title').textContent = pkt.name;
       document.getElementById('mk-subtitle').textContent =
-        `Terkumpul: ${formatRupiah(pkt.current)} / ${formatRupiah(pkt.target)}`;
+        `Alokasi: ${formatRupiah(pkt.current)}`;
       document.getElementById('mk-amount').value = '';
       document.getElementById('mk-pic').value = '';
       setKantongMoveMode(mode);
@@ -1693,10 +1744,11 @@ function applyLedgerAction(source,action,p,id,today){
         btnWd.className = 'py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white transition cursor-pointer';
         btnAdd.className = 'py-2 rounded-xl text-xs font-bold text-slate-600 transition cursor-pointer';
       }
+      updatePocketMovePreview();
     }
 
     async function submitKantongTransfer(e) {
-      e.preventDefault(); if(await mutate('SAVE_POCKET',{mode:val('mk-mode'),pocketId:val('mk-id'),amount:amt('mk-amount'),pic:val('mk-pic')})) closeManageKantongModal();
+      e.preventDefault(); const preview=pocketMoveModel(appState,val('mk-id'),val('mk-mode'),amt('mk-amount'));if(!preview?.valid)return showToast('Nominal alokasi tidak valid.','error');if(await mutate('SAVE_POCKET',{mode:val('mk-mode'),pocketId:val('mk-id'),amount:amt('mk-amount'),pic:val('mk-pic')})) closeManageKantongModal();
     }
 
     function openDeleteKantongModal(pktId) {
@@ -1756,6 +1808,7 @@ function applyLedgerAction(source,action,p,id,today){
       const tbody = document.getElementById('ledger-table-body');
       const mobileList = document.getElementById('ledger-mobile-list');
       const emptyState = document.getElementById('ledger-empty-state');
+      document.getElementById('ledger-count').textContent = filtered.length + ' transaksi ditemukan';
 
       tbody.innerHTML = '';
       mobileList.innerHTML = '';
@@ -1811,8 +1864,9 @@ function applyLedgerAction(source,action,p,id,today){
         `;
         tbody.appendChild(tr);
 
-        const mobRow = document.createElement('div');
-        mobRow.className = 'p-4 flex items-center justify-between gap-3 active:bg-stone-50 transition cursor-pointer';
+        const mobRow = document.createElement('button');
+        mobRow.type='button';
+        mobRow.className = 'ledger-mobile-row p-4 flex items-center justify-between gap-3 active:bg-stone-50 transition cursor-pointer';
         mobRow.onclick = () => openReceiptModal(trx.id);
         mobRow.innerHTML = `
           <div class="flex items-center gap-3 min-w-0">
@@ -1886,7 +1940,7 @@ function applyLedgerAction(source,action,p,id,today){
       const opnamePic = document.getElementById('opname-pic');
 
       if (duesMemberSelect) {
-        duesMemberSelect.innerHTML = `<option value="NONE">Non-Iuran / Dana Eksternal</option>`;
+        duesMemberSelect.innerHTML = `<option value="NONE">Pilih anggota pembayar…</option>`;
         appState.teamDues.forEach((m, idx) => {
           duesMemberSelect.innerHTML += `<option value="${idx}">${escapeHTML(m.name)}${memberActive(m)?'':' (Nonaktif / histori)'}</option>`;
         });
@@ -1905,7 +1959,10 @@ function applyLedgerAction(source,action,p,id,today){
     }
     function updateOpnamePic(){const sel=document.getElementById('opname-pic'),input=document.getElementById('opname-pic-manual'),manual=sel.value==='OTHER';input.classList.toggle('hidden',!manual);input.required=manual;if(!manual)input.value=sel.options[sel.selectedIndex]?.text||'';}
 
+    let trxIsDues=false, trxReturnFocus=null;
     function openTransactionModal(defaultType = 'Keluar', preferredPocket = '') {
+      if(busy||!onlineReady||!pinReady)return showToast('Koneksi dan otorisasi bendahara harus siap.','error');
+      trxReturnFocus=document.activeElement;
       syncCategories();
       syncMemberDropdowns();
 
@@ -1916,7 +1973,8 @@ function applyLedgerAction(source,action,p,id,today){
       if(preferredPocket && Array.from(pocketSelect.options).some(o=>o.value===preferredPocket))pocketSelect.value=preferredPocket;
 
       document.getElementById('trx-date').value = todayID();
-      document.getElementById('trx-receipt-file').value='';
+      clearTrxReceipt();
+      document.getElementById('trx-method').value='Transfer';
       document.getElementById('trx-pic').value='';
       document.getElementById('trx-amount').value = '';
       document.getElementById('trx-desc').value = '';
@@ -1932,33 +1990,40 @@ function applyLedgerAction(source,action,p,id,today){
       const modal = document.getElementById('transaction-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      document.getElementById('trx-scroll').scrollTop=0;
+      modal.querySelector('button[aria-label="Tutup transaksi"]').focus({preventScroll:true});
       lucide.createIcons();
     }
 
     function closeTransactionModal() {
+      if(busy)return;
+      clearTrxReceipt();
       const modal = document.getElementById('transaction-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      if(trxReturnFocus?.isConnected)trxReturnFocus.focus();
     }
 
+    document.addEventListener('keydown',e=>{const modal=document.getElementById('transaction-modal');if(modal.classList.contains('hidden')||busy||document.querySelector('dialog[open]'))return;if(e.key==='Escape'){if(modal.querySelector('.ss-open-panel')){document.dispatchEvent(new Event('click'));return;}e.preventDefault();closeTransactionModal();return;}if(e.key==='Tab'){const items=[...modal.querySelectorAll('button,input,select,textarea,a[href]')].filter(x=>!x.disabled&&x.tabIndex>=0&&x.getClientRects().length&&!x.closest('[inert]'));if(!items.length)return;const first=items[0],last=items[items.length-1];if(e.shiftKey&&(document.activeElement===first||!modal.contains(document.activeElement))){e.preventDefault();last.focus();}else if(!e.shiftKey&&(document.activeElement===last||!modal.contains(document.activeElement))){e.preventDefault();first.focus();}}});
     function setFormTrxType(type) {
       document.getElementById('trx-type-input').value = type;
+      document.getElementById('form-type-Keluar').setAttribute('aria-pressed',String(type==='Keluar'));
+      document.getElementById('form-type-Masuk').setAttribute('aria-pressed',String(type==='Masuk'));
+      document.getElementById('trx-income-kind').classList.toggle('hidden',type!=='Masuk');
       const btnKeluar = document.getElementById('form-type-Keluar');
       const btnMasuk = document.getElementById('form-type-Masuk');
       const catSelect = document.getElementById('trx-category');
-      const duesSection = document.getElementById('dues-payment-section');
 
       if (type === 'Keluar') {
         btnKeluar.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 bg-rose-600 text-white shadow-xs transition cursor-pointer';
         btnMasuk.className = 'py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900 transition cursor-pointer';
         catSelect.value = 'Konsumsi Rapat';
-        duesSection.classList.add('hidden');
+        setIncomeKind(false);
       } else {
         btnMasuk.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 bg-blue-700 text-white shadow-xs transition cursor-pointer';
         btnKeluar.className = 'py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900 transition cursor-pointer';
-        catSelect.value = 'Iuran Rutin';
-        duesSection.classList.remove('hidden');
-        handleDuesSelectionChange();
+        catSelect.value = 'Operasional Lainnya';
+        setIncomeKind(false);
       }
       const sel=document.getElementById('trx-pocket');
       document.getElementById('trx-pocket-label').textContent=type==='Keluar'?'Sumber alokasi pengeluaran':'Tujuan alokasi pemasukan';
@@ -1969,40 +2034,58 @@ function applyLedgerAction(source,action,p,id,today){
       lucide.createIcons();
     }
 
+    function setIncomeKind(isDues){
+      trxIsDues=Boolean(isDues)&&val('trx-type-input')==='Masuk';
+      const section=document.getElementById('dues-payment-section'),member=document.getElementById('trx-dues-member'),cat=document.getElementById('trx-category'),desc=document.getElementById('trx-desc');
+      section.classList.toggle('hidden',!trxIsDues);section.inert=!trxIsDues;
+      document.getElementById('trx-kind-dues').setAttribute('aria-pressed',String(trxIsDues));document.getElementById('trx-kind-general').setAttribute('aria-pressed',String(!trxIsDues));
+      if(trxIsDues){cat.value='Iuran Rutin';handleDuesSelectionChange();}
+      else{member.value='NONE';if(desc.value===lastAutoGeneratedDesc)desc.value='';lastAutoGeneratedDesc='';if(val('trx-type-input')==='Masuk'&&cat.value==='Iuran Rutin')cat.value='Operasional Lainnya';}
+      refreshAllSearchableSelects();updateTransactionAllocationPreview();
+    }
+    function syncTrxCategoryKind(){if(val('trx-type-input')!=='Masuk')return;const isDues=val('trx-category')==='Iuran Rutin';if(isDues!==trxIsDues)setIncomeKind(isDues);}
+    function transactionPreviewModel(s,type,amount,id,method){
+      const b=ledgerTotals(s),p=s.pockets.find(x=>x.id===id),expense=type==='Keluar',physical=method==='Tunai'?b.tunai:b.rekening;
+      const used=p&&expense?Math.min(p.current,amount):0,delta=expense?-amount:amount;
+      const pocketAfter=p?p.current+(expense?-used:amount):null,totalAfter=b.totalSaldo+delta,allocatedAfter=b.totalKantong+(p?(expense?-used:amount):0);
+      return {before:b.totalSaldo,physical,physicalAfter:physical+delta,totalAfter,pocketAfter,pocketBefore:p?p.current:null,pocketName:p?p.name:'Umum / Operasional',excess:p&&expense?amount-used:0,freeAfter:totalAfter-allocatedAfter,invalid:expense&&amount>physical};
+    }
     function updateTransactionAllocationPreview(){
       const el=document.getElementById('trx-allocation-preview');if(!el)return;
-      const type=val('trx-type-input'),amount=amt('trx-amount'),id=val('trx-pocket'),method=val('trx-method'),b=ledgerTotals(appState),p=appState.pockets.find(x=>x.id===id);
-      const physical=method==='Tunai'?b.tunai:b.rekening, expense=type==='Keluar';
-      const used=p?Math.min(p.current,amount):0,excess=expense&&p?amount-used:0;
-      const cashAfter=b.totalSaldo+(expense?-amount:amount),allocationAfter=b.totalKantong+(p?(expense?-used:amount):0);
-      const lines=['Satu kas ICSC: '+formatRupiah(b.totalSaldo),'Saldo '+locationLabel(method)+': '+formatRupiah(physical)];
-      if(!id)lines.push('Pilih Umum / Operasional atau salah satu kantong.');
-      else if(p)lines.push('Alokasi '+p.name+': '+formatRupiah(p.current)+(amount?' → '+formatRupiah(expense?p.current-used:p.current+amount):''));
-      else lines.push('Umum / Operasional — alokasi kantong lain tidak berubah.');
-      if(id&&amount){lines.push('Total kas setelah transaksi: '+formatRupiah(cashAfter));if(excess)lines.push('Kelebihan '+formatRupiah(excess)+' dibebankan pada kas umum; kantong lain tidak dipotong.');if(cashAfter-allocationAfter<0)lines.push('Perhatian: alokasi melebihi saldo kas sebesar '+formatRupiah(allocationAfter-cashAfter)+'.');}
-      if(expense&&amount>physical)lines.push('Saldo metode pembayaran tidak mencukupi. Pilih metode yang sesuai.');
-      el.replaceChildren(...lines.map((line,i)=>{const d=document.createElement('p');d.textContent=line;if(i===0)d.className='font-extrabold text-blue-900';if(line.startsWith('Perhatian:')||line.startsWith('Kelebihan'))d.className='font-bold text-amber-800';if(line.startsWith('Saldo metode'))d.className='font-bold text-rose-700';return d;}));
+      const type=val('trx-type-input'),amount=amt('trx-amount'),id=val('trx-pocket'),method=val('trx-method'),m=transactionPreviewModel(appState,type,amount,id,method);
+      const row=(label,value,total=false)=>{const d=document.createElement('div'),l=document.createElement('span'),r=document.createElement('strong');d.className='trx-preview-row'+(total?' trx-preview-total':'');l.textContent=label;r.textContent=value;d.append(l,r);return d;};
+      const note=(text,kind='')=>{const n=document.createElement('p');n.className='trx-preview-note '+kind;n.textContent=text;return n;};
+      el.replaceChildren(row('Total kas saat ini',formatRupiah(m.before)),row(locationLabel(method)+' saat ini',formatRupiah(m.physical)));
+      if(!id){el.append(note('Pilih sumber / tujuan alokasi sebelum menyimpan.'));return;}
+      if(!amount){el.append(note('Masukkan nominal untuk melihat perkiraan saldo.'));return;}
+      el.append(row(type==='Keluar'?'Pengeluaran':'Pemasukan',(type==='Keluar'?'− ':'+ ')+formatRupiah(amount)),row(locationLabel(method)+' setelah transaksi',formatRupiah(m.physicalAfter)));
+      if(m.pocketBefore!==null)el.append(row('Alokasi '+m.pocketName,formatRupiah(m.pocketBefore)+' → '+formatRupiah(m.pocketAfter)));
+      else el.append(note('Umum / Operasional — kantong lain tidak berubah.'));
+      el.append(row('Kas umum setelah transaksi',formatRupiah(m.freeAfter)),row('Total kas setelah transaksi',formatRupiah(m.totalAfter),true));
+      if(m.excess)el.append(note('Kelebihan '+formatRupiah(m.excess)+' dibebankan ke kas umum. Kantong lain tidak terpotong.','warn'));
+      if(m.freeAfter<0)el.append(note('Alokasi melebihi saldo kas sebesar '+formatRupiah(-m.freeAfter)+'.','warn'));
+      if(m.invalid)el.append(note('Saldo lokasi dana tidak mencukupi. Pilih lokasi lain atau ubah nominal.','error'));
     }
 
     function handleDuesSelectionChange() {
       const trxType = document.getElementById('trx-type-input').value;
-      if (trxType !== 'Masuk') return;
+      if (trxType !== 'Masuk'||!trxIsDues) return;
 
       const memberVal = document.getElementById('trx-dues-member').value;
       const monthIdx = parseInt(document.getElementById('trx-dues-month').value, 10);
       const monthWrap = document.getElementById('trx-dues-month-wrap');
       const descInput = document.getElementById('trx-desc');
-      const picInput = document.getElementById('trx-pic');
       const catSelect = document.getElementById('trx-category');
       const hintEl = document.getElementById('trx-dues-hint');
 
       if (memberVal === 'NONE') {
-        monthWrap.classList.add('opacity-50', 'pointer-events-none');
-        hintEl.innerHTML = 'Pilih nama anggota jika pemasukan berasal dari iuran kas rutin tim.';
+        monthWrap.classList.add('opacity-50', 'pointer-events-none');monthWrap.inert=true;
+        hintEl.textContent = 'Pilih anggota pembayar untuk mencatat setoran iuran.';
+        if(descInput.value===lastAutoGeneratedDesc)descInput.value='';lastAutoGeneratedDesc='';
         return;
       }
 
-      monthWrap.classList.remove('opacity-50', 'pointer-events-none');
+      monthWrap.classList.remove('opacity-50', 'pointer-events-none');monthWrap.inert=false;
       const memberIdx = parseInt(memberVal, 10);
       const member = appState.teamDues[memberIdx];
       if (!member) return;
@@ -2020,19 +2103,22 @@ function applyLedgerAction(source,action,p,id,today){
 
       const alreadyPaidAmt = member.status[monthIdx] || 0;
       hintEl.innerHTML = alreadyPaidAmt > 0
-        ? `<span class="text-amber-700 font-bold">Catatan: ${escapeHTML(member.name)} sudah tercatat Lunas (${formatRupiah(alreadyPaidAmt)}) untuk ${MONTHS_FULL[monthIdx]} 2026. Setoran baru akan ditambahkan ke nominal bulan tersebut.</span>`
-        : `Masukkan nominal berapa pun sesuai setoran <strong>${escapeHTML(member.name)}</strong> — otomatis tercatat <strong>Lunas</strong> di bulan <strong>${MONTHS_FULL[monthIdx]} 2026</strong>.`;
+        ? `<span class="text-amber-700 font-bold">Catatan: ${escapeHTML(member.name)} sudah menyetor ${formatRupiah(alreadyPaidAmt)} untuk ${MONTHS_FULL[monthIdx]} 2026. Setoran baru akan ditambahkan ke nominal bulan tersebut.</span>`
+        : `Masukkan nominal berapa pun sesuai setoran <strong>${escapeHTML(member.name)}</strong> — otomatis ditambahkan ke setoran bulan <strong>${MONTHS_FULL[monthIdx]} 2026</strong>.`;
     }
 
+    function clearTrxReceipt(){const f=document.getElementById('trx-receipt-file');f.value='';document.getElementById('receipt-file-label').textContent='Upload Foto Struk / Bukti Transfer';document.getElementById('trx-receipt-meta').hidden=true;document.getElementById('trx-receipt-size').textContent='';}
     function handleReceiptSelect(input) {
-      if (input.files && input.files[0]) {
-        document.getElementById('receipt-file-label').textContent = `File: ${input.files[0].name}`;
-      }
+      const file=input.files?.[0];if(!file){clearTrxReceipt();return;}
+      if(!file.size||file.size>5*1024*1024||!['image/jpeg','image/png','image/webp','image/gif','application/pdf'].includes(file.type)){clearTrxReceipt();return showToast('Lampiran JPG/PNG/WEBP/GIF/PDF maksimal 5 MB.','error');}
+      document.getElementById('receipt-file-label').textContent=file.name;
+      document.getElementById('trx-receipt-size').textContent=(file.size/1024).toLocaleString('id-ID',{maximumFractionDigits:1})+' KB';document.getElementById('trx-receipt-meta').hidden=false;
     }
 
     async function submitTransaction(e) {
       e.preventDefault(); if(busy) return;
-      const type=val('trx-type-input'), m=val('trx-dues-member'), member=type==='Masuk'&&m!=='NONE'?appState.teamDues[Number(m)]:null;
+      const type=val('trx-type-input'), m=val('trx-dues-member'), member=type==='Masuk'&&trxIsDues&&m!=='NONE'?appState.teamDues[Number(m)]:null;
+      if(type==='Masuk'&&trxIsDues&&!member)return showToast('Pilih anggota pembayar iuran terlebih dahulu.','error');
       const payload={type,date:val('trx-date'),amount:amt('trx-amount'),pocketId:val('trx-pocket'),category:val('trx-category'),method:val('trx-method'),pic:val('trx-pic'),description:val('trx-desc'),duesMember:member?member.name:'',duesMonth:member?Number(val('trx-dues-month')):-1};
       if(!payload.pocketId)return showToast('Pilih sumber / tujuan alokasi terlebih dahulu.','error');
       try{applyLedgerAction(appState,'ADD_TRANSACTION',payload,'preview-'+Date.now(),todayID());}catch(err){return showToast(err.message,'error');}
@@ -2237,7 +2323,7 @@ function applyLedgerAction(source,action,p,id,today){
 
         let cellsHtml = `
           <td class="py-3 px-4 sticky left-0 bg-white z-10 font-bold text-slate-900 border-r border-stone-200 whitespace-nowrap">
-            ${escapeHTML(member.name)}<div class="text-[10px] font-medium ${memberActive(member)?'text-blue-700':'text-slate-500'}">${memberActive(member)?'Aktif':'Nonaktif'} · ${formatRupiah(member.rate)}/bln</div>
+            <button type="button" class="text-blue-800 underline text-left font-bold" onclick="openMemberProfile(${mIdx})">${escapeHTML(member.name)}</button><div class="text-[10px] font-medium ${memberActive(member)?'text-blue-700':'text-slate-500'}">${memberActive(member)?'Aktif':'Nonaktif'} · ${formatRupiah(member.rate)}/bln</div>
           </td>
         `;
 
@@ -2281,8 +2367,52 @@ function applyLedgerAction(source,action,p,id,today){
       document.getElementById('dues-unpaid-dec-summary').textContent =
         `Desember 2026: ${decUnpaidCount} orang belum bayar`;
       document.getElementById('unpaid-dot-badge').textContent = decUnpaidCount;
+      applyDuesView();
     }
 
+    // Member Experience: read-only projections; edits reuse the existing PIN-protected paths.
+    let memberFilter='all',memberLimit=12,selectedMemberName=null;
+    function memberProfileModel(m,cutoff){
+      const months=Array.from({length:12},(_,i)=>{const amount=Number(m.status[i])||0,eligible=memberEligible(m,i);return {month:i,amount,eligible,state:amount>0?'recorded':!eligible?'exempt':i>cutoff?'future':'unpaid'};});
+      return {months,total:months.reduce((a,x)=>a+x.amount,0),unpaid:months.filter(x=>x.state==='unpaid').length,recorded:months.filter(x=>x.amount>0).length};
+    }
+    function duesCutoff(date){const year=Number(date.slice(0,4));return year<2026?-1:year>2026?11:Number(date.slice(5,7))-1;}
+    function setMemberFilter(f){memberFilter=f;memberLimit=12;renderMemberOverview();}
+    function renderMemberOverview(){
+      const list=document.getElementById('member-list'),q=val('member-search').toLowerCase();list.replaceChildren();
+      document.getElementById('member-active').textContent=appState.teamDues.filter(memberActive).length;document.getElementById('member-inactive').textContent=appState.teamDues.filter(m=>!memberActive(m)).length;
+      document.querySelectorAll('[data-member-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.memberFilter===memberFilter)));
+      const items=appState.teamDues.map((m,i)=>({m,i})).filter(({m})=>m.name.toLowerCase().includes(q)&&(memberFilter==='all'||memberActive(m)===(memberFilter==='active')));
+      document.getElementById('member-count').textContent=Math.min(memberLimit,items.length)+' dari '+items.length+' anggota';document.getElementById('member-more').classList.toggle('hidden',items.length<=memberLimit);
+      for(const {m,i} of items.slice(0,memberLimit)){const v=memberProfileModel(m,duesCutoff(todayID())),b=document.createElement('button');b.type='button';b.className='pk-panel text-left flex items-center gap-3 w-full';b.onclick=()=>openMemberProfile(i);b.innerHTML=`<span class="w-10 h-10 rounded-full bg-blue-50 text-blue-700 flex items-center justify-center shrink-0"><i data-lucide="user-round" class="w-5 h-5"></i></span><span class="min-w-0 flex-1"><strong class="block break-words">${escapeHTML(m.name)}</strong><span class="pk-note block">${memberActive(m)?'Aktif':'Nonaktif'} · ${formatRupiah(m.rate)}/bln</span><span class="pk-note block">${v.unpaid} bulan belum ada setoran</span></span><i data-lucide="chevron-right" class="w-4 h-4 text-blue-700 shrink-0"></i>`;list.append(b);}
+      if(!items.length){const d=document.createElement('p');d.className='pk-empty';d.textContent='Tidak ada anggota yang cocok.';list.append(d);}lucide.createIcons();
+      if(selectedMemberName!==null)renderMemberProfile();
+    }
+    function openMemberProfile(i){const m=appState.teamDues[i];if(!m)return;selectedMemberName=m.name;renderMemberProfile();document.getElementById('member-profile').scrollIntoView({block:'start'});document.getElementById('member-back').focus({preventScroll:true});}
+    function closeMemberProfile(){selectedMemberName=null;const el=document.getElementById('member-profile');el.classList.add('hidden');el.replaceChildren();document.getElementById('member-overview').classList.remove('hidden');}
+    function renderMemberProfile(){
+      const i=appState.teamDues.findIndex(m=>m.name===selectedMemberName);if(i<0){closeMemberProfile();return;}const m=appState.teamDues[i],v=memberProfileModel(m,duesCutoff(todayID())),el=document.getElementById('member-profile');
+      document.getElementById('member-overview').classList.add('hidden');el.classList.remove('hidden');
+      el.innerHTML=`<button id="member-back" type="button" class="pk-btn outline" onclick="closeMemberProfile()"><i data-lucide="chevron-left" class="w-4 h-4"></i> Semua anggota</button><div class="pk-hero space-y-3"><div class="flex items-center gap-3"><i data-lucide="user-round" class="w-8 h-8 shrink-0"></i><div class="min-w-0"><small>Profil anggota · ${memberActive(m)?'Aktif':'Nonaktif'}</small><h2 class="text-xl font-extrabold break-words">${escapeHTML(m.name)}</h2></div></div><div><small>Total setoran tercatat 2026</small><div class="pk-amount">${formatRupiah(v.total)}</div></div><div class="grid grid-cols-2 gap-3"><div><small>Tarif saat ini / bulan</small><p class="font-bold">${formatRupiah(m.rate)}</p></div><div><small>Bulan belum ada setoran</small><p class="font-bold">${v.unpaid}</p></div></div></div><div class="pk-panel space-y-2"><h3 class="font-extrabold">Riwayat iuran 2026</h3><p class="pk-note">Nominal aktual, bukan target. Setoran fleksibel. Bulan tidak wajib dan bulan mendatang tidak dihitung sebagai belum bayar. Tarif sekarang bukan tarif historis.</p><div id="member-months" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div></div><div class="pk-panel flex flex-wrap items-center justify-between gap-2"><p class="pk-note">Koreksi pembayaran atau tarif memerlukan PIN bendahara.</p><button type="button" class="pk-btn outline" onclick="editTeamRate(${i})">Ubah tarif</button></div>`;
+      const list=document.getElementById('member-months'),labels={recorded:'Ada setoran',exempt:'Tidak wajib',future:'Belum waktunya',unpaid:'Belum ada setoran'};
+      for(const x of v.months){const b=document.createElement('button');b.type='button';b.className='pk-panel flex items-center justify-between text-left gap-2 w-full';b.onclick=()=>toggleDuesStatus(i,x.month);b.innerHTML=`<span class="min-w-0"><strong class="block">${MONTHS_FULL[x.month]}</strong><span class="text-xs ${x.state==='unpaid'?'text-rose-700':x.state==='recorded'?'text-blue-700':'text-slate-500'}">${labels[x.state]}</span></span><span class="flex items-center gap-2"><strong class="text-sm">${formatRupiah(x.amount)}</strong><i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i></span>`;list.append(b);}lucide.createIcons();
+    }
+
+    // View controls only: do not alter dues, member indices, or aggregate totals.
+    let duesMonthView = window.matchMedia('(max-width:767px)').matches ? Number(todayID().slice(5,7))-1 : -1;
+    function applyDuesView(){
+      const table=document.getElementById('dues-table'), q=document.getElementById('dues-search').value.trim().toLowerCase();
+      let shown=0;Array.from(table.tBodies[0].rows).forEach((row,i)=>{const match=String(appState.teamDues[i]?.name||'').toLowerCase().includes(q);row.hidden=!match;if(match)shown++;});
+      Array.from(table.rows).forEach(row=>Array.from(row.cells).forEach((cell,i)=>{cell.hidden=duesMonthView>=0&&i>=1&&i<=12&&i!==duesMonthView+1;}));
+      document.getElementById('dues-month-label').textContent=duesMonthView<0?'Semua bulan':MONTHS_FULL[duesMonthView]+' 2026';
+      document.getElementById('dues-prev').disabled=duesMonthView===0;document.getElementById('dues-next').disabled=duesMonthView===11;
+      document.getElementById('dues-view-toggle').textContent=duesMonthView<0?'Per bulan':'Setahun';
+      document.getElementById('dues-view-info').textContent=shown+' dari '+appState.teamDues.length+' anggota · '+(duesMonthView<0?'Geser tabel untuk melihat bulan lain.':'Ketuk nominal untuk koreksi. Total Setor tetap setahun.');
+      table.classList.toggle('month-only',duesMonthView>=0);
+    }
+    function moveDuesMonth(step){duesMonthView=duesMonthView<0?Number(todayID().slice(5,7))-1:Math.max(0,Math.min(11,duesMonthView+step));applyDuesView();}
+    function toggleDuesView(){duesMonthView=duesMonthView<0?Number(todayID().slice(5,7))-1:-1;applyDuesView();}
+    function clearLedgerFilters(){document.getElementById('filter-search').value='';document.getElementById('filter-category').value='ALL';refreshAllSearchableSelects();setTypeFilter('ALL');}
     async function toggleDuesStatus(memberIdx,monthIdx){
       if(document.getElementById('edit-dialog').open)return;if(busy||!onlineReady||!pinReady)return showToast('Koneksi dan PIN backend harus siap.','error');const m=appState.teamDues[memberIdx];if(!m)return;const previous=m.status[monthIdx]||0;
       const fields=`<div class="rounded-2xl bg-blue-50 p-3 flex justify-between gap-2"><span class="text-sm text-blue-900">Setoran tercatat</span><strong class="text-blue-900">${formatRupiah(previous)}</strong></div>${editMoney('edit-amount','Nominal aktual (Rp) — 0 = belum bayar',previous||m.rate||DEFAULT_DUES_FEE)}
@@ -2344,7 +2474,7 @@ Periode: *${monthName} 2026*
 💰 *POSISI SALDO SAAT INI*
 • Total Saldo Kas: *${formatRupiah(stats.totalSaldo)}*
 • Kas Utama (Operasional): *${formatRupiah(stats.kasUtama)}*
-• Total Kantong Goals: *${formatRupiah(stats.totalKantong)}*
+• Total Kantong Dana: *${formatRupiah(stats.totalKantong)}*
 
 🎯 *Rincian Kantong Tim:*
 ${pocketLines||'Belum ada kantong aktif.'}
@@ -2605,6 +2735,8 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
     // NAVIGATION & .XLSX / .PDF EXPORT
     // =========================================================
     function switchTab(tabName) {
+      if(tabName!=='kantong'&&selectedPocketId)closePocketDetail();
+      if(tabName!=='iuran'&&selectedMemberName!==null)closeMemberProfile();
       ['home', 'kantong', 'iuran', 'opname'].forEach(t => {
         const view = document.getElementById(`view-${t}`);
         const deskBtn = document.getElementById(`desk-nav-${t}`);
@@ -2614,6 +2746,7 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
           view.classList.remove('hidden');
           if (t === 'opname') view.classList.add('grid');
           if (deskBtn) {
+            deskBtn.setAttribute('aria-current','page');
             deskBtn.className = 'desk-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white transition cursor-pointer';
           }
           if (mobBtn) {
@@ -2623,6 +2756,7 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
           view.classList.add('hidden');
           if (t === 'opname') view.classList.remove('grid');
           if (deskBtn) {
+            deskBtn.removeAttribute('aria-current');
             deskBtn.className = 'desk-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/70 transition cursor-pointer';
           }
           if (mobBtn) {
@@ -2631,8 +2765,9 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
         }
       });
 
+      const activeView=document.getElementById('view-'+tabName);if(activeView){activeView.classList.remove('motion-view-in');if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){void activeView.offsetWidth;activeView.classList.add('motion-view-in');}}
       if (tabName === 'opname') initOpnameDefaults();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth' });
       lucide.createIcons();
     }
 
@@ -2648,7 +2783,7 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
 
       const mutasiData = [
         ['LAPORAN MUTASI KAS DEPARTEMEN ICSC (2026)'],
-        ['Total Saldo Kas', stats.totalSaldo, 'Kas Utama (Bebas)', stats.kasUtama, 'Total Kantong Goals', stats.totalKantong],
+        ['Total Saldo Kas', stats.totalSaldo, 'Kas Utama (Bebas)', stats.kasUtama, 'Total Kantong Dana', stats.totalKantong],
         [],
         ['ID Transaksi', 'Tanggal', 'Tipe', 'Kantong', 'Kategori', 'Keterangan', 'Metode', 'PIC', 'Nominal (Rp)', 'File Bukti']
       ];
@@ -2676,15 +2811,14 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
       XLSX.utils.book_append_sheet(wb, wsMutasi, 'Mutasi Kas');
 
       const kantongData = [
-        ['Nama Kantong / Tujuan', 'Saldo Terkumpul (Rp)', 'Target Dana (Rp)', 'Persentase (%)']
+        ['Nama Kantong / Keperluan', 'Alokasi Dana (Rp)']
       ];
       appState.pockets.forEach(p => {
-        const pct = p.target > 0 ? Math.round((p.current / p.target) * 100) : 0;
-        kantongData.push([p.name, Number(p.current), Number(p.target), `${pct}%`]);
+        kantongData.push([p.name, Number(p.current)]);
       });
       const wsKantong = XLSX.utils.aoa_to_sheet(kantongData);
-      wsKantong['!cols'] = [{ wch: 28 }, { wch: 20 }, { wch: 20 }, { wch: 15 }];
-      XLSX.utils.book_append_sheet(wb, wsKantong, 'Kantong Goals');
+      wsKantong['!cols'] = [{ wch: 32 }, { wch: 24 }];
+      XLSX.utils.book_append_sheet(wb, wsKantong, 'Kantong Dana');
 
       const iuranHeaders = ['Nama Anggota','Status','Tarif (Rp)', ...MONTHS_SHORT, 'Total Setor (Rp)'];
       const iuranRows = [iuranHeaders];
@@ -2728,7 +2862,7 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
       doc.setFontSize(10);
       doc.text(`Total Saldo Kas: ${formatRupiah(stats.totalSaldo)}`, 14, 46);
       doc.text(`Kas Utama (Bebas): ${formatRupiah(stats.kasUtama)}`, 82, 46);
-      doc.text(`Kantong Goals: ${formatRupiah(stats.totalKantong)}`, 146, 46);
+      doc.text(`Kantong Dana: ${formatRupiah(stats.totalKantong)}`, 146, 46);
 
       const tableBody = appState.transactions.map(t => [
         formatDateID(t.date),
@@ -2760,16 +2894,14 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
       const finalY = 20;
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(10);
-      doc.text('Rincian Saldo Kantong Tabungan / Goals Tim ICSC', 14, finalY);
+      doc.text('Rincian Saldo Kantong Dana Tim ICSC', 14, finalY);
 
       doc.autoTable({
         startY: finalY + 3,
-        head: [['Nama Kantong', 'Terkumpul', 'Target', 'Progress']],
+        head: [['Nama Kantong', 'Alokasi Dana']],
         body: appState.pockets.map(p => [
           p.name,
-          formatRupiah(p.current),
-          formatRupiah(p.target),
-          `${p.target > 0 ? Math.round((p.current / p.target) * 100) : 0}%`
+          formatRupiah(p.current)
         ]),
         theme: 'striped',
         styles: { fontSize: 8, cellPadding: 2.5 },
@@ -2785,23 +2917,14 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
     }
 
     function showToast(message, type = 'success') {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      const bgClass = type === 'error' ? 'bg-rose-600 text-white' : 'bg-slate-900 text-white';
-
-      toast.className = `${bgClass} px-4 py-3 rounded-2xl shadow-xl text-xs font-bold flex items-center gap-2.5 animate-pop-up pointer-events-auto max-w-sm border border-white/10`;
-      toast.innerHTML = `
-        <i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle-2'}" class="w-4 h-4 text-sky-300 shrink-0"></i>
-        <span>${escapeHTML(message)}</span>
-      `;
-      container.appendChild(toast);
-      lucide.createIcons();
-
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transition = 'opacity 0.25s ease';
-        setTimeout(() => toast.remove(), 260);
-      }, 3000);
+      const container=document.getElementById('toast-container'),toast=document.createElement('div');
+      const error=type==='error';toast.className='motion-toast';toast.dataset.type=error?'error':'success';
+      toast.innerHTML=`<i data-lucide="${error?'alert-circle':'check-circle-2'}" class="toast-symbol w-5 h-5" aria-hidden="true"></i><div class="toast-copy" role="${error?'alert':'status'}"><strong>${error?'Perhatian':'Informasi'}</strong><span></span></div><button type="button" class="toast-close" aria-label="Tutup notifikasi"><i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i></button>`;
+      toast.querySelector('.toast-copy span').textContent=String(message);
+      toast.querySelector('button').onclick=()=>toast.remove();container.appendChild(toast);lucide.createIcons();
+      // Errors stay visible until dismissed; success does not steal focus.
+      if(!error)setTimeout(()=>{if(!toast.matches(':focus-within'))toast.remove();},6000);
+      while(container.children.length>4)container.firstElementChild.remove();
     }
 
     function locationLabel(method){return locationNames(appState)[method]||method;}
@@ -2818,6 +2941,7 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
       renderKantong();
       renderTransactions();
       renderDuesMatrix();
+      renderMemberOverview();
       renderTeamList();
       renderOpnameLogs();
       initOpnameDefaults();
@@ -2829,7 +2953,7 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
     function todayID(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day;}
     function val(id){return document.getElementById(id).value.trim();}
     function amt(id){return parseRupiahInput(val(id));}
-    function statusText(text){document.getElementById('api-status').textContent=text;}
+    function statusText(text){document.getElementById('api-status').textContent=text;document.getElementById('connection-dot').dataset.state=text.startsWith('Online')&&!text.includes('ditolak')?'online':text.startsWith('Menghubungkan')?'loading':'notice';}
     async function apiCall(action,payload,id,pin){
       if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(API_URL.trim()))throw new Error('API_URL harus URL Web App /exec.');
       const isGet=action==='GET_ALL_STATE'; const abort=new AbortController();const timeout=setTimeout(()=>abort.abort(),60000);
@@ -2837,12 +2961,12 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
       if(!response.ok)throw new Error('HTTP '+response.status);const result=await response.json();if(!result.ok){const e=new Error(result.error||'API gagal');e.code=result.code;throw e;}return result;
       }finally{clearTimeout(timeout);}
     }
-    async function loadRemote(){if(!REMOTE||busy)return;busy=true;onlineReady=false;statusText('Menghubungkan ke Google Sheets…');try{const r=await apiCall('GET_ALL_STATE');appState=r.state;revisionToken=r.revision;pinReady=r.security?.protocol===PIN_PROTOCOL&&r.security.configured===true&&r.security.locations===true&&r.security.duesReconciliation===true;onlineReady=true;document.getElementById('pin-change-btn').classList.toggle('hidden',!pinReady);document.querySelectorAll('[id$="-modal"]').forEach(m=>{m.classList.add('hidden');m.classList.remove('flex');});refreshAllUI();statusText(pinReady?'Online • Google Sheets • PIN Protected':'Online • hanya baca • PIN belum siap / backend lama');}catch(e){pinReady=false;statusText('Koneksi gagal • perubahan diblokir. Muat ulang data.');showToast(e.message,'error');}finally{busy=false;}}
+    async function loadRemote(){if(!REMOTE||busy)return;busy=true;onlineReady=false;statusText('Menghubungkan ke Google Sheets…');motionPending(true);try{const r=await apiCall('GET_ALL_STATE');appState=r.state;revisionToken=r.revision;pinReady=r.security?.protocol===PIN_PROTOCOL&&r.security.configured===true&&r.security.locations===true&&r.security.duesReconciliation===true;onlineReady=true;document.getElementById('pin-change-btn').classList.toggle('hidden',!pinReady);document.querySelectorAll('[id$="-modal"]').forEach(m=>{m.classList.add('hidden');m.classList.remove('flex');});motionPending(false);motionHasSnapshot=true;refreshAllUI();statusText(pinReady?'Online • Google Sheets • PIN Protected':'Online • hanya baca • PIN belum siap / backend lama');}catch(e){pinReady=false;motionPending(false,true);statusText('Koneksi gagal • perubahan diblokir. Muat ulang data.');showToast(e.message,'error');}finally{busy=false;}}
     function readReceipt(file){return new Promise((resolve,reject)=>{if(file.size>5*1024*1024||!['image/jpeg','image/png','image/webp','image/gif','application/pdf'].includes(file.type))return reject(new Error('Lampiran JPG/PNG/WEBP/GIF/PDF maksimal 5 MB.'));const reader=new FileReader();reader.onerror=()=>reject(new Error('File gagal dibaca.'));reader.onload=()=>resolve({name:file.name,mime:file.type,base64:String(reader.result).split(',')[1]});reader.readAsDataURL(file);});}
     let savingInert=[],savingFocus=null;
     function setSavingUI(active,message){const layer=document.getElementById('saving-overlay');if(active){if(layer.classList.contains('hidden')){savingFocus=document.activeElement;savingInert=Array.from(document.body.children).filter(el=>el!==layer&&el.id!=='toast-container'&&el.tagName!=='SCRIPT'&&el.tagName!=='DATALIST').map(el=>[el,el.inert]);savingInert.forEach(([el])=>el.inert=true);layer.classList.remove('hidden');layer.classList.add('flex');layer.focus();}document.getElementById('saving-message').textContent=message||'Sedang mengirim perubahan ke database. Jangan tutup halaman.';}else{layer.classList.add('hidden');layer.classList.remove('flex');savingInert.forEach(([el,prior])=>el.inert=prior);savingInert=[];if(savingFocus&&savingFocus.isConnected)savingFocus.focus();savingFocus=null;}}
     window.addEventListener('beforeunload',e=>{if(busy&& !document.getElementById('saving-overlay').classList.contains('hidden')){e.preventDefault();e.returnValue='';}});
-    function pinSummary(action,p){const labels={ADD_TRANSACTION:p.type==='Masuk'?'Uang masuk':'Pengeluaran',SAVE_POCKET:'Perubahan kantong',DELETE_POCKET:'Hapus kantong',UPDATE_DUES:'Perubahan anggota / iuran',SAVE_MIGRATION:'Migrasi saldo / iuran',SAVE_OPNAME:'Simpan cash opname',SAVE_LOCATIONS:'Ubah nama lokasi dana',CHANGE_PIN:'Ganti PIN bendahara'};const lines=[labels[action]||action];if(p.amount!==undefined)lines.push('Rp '+Number(p.amount).toLocaleString('id-ID'));if(p.description)lines.push(p.description);if(p.method)lines.push(locationLabel(p.method));if(action==='SAVE_LOCATIONS')lines.push(p.cash+' / '+p.bank);if(p.pocketId){const k=appState.pockets.find(x=>x.id===p.pocketId);lines.push((action==='ADD_TRANSACTION'?(p.type==='Keluar'?'Sumber alokasi: ':'Tujuan alokasi: '):'Kantong: ')+(k?k.name:'Umum / Operasional'));if(action==='ADD_TRANSACTION'&&p.type==='Keluar'&&k){const used=Math.min(k.current,p.amount);lines.push('Alokasi terpakai: '+formatRupiah(used));if(p.amount>used)lines.push('Dari kas umum: '+formatRupiah(p.amount-used));}}if(p.name)lines.push(p.name);if(p.pic)lines.push('PIC: '+p.pic);if(action==='UPDATE_DUES'&&p.mode==='setMonthReconcile'){lines.push('Iuran: '+formatRupiah(p.previous)+' → '+formatRupiah(p.amount));lines.push('Perubahan kas: '+formatRupiah(p.correction==='cash'?p.amount-p.previous:0));lines.push(p.reason);}if(action==='SAVE_MIGRATION')lines.push(p.applyBalance?(p.applyDues?'Saldo dan iuran':'Saldo saja'):'Iuran saja — kas tidak berubah');return lines.join('\n');}
+    function pinSummary(action,p){const labels={ADD_TRANSACTION:p.type==='Masuk'?'Uang masuk':'Pengeluaran',SAVE_POCKET:'Perubahan kantong',DELETE_POCKET:'Hapus kantong',UPDATE_DUES:'Perubahan anggota / iuran',SAVE_MIGRATION:'Migrasi saldo / iuran',SAVE_OPNAME:'Simpan cash opname',SAVE_LOCATIONS:'Ubah nama lokasi dana',CHANGE_PIN:'Ganti PIN bendahara'};const lines=[labels[action]||action];if(p.amount!==undefined)lines.push('Rp '+Number(p.amount).toLocaleString('id-ID'));if(p.description)lines.push(p.description);if(action==='ADD_TRANSACTION'){lines.push('Tanggal: '+formatDateID(p.date));lines.push('Kategori: '+p.category);if(p.duesMember)lines.push('Iuran: '+p.duesMember+' • '+MONTHS_FULL[p.duesMonth]+' 2026');}if(p.method)lines.push(locationLabel(p.method));if(action==='SAVE_LOCATIONS')lines.push(p.cash+' / '+p.bank);if(p.pocketId){const k=appState.pockets.find(x=>x.id===p.pocketId);lines.push((action==='ADD_TRANSACTION'?(p.type==='Keluar'?'Sumber alokasi: ':'Tujuan alokasi: '):'Kantong: ')+(k?k.name:'Umum / Operasional'));if(action==='ADD_TRANSACTION'&&p.type==='Keluar'&&k){const used=Math.min(k.current,p.amount);lines.push('Alokasi terpakai: '+formatRupiah(used));if(p.amount>used)lines.push('Dari kas umum: '+formatRupiah(p.amount-used));}}if(p.name)lines.push(p.name);if(p.pic)lines.push('PIC: '+p.pic);if(action==='UPDATE_DUES'&&p.mode==='setMonthReconcile'){lines.push('Iuran: '+formatRupiah(p.previous)+' → '+formatRupiah(p.amount));lines.push('Perubahan kas: '+formatRupiah(p.correction==='cash'?p.amount-p.previous:0));lines.push(p.reason);}if(action==='SAVE_MIGRATION')lines.push(p.applyBalance?(p.applyDues?'Saldo dan iuran':'Saldo saja'):'Iuran saja — kas tidak berubah');return lines.join('\n');}
     function askTreasurerPIN(action,payload){return new Promise(resolve=>{const dialog=document.getElementById('pin-dialog'),form=document.getElementById('pin-form'),input=document.getElementById('pin-input'),newPin=document.getElementById('pin-new'),confirmPin=document.getElementById('pin-confirm'),message=document.getElementById('pin-message'),changing=action==='CHANGE_PIN';form.reset();message.textContent='';document.getElementById('pin-summary').textContent=pinSummary(action,payload);document.getElementById('pin-new-fields').classList.toggle('hidden',!changing);newPin.required=confirmPin.required=changing;newPin.disabled=confirmPin.disabled=!changing;let result=null;const syncDots=()=>{input.value=input.value.replace(/[^0-9]/g,'').slice(0,6);document.querySelectorAll('#pin-dots span').forEach((d,i)=>d.classList.toggle('filled',i<input.value.length));document.getElementById('pin-count').textContent=input.value.length+' / 6 digit';};input.oninput=syncDots;syncDots();const keypad=document.getElementById('pin-keypad');keypad.replaceChildren();for(const n of ['1','2','3','4','5','6','7','8','9','Clear','0','⌫']){const b=document.createElement('button');b.type='button';b.className='pin-key bg-slate-50 hover:bg-blue-50 rounded-xl font-bold';b.textContent=n;b.onclick=()=>{input.value=n==='Clear'?'':n==='⌫'?input.value.slice(0,-1):(input.value+n).slice(0,6);syncDots();};keypad.append(b);}form.onsubmit=e=>{e.preventDefault();if(!/^\d{6}$/.test(input.value)){message.textContent='Masukkan 6 digit PIN.';return;}if(changing&&(!/^\d{6}$/.test(newPin.value)||newPin.value!==confirmPin.value)){message.textContent='PIN baru harus 6 digit dan kedua isian sama.';return;}result={pin:input.value,...(changing?{newPin:newPin.value}:{})};dialog.close();};document.getElementById('pin-cancel').onclick=()=>dialog.close();dialog.onclose=()=>{form.reset();input.value=newPin.value=confirmPin.value='';syncDots();input.oninput=null;form.onsubmit=null;dialog.onclose=null;resolve(result);};dialog.showModal();input.focus();});}
     async function changeTreasurerPIN(){await mutate('CHANGE_PIN',{});}
     async function mutate(action,payload,file){if(busy||!onlineReady||!REMOTE||!pinReady){showToast('Perubahan diblokir. Koneksi dan PIN backend harus siap.','error');return false;}busy=true;let sent=false,auth=null;const id=globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
@@ -2850,6 +2974,7 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
         setSavingUI(true,'Mengirim data dan menunggu konfirmasi Google Sheets…');sent=true;const r=await apiCall(action,payload,id,auth.pin);if(r.security?.protocol!==PIN_PROTOCOL)throw new Error('Backend tidak mendukung otorisasi PIN.');appState=r.state;revisionToken=r.revision;pinReady=r.security.configured===true&&r.security.locations===true&&r.security.duesReconciliation===true;refreshAllUI();statusText('Online • Google Sheets • tersimpan • PIN Protected');showToast(action==='CHANGE_PIN'?'PIN berhasil diganti.':'Data berhasil disimpan.');return true;
       }catch(e){if(sent&&!['ERROR','PIN_REQUIRED','PIN_INVALID','PIN_LOCKED','PIN_NOT_CONFIGURED'].includes(e.code)){onlineReady=false;statusText('Status belum terkonfirmasi / data berubah • muat ulang sebelum mengulangi.');}else{if(e.code==='PIN_NOT_CONFIGURED'){pinReady=false;document.getElementById('pin-change-btn').classList.add('hidden');}statusText('Online • perubahan ditolak');}showToast(e.message,'error');return false;}finally{if(auth){auth.pin='';auth.newPin='';}delete payload.newPin;busy=false;setSavingUI(false);}}
     window.addEventListener('DOMContentLoaded', () => {
+      const settings=document.getElementById('settings-menu');document.addEventListener('click',e=>{if(settings.open&&!settings.contains(e.target))settings.open=false;});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&settings.open){settings.open=false;settings.querySelector('summary').focus();}});
       refreshAllUI();
       if(REMOTE){document.getElementById('reset-demo-btn').classList.add('hidden');document.getElementById('api-refresh').classList.remove('hidden');loadRemote();}
       else {document.getElementById('reset-demo-btn').classList.add('hidden');statusText('Mode lokal • hanya baca • PIN memerlukan backend');}

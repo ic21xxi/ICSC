@@ -1,8 +1,8 @@
-// ICSC Pocket V1.4.0: cache public static assets only, never the ledger or PIN.
-const CACHE = 'icsc-pocket-static-v140-' + self.registration.scope;
+// ICSC Pocket V1.5.5: cache public static assets only, never the ledger or PIN.
+const CACHE = 'icsc-pocket-static-v155-' + self.registration.scope;
 const ROOT = new URL(self.registration.scope);
 const OFFLINE = new URL('offline.html', ROOT).href;
-const ASSETS = ['offline.html','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'].map(p => new URL(p, ROOT).href);
+const ASSETS = ['offline.html','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'].map(p => new URL(p === 'offline.html' ? p : p + '?v=155', ROOT).href);
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
 });

@@ -149,7 +149,7 @@
     .motion-toast[data-type="error"]{border-left-color:#be3150}.motion-toast .toast-symbol{color:#16805d;flex:none;margin-top:2px}.motion-toast[data-type="error"] .toast-symbol{color:#be3150}.motion-toast .toast-copy{flex:1;min-width:0;overflow-wrap:anywhere}.motion-toast .toast-close{min-width:34px;min-height:34px;display:grid;place-items:center;color:#53677b;border-radius:8px;margin:-3px -3px -3px 0}.motion-toast .toast-close:hover{background:#f3f7fc}.motion-toast strong{display:block;font-size:12px;margin-bottom:2px}
     @media(max-width:767px){#toast-container{top:auto;bottom:calc(86px + env(safe-area-inset-bottom));right:12px}.motion-toast .toast-close{min-width:44px;min-height:44px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}button:not(:disabled):active,summary:active,.pin-dots .filled,.mob-nav-btn[aria-current=page]>span:first-child:not(#unpaid-dot-badge){transform:none!important}}
-    /* V1.5.6: keyboard navigation and touch comfort */
+    /* V1.6.0: keyboard navigation and touch comfort */
     .skip-link{position:fixed;left:12px;top:12px;z-index:120;background:#fff;color:#00376d;border:2px solid #005ca9;border-radius:10px;padding:12px;transform:translateY(-200%);font-weight:700}.skip-link:focus{transform:none}
     #app-main{scroll-margin-top:150px}#app-main:focus-visible{outline:2px solid #005ca9;outline-offset:-2px}
     .ledger-pagination{display:flex;justify-content:center;padding:12px;border-top:1px solid #dce6f0}.ledger-pagination button{min-height:44px;border:1px solid #b8d3eb;border-radius:12px;padding:8px 16px;color:#005ca9;font-size:13px;font-weight:700;background:white}.export-status:not(:empty){padding:8px 16px;color:#005ca9;font-size:13px}.export-status:empty{display:none}
@@ -157,6 +157,10 @@
     .ledger-mobile-row{min-height:60px}.ledger-mobile-row:focus-visible{outline-offset:-3px}
     #view-home .text-slate-400,#view-iuran .text-slate-400,#view-kantong .text-slate-400,#view-opname .text-slate-400{color:#53677b}
     @media(max-width:767px){input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select,.ss-search{font-size:16px!important} [id$="-modal"] button[onclick^="close"],#api-refresh,#settings-menu summary,.pwa-install{min-height:44px;min-width:44px}#app-main{scroll-margin-top:85px}}
+
+/* V1.6.0 — Year selector & mobile member cards */
+.year-strip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;background:#fff;border:1px solid var(--line);border-radius:14px;font-size:12px;color:#53677b}.year-strip label{font-weight:800;color:#00376d}.year-strip select{min-height:44px;border:1px solid #cbd5e1;border-radius:10px;padding:4px 12px;background:#f3f7fc;color:#005ca9;font-weight:800}.year-strip #dues-year-note{flex:1;min-width:140px}.dues-card-list,.mig-mobile-bulk,.dues-card-filter{display:none}.dues-member-card{background:#fff;border:1px solid #dce6f0;border-radius:16px;padding:13px;display:grid;gap:10px;min-width:0}.dues-card-heading{display:flex;align-items:center;justify-content:space-between;text-align:left;min-height:44px;color:#00376d;gap:8px}.dues-card-heading strong,.dues-card-heading small{display:block;overflow-wrap:anywhere}.dues-card-heading small{color:#53677b;font-size:12px;margin-top:3px}.dues-card-months{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}.dues-card-months.year-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dues-month-card{min-height:64px;display:grid;gap:3px;align-content:center;text-align:left;border-radius:11px;padding:8px;border:1px solid #dce6f0;background:#f3f7fc;color:#132c46;min-width:0;overflow-wrap:anywhere}.dues-month-card span,.dues-month-card small{font-size:11px}.dues-month-card strong{font-size:15px}.dues-card-months.year-grid strong{font-size:12px}.dues-month-card.recorded{background:#e6f2ff;color:#00376d;border-color:#b9d8f5}.dues-month-card.unpaid{background:#fff1f2;color:#9f1239;border-color:#fecdd3}.dues-card-total{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:12px;color:#53677b;border-top:1px solid #e3ebf3;padding-top:9px}.dues-card-total strong{color:#132c46;overflow-wrap:anywhere;text-align:right}.dues-month-card:focus-visible,.dues-card-heading:focus-visible{outline:2px solid #005ca9;outline-offset:2px}
+@media(max-width:767px){#member-overview{display:none!important}.dues-table-wrap{display:none!important}.dues-card-list{display:grid;gap:10px}.dues-card-filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:700}.mig-mobile-bulk{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mig-mobile-bulk label{font-size:12px;font-weight:bold}.year-strip{gap:6px}.year-strip #dues-year-note{flex-basis:100%}#mig-dues-section .overflow-x-auto{border:0;overflow:visible}#mig-dues-section table,#mig-dues-tbody{display:block;width:100%}#mig-dues-section thead{display:none}#mig-dues-tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:white;border:1px solid #dce6f0;border-radius:14px;padding:12px;margin-bottom:10px}#mig-dues-tbody td{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;border:0;position:static;white-space:normal;overflow-wrap:anywhere;padding:5px;background:#f3f7fc;border-radius:9px;min-height:44px}#mig-dues-tbody td:first-child,#mig-dues-tbody td:nth-child(2){grid-column:1/-1;align-items:flex-start;background:transparent}#mig-dues-tbody td:nth-child(2)::before{content:'Tarif per bulan (Rp)';font-size:11px;color:#53677b}#mig-dues-tbody td:nth-child(2) input{width:100%;min-height:44px}#mig-dues-tbody td[data-month]::before{content:attr(data-month);font-size:11px;font-weight:700}#mig-dues-tbody td[data-month] input{width:23px;height:23px;margin:4px}}
 </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-sky-200 selection:text-blue-950">
@@ -232,6 +236,7 @@
     </div>
   </header>
 
+  <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-2"><div class="year-strip"><label for="dues-year-select">Periode iuran</label><select id="dues-year-select" data-searchable="true" onchange="changeDuesYear(this.value)" aria-label="Tahun iuran"></select><span id="dues-year-note" role="status">Saldo kas tetap gabungan seluruh tahun.</span></div></div>
   <!-- ========================================================= -->
   <!-- MAIN CONTENT AREA                                         -->
   <!-- ========================================================= -->
@@ -509,7 +514,7 @@
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div class="flex items-center gap-2">
-              <h2 class="text-lg font-extrabold text-slate-900">Matriks Iuran Tim ICSC (2026)</h2>
+              <h2 class="text-lg font-extrabold text-slate-900">Iuran Tim ICSC (<span id="dues-title-year">2026</span>)</h2>
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-blue-50 text-blue-700 border border-blue-200">
                 Nominal Fleksibel
               </span>
@@ -538,20 +543,21 @@
         <!-- Collection Progress Bar -->
         <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-2">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
-            <span class="font-bold text-slate-700">Kolektibilitas Iuran Tahun 2026: <strong id="dues-progress-text" class="text-blue-700">0%</strong></span>
+            <span class="font-bold text-slate-700">Kolektibilitas Iuran <span id="dues-progress-year">2026</span>: <strong id="dues-progress-text" class="text-blue-700">0%</strong></span>
             <span id="dues-summary-sub" class="text-slate-500 tabular-nums">0 bulan terbayar</span>
           </div>
           <div class="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden">
             <div id="dues-progress-bar" class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
           <div id="dues-unpaid-dec-summary" class="text-[11px] font-bold text-rose-600">
-            Desember 2026: 0 orang belum bayar
+            Belum ada data iuran
           </div>
         </div>
 
         <!-- Matrix view filters: presentation only, totals remain global. -->
         <div class="dues-toolbar"><label class="dues-search"><i data-lucide="search"></i><input id="dues-search" type="search" placeholder="Cari nama anggota" aria-label="Cari nama anggota" oninput="applyDuesView()"></label><div class="dues-month-nav"><button type="button" id="dues-prev" onclick="moveDuesMonth(-1)" aria-label="Bulan sebelumnya"><i data-lucide="chevron-left"></i></button><strong id="dues-month-label" aria-live="polite">Semua bulan</strong><button type="button" id="dues-next" onclick="moveDuesMonth(1)" aria-label="Bulan berikutnya"><i data-lucide="chevron-right"></i></button></div><button type="button" id="dues-view-toggle" class="dues-view-toggle" onclick="toggleDuesView()">Per bulan</button></div>
         <p id="dues-view-info" class="text-xs text-slate-500" role="status"></p>
+        <div class="dues-card-filter"><label for="dues-card-status">Status anggota</label><select id="dues-card-status" data-searchable="true" onchange="applyDuesView()"><option value="all">Semua anggota</option><option value="active">Aktif</option><option value="inactive">Nonaktif</option></select></div><div id="dues-card-list" class="dues-card-list" aria-label="Kartu iuran anggota"></div>
         <!-- Matrix Table -->
         <div class="dues-table-wrap overflow-x-auto border border-stone-200 rounded-2xl">
           <table id="dues-table" class="w-full text-left border-collapse text-xs">
@@ -1148,10 +1154,10 @@
         </div>
 
         <!-- Step 2: Bulk Check Previous Months with Per-Member Custom Dues Rate -->
-        <div id="mig-dues-section" class="space-y-2.5">
+        <div id="mig-dues-section" class="space-y-2.5"><div class="mig-mobile-bulk"><label for="mig-bulk-month">Centang massal bulan</label><select id="mig-bulk-month" data-searchable="true"><option value="0">Jan</option><option value="1">Feb</option><option value="2">Mar</option><option value="3">Apr</option><option value="4">Mei</option><option value="5">Jun</option><option value="6">Jul</option><option value="7">Agu</option><option value="8">Sep</option><option value="9">Okt</option><option value="10">Nov</option><option value="11">Des</option></select><button type="button" onclick="bulkToggleMonthColumn(Number(val('mig-bulk-month')))" class="pk-btn outline">Centang / batal</button></div>
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <span class="text-xs font-extrabold text-slate-900 block">2. Centang Massal Iuran Bulan Lalu (Nominal Per Anggota)</span>
+              <span class="text-xs font-extrabold text-slate-900 block">2. Iuran <span class="dues-period-label">2026</span> · Nominal Per Anggota</span>
               <span class="text-[11px] text-slate-500">Isi <strong>Tarif/Bln</strong> masing-masing anggota (misal 50rb, 75rb, 100rb), lalu centang bulan yang sudah lunas.</span>
             </div>
             <button type="button" onclick="applyUniformRateToDraft()" class="px-2.5 py-1.5 rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 text-[11px] font-bold text-slate-700 shrink-0 cursor-pointer">
@@ -1198,8 +1204,8 @@
       <div class="p-4 space-y-4 overflow-y-auto">
         <div class="grid grid-cols-2 gap-2"><div class="rounded-xl bg-blue-50 p-3"><p class="text-xs text-blue-800">Aktif</p><strong id="team-active-count" class="text-lg text-blue-900">0</strong></div><div class="rounded-xl bg-stone-100 p-3"><p class="text-xs text-slate-600">Nonaktif</p><strong id="team-inactive-count" class="text-lg">0</strong></div></div>
         <label class="block text-xs font-bold">PIC / Pelapor *<input id="team-pic" list="icsc-members-datalist" class="mt-1 w-full px-3 py-2 rounded-xl border border-stone-200" placeholder="Nama pelapor" /></label>
-        <label class="block text-xs font-bold">Bulan efektif (matriks 2026)<select id="team-effective" data-searchable="true" class="mt-1 w-full px-3 py-2 rounded-xl border border-stone-200 bg-white text-xs font-bold"></select></label>
-        <p class="text-xs text-slate-500">Anggota keluar tidak ditagih sejak bulan efektif; pembayaran sebelumnya tetap ada. Pilih Januari untuk anggota lama saat migrasi awal. Pilih Setelah 2026 untuk perubahan yang tidak memengaruhi matriks 2026.</p>
+        <label class="block text-xs font-bold">Bulan efektif (<span class="dues-period-label">2026</span>)<select id="team-effective" data-searchable="true" class="mt-1 w-full px-3 py-2 rounded-xl border border-stone-200 bg-white text-xs font-bold"></select></label>
+        <p class="text-xs text-slate-500">Anggota keluar tidak ditagih sejak bulan efektif; pembayaran sebelumnya tetap ada. Pilih Januari untuk anggota lama saat migrasi awal. Perubahan berlaku pada periode iuran terpilih. Periode yang sudah tersimpan tidak ikut diubah.</p>
         <div class="border rounded-2xl border-stone-200 p-3 space-y-2"><h4 class="text-sm font-extrabold">Tambah anggota / impor daftar</h4><p class="text-xs text-slate-500">Satu nama per baris. Opsional: nama;nominal iuran. Contoh: Budi;50000. Nama tanpa tarif menggunakan tarif default di bawah.</p><label class="block text-xs font-bold">Tarif default (Rp)<input id="team-default-rate" inputmode="numeric" oninput="handleCurrencyInput(this)" class="mt-1 w-full px-3 py-2 border border-stone-200 rounded-xl" /></label><textarea id="team-bulk" rows="4" class="w-full border border-stone-200 rounded-xl p-3 text-sm" placeholder="Budi;50000&#10;Siti;75000&#10;Andi"></textarea><button onclick="saveTeamBulk()" class="w-full rounded-xl bg-blue-700 text-white p-2.5 text-xs font-bold">Simpan Anggota</button></div>
         <div><h4 class="text-sm font-extrabold mb-2">Daftar anggota</h4><input id="team-search" oninput="renderTeamList()" class="w-full border border-stone-200 rounded-xl p-2.5 text-sm mb-2" placeholder="Cari nama anggota..." /><div id="team-list" class="space-y-2"></div></div>
         <button onclick="openMigrationFromTeam()" class="w-full p-3 rounded-xl border border-blue-200 text-blue-800 text-xs font-bold">Lanjut ke Migrasi Awal</button>
@@ -1410,6 +1416,7 @@
 
     const REMOTE = API_URL.trim() !== "" && API_URL !== "URL_WEB_APP_APPS_SCRIPT_DISINI";
     let appState = REMOTE ? emptyLedger() : loadState();
+    let duesYear=Math.max(2026,Number(todayID().slice(0,4)));
     let revisionToken = null, busy = false, onlineReady = false, pinReady = false;
     let activeTypeFilter = 'ALL';
     let hideBalance = false;
@@ -1433,7 +1440,7 @@ function applyLedgerAction(source,action,p,id,today){
  const pic=textValue(p.pic,'PIC / Pelapor',100);
  const pocket=k=>{const a=s.pockets.find(x=>x.id===k);requireRule(a,'Kantong tidak ditemukan.');return a;};
  const member=n=>{const a=s.teamDues.find(x=>x.name===n);requireRule(a,'Anggota tidak ditemukan.');return a;};
- const add=(t,suffix='')=>{const tid='TRX-'+id+suffix;requireRule(!s.transactions.some(x=>x.id===tid),'ID transaksi sudah ada.');s.transactions.unshift({id:tid,date:today,type:'Masuk',pocketId:'main',pocketName:'Kas Utama',category:'Alokasi Kantong',description:'',method:'Transfer',pic,amount:0,receiptFile:'',receiptUrl:'',merchant:'ICSC',duesMember:'',duesMonth:-1,...t});};
+ const add=(t,suffix='')=>{const tid='TRX-'+id+suffix;requireRule(!s.transactions.some(x=>x.id===tid),'ID transaksi sudah ada.');s.transactions.unshift({id:tid,date:today,type:'Masuk',pocketId:'main',pocketName:'Kas Utama',category:'Alokasi Kantong',description:'',method:'Transfer',pic,amount:0,receiptFile:'',receiptUrl:'',merchant:'ICSC',duesMember:'',duesMonth:-1,duesYear:0,...t});};
  const allocation=(a,delta,suffix='')=>{if(delta)add({type:delta>0?'Masuk':'Keluar',pocketId:a.id,pocketName:a.name,description:delta>0?'Alokasi ke '+a.name:'Pengembalian dari '+a.name,amount:Math.abs(delta)},suffix);};
  const balanceCheck=()=>{const b=ledgerTotals(s);requireRule(b.tunai>=0&&b.rekening>=0,'Saldo metode pembayaran tidak mencukupi.');requireRule(s.pockets.every(x=>x.current>=0),'Saldo kantong tidak mencukupi.');};
  const monthIndex=v=>{requireRule(Number.isInteger(v)&&v>=0&&v<12,'Bulan iuran tidak valid.');return v;};
@@ -1446,7 +1453,7 @@ function applyLedgerAction(source,action,p,id,today){
   const description=textValue(p.description,'Keterangan',500);let pocketName='Kas Utama';
   if(p.pocketId!=='main'){const a=pocket(p.pocketId);pocketName=a.name;a.current=type==='Masuk'?a.current+amount:Math.max(0,a.current-amount);}
   let duesMember='',duesMonth=-1;if(p.duesMember){requireRule(type==='Masuk'&&category==='Iuran Rutin','Iuran harus pemasukan.');const m=member(p.duesMember);duesMonth=monthIndex(p.duesMonth);duesMember=m.name;m.status[duesMonth]=money(m.status[duesMonth]+amount);m.lastPic=pic;}
-  add({date,type,pocketId:p.pocketId,pocketName,category,description,method,amount,receiptFile:p.receiptFile||'',receiptUrl:p.receiptUrl||'',merchant:type==='Masuk'?'PENERIMAAN KAS ICSC':'PENGELUARAN KAS ICSC',duesMember,duesMonth});balanceCheck();break;}
+  add({date,type,pocketId:p.pocketId,pocketName,category,description,method,amount,receiptFile:p.receiptFile||'',receiptUrl:p.receiptUrl||'',merchant:type==='Masuk'?'PENERIMAAN KAS ICSC':'PENGELUARAN KAS ICSC',duesMember,duesMonth,duesYear:duesMember?(p.duesYear||2026):0});balanceCheck();break;}
  case 'SAVE_POCKET': {
   const prior=ledgerTotals(s);
   if(p.mode==='create'){const a={id:'pkt-'+id,name:textValue(p.name,'Nama kantong',100),emoji:p.emoji,target:money(p.target===undefined?0:p.target),current:money(p.initial)};requireRule(['🏖️','🎁','🛡️','🍽️','💻','🎯'].includes(a.emoji),'Ikon tidak valid.');requireRule(!s.pockets.some(x=>x.name.toLowerCase()===a.name.toLowerCase()),'Nama kantong sudah digunakan.');s.pockets.push(a);allocation(a,a.current);}
@@ -1455,7 +1462,7 @@ function applyLedgerAction(source,action,p,id,today){
  case 'DELETE_POCKET':{const a=pocket(p.pocketId);allocation(a,-a.current);s.pockets=s.pockets.filter(x=>x.id!==a.id);break;}
  case 'UPDATE_DUES':{
   const startMonth=v=>{requireRule(Number.isInteger(v)&&v>=0&&v<=12,'Bulan efektif tidak valid.');return v;};
-  const createMember=d=>{const name=textValue(d.name,'Nama anggota',100);requireRule(!s.teamDues.some(x=>x.name.toLowerCase()===name.toLowerCase()),'Nama anggota sudah ada: '+name);const start=startMonth(d.startMonth===undefined?0:d.startMonth);s.teamDues.push({name,rate:money(d.rate,true),status:Array(12).fill(0),lastPic:pic,memberStatus:'Active',eligibleMonths:'N'.repeat(start)+'Y'.repeat(12-start)});};
+  const createMember=d=>{const name=textValue(d.name,'Nama anggota',100);requireRule(!s.teamDues.some(x=>x.name.toLowerCase()===name.toLowerCase()),'Nama anggota sudah ada: '+name);const start=startMonth(d.startMonth===undefined?0:d.startMonth);s.teamDues.push({name,rate:money(d.rate,true),status:Array(12).fill(0),lastPic:pic,memberStatus:'Active',eligibleMonths:'N'.repeat(start)+'Y'.repeat(12-start),year:p.duesYear||2026});};
   if(p.mode==='addMember')createMember(p);
   else if(p.mode==='bulkAdd'){requireRule(Array.isArray(p.members)&&p.members.length>0&&p.members.length<=200,'Maksimal 200 anggota per impor.');p.members.forEach(createMember);}
   else if(p.mode==='setMemberStatus'){const m=member(p.name),start=startMonth(p.effectiveMonth);requireRule(['Active','Inactive'].includes(p.memberStatus),'Status anggota tidak valid.');requireRule(m.memberStatus!==p.memberStatus,'Status anggota sudah sama.');m.memberStatus=p.memberStatus;m.eligibleMonths=validEligibility(m.eligibleMonths).slice(0,start)+(memberActive(m)?'Y':'N').repeat(12-start);m.lastPic=pic;}
@@ -1466,7 +1473,7 @@ function applyLedgerAction(source,action,p,id,today){
    const reason=textValue(p.reason,'Alasan koreksi',300),delta=amount-prior;
    if(p.correction==='cash'&&delta){requireRule(['Tunai','Transfer'].includes(p.method),'Pilih lokasi dana yang dikoreksi.');let pocketName='Kas Utama';
     if(p.pocketId!=='main'){const a=pocket(p.pocketId);pocketName=a.name;a.current=delta>0?money(a.current+delta):Math.max(0,a.current+delta);}
-    add({type:delta>0?'Masuk':'Keluar',pocketId:p.pocketId,pocketName,category:'Koreksi Iuran Anggota',description:'Koreksi iuran '+m.name+' bulan '+(month+1)+'/2026: '+prior+' → '+amount+'; '+reason,method:p.method,amount:Math.abs(delta),duesMember:m.name,duesMonth:month});balanceCheck();
+    add({type:delta>0?'Masuk':'Keluar',pocketId:p.pocketId,pocketName,category:'Koreksi Iuran Anggota',description:'Koreksi iuran '+m.name+' bulan '+(month+1)+'/'+(p.duesYear||2026)+': '+prior+' → '+amount+'; '+reason,method:p.method,amount:Math.abs(delta),duesMember:m.name,duesMonth:month,duesYear:p.duesYear||2026});balanceCheck();
    }
    m.status[month]=amount;m.lastPic=pic;
   } else {requireRule(p.mode==='setMonth','Mode iuran tidak valid.');const m=member(p.name);m.status[monthIndex(p.month)]=money(p.amount);m.lastPic=pic;}break;}
@@ -1999,7 +2006,7 @@ function applyLedgerAction(source,action,p,id,today){
       document.getElementById('trx-amount').value = '';
       document.getElementById('trx-desc').value = '';
       document.getElementById('trx-dues-member').value = 'NONE';
-      document.getElementById('trx-dues-month').value = todayID().slice(0,4)==='2026' ? String(Number(todayID().slice(5,7))-1) : '11';
+      document.getElementById('trx-dues-month').value = String(defaultDuesMonth());
       lastAutoGeneratedDesc = '';
       document.getElementById('receipt-file-label').textContent = 'Upload Foto Struk / Bukti Transfer';
       setFormTrxType(defaultType);
@@ -2115,7 +2122,7 @@ function applyLedgerAction(source,action,p,id,today){
 
 
 
-      const autoDesc = `Iuran Kas Bulanan - ${member.name} (${MONTHS_FULL[monthIdx]} 2026)`;
+      const autoDesc = `Iuran Kas Bulanan - ${member.name} (${MONTHS_FULL[monthIdx]} ${duesYear})`;
       if (!descInput.value.trim() || descInput.value === lastAutoGeneratedDesc) {
         descInput.value = autoDesc;
         lastAutoGeneratedDesc = autoDesc;
@@ -2123,8 +2130,8 @@ function applyLedgerAction(source,action,p,id,today){
 
       const alreadyPaidAmt = member.status[monthIdx] || 0;
       hintEl.innerHTML = alreadyPaidAmt > 0
-        ? `<span class="text-amber-700 font-bold">Catatan: ${escapeHTML(member.name)} sudah menyetor ${formatRupiah(alreadyPaidAmt)} untuk ${MONTHS_FULL[monthIdx]} 2026. Setoran baru akan ditambahkan ke nominal bulan tersebut.</span>`
-        : `Masukkan nominal berapa pun sesuai setoran <strong>${escapeHTML(member.name)}</strong> — otomatis ditambahkan ke setoran bulan <strong>${MONTHS_FULL[monthIdx]} 2026</strong>.`;
+        ? `<span class="text-amber-700 font-bold">Catatan: ${escapeHTML(member.name)} sudah menyetor ${formatRupiah(alreadyPaidAmt)} untuk ${MONTHS_FULL[monthIdx]} ${duesYear}. Setoran baru akan ditambahkan ke nominal bulan tersebut.</span>`
+        : `Masukkan nominal berapa pun sesuai setoran <strong>${escapeHTML(member.name)}</strong> — otomatis ditambahkan ke setoran bulan <strong>${MONTHS_FULL[monthIdx]} ${duesYear}</strong>.`;
     }
 
     function clearTrxReceipt(){const f=document.getElementById('trx-receipt-file');f.value='';document.getElementById('receipt-file-label').textContent='Upload Foto Struk / Bukti Transfer';document.getElementById('trx-receipt-meta').hidden=true;document.getElementById('trx-receipt-size').textContent='';}
@@ -2139,7 +2146,7 @@ function applyLedgerAction(source,action,p,id,today){
       e.preventDefault(); if(busy) return;
       const type=val('trx-type-input'), m=val('trx-dues-member'), member=type==='Masuk'&&trxIsDues&&m!=='NONE'?appState.teamDues[Number(m)]:null;
       if(type==='Masuk'&&trxIsDues&&!member)return showToast('Pilih anggota pembayar iuran terlebih dahulu.','error');
-      const payload={type,date:val('trx-date'),amount:amt('trx-amount'),pocketId:val('trx-pocket'),category:val('trx-category'),method:val('trx-method'),pic:val('trx-pic'),description:val('trx-desc'),duesMember:member?member.name:'',duesMonth:member?Number(val('trx-dues-month')):-1};
+      const payload={type,date:val('trx-date'),amount:amt('trx-amount'),pocketId:val('trx-pocket'),category:val('trx-category'),method:val('trx-method'),pic:val('trx-pic'),description:val('trx-desc'),duesMember:member?member.name:'',duesMonth:member?Number(val('trx-dues-month')):-1,duesYear};
       if(!payload.pocketId)return showToast('Pilih sumber / tujuan alokasi terlebih dahulu.','error');
       try{applyLedgerAction(appState,'ADD_TRANSACTION',payload,'preview-'+Date.now(),todayID());}catch(err){return showToast(err.message,'error');}
       const file=document.getElementById('trx-receipt-file').files[0];
@@ -2149,8 +2156,8 @@ function applyLedgerAction(source,action,p,id,today){
     // =========================================================
     // ADD NEW TEAM MEMBER MODAL HANDLERS
     // =========================================================
-    function defaultEffectiveMonth(){return todayID().slice(0,4)==='2026'?Number(todayID().slice(5,7))-1:12;}
-    function openTeamModal(){if(busy||!onlineReady)return showToast('Data belum siap.','error');const sel=document.getElementById('team-effective');sel.replaceChildren(...MONTHS_FULL.map((m,i)=>new Option(m+' 2026',String(i))),new Option('Setelah 2026','12'));sel.value=String(defaultEffectiveMonth());document.getElementById('team-default-rate').value=String(DEFAULT_DUES_FEE);document.getElementById('team-pic').value='';document.getElementById('team-bulk').value='';document.getElementById('team-search').value='';const modal=document.getElementById('team-modal');modal.classList.remove('hidden');modal.classList.add('flex');renderTeamList();refreshAllSearchableSelects();queueIcons();}
+    function defaultEffectiveMonth(){return defaultDuesMonth();}
+    function openTeamModal(){if(busy||!onlineReady)return showToast('Data belum siap.','error');const sel=document.getElementById('team-effective');sel.replaceChildren(...MONTHS_FULL.map((m,i)=>new Option(m+' '+duesYear,String(i))),new Option('Setelah Desember '+duesYear,'12'));sel.value=String(defaultEffectiveMonth());document.getElementById('team-default-rate').value=String(DEFAULT_DUES_FEE);document.getElementById('team-pic').value='';document.getElementById('team-bulk').value='';document.getElementById('team-search').value='';const modal=document.getElementById('team-modal');modal.classList.remove('hidden');modal.classList.add('flex');renderTeamList();refreshAllSearchableSelects();queueIcons();}
     function closeTeamModal(){if(busy)return;const modal=document.getElementById('team-modal');modal.classList.add('hidden');modal.classList.remove('flex');}
     function editDialog(title,description,fields,read,submit='Lanjut ke PIN'){
       return new Promise(resolve=>{const d=document.getElementById('edit-dialog'),f=document.getElementById('edit-form'),area=document.getElementById('edit-fields'),err=document.getElementById('edit-error');if(d.open){resolve(null);return;}let result=null;document.getElementById('edit-title').textContent=title;document.getElementById('edit-description').textContent=description;document.getElementById('edit-submit').textContent=submit;area.innerHTML=fields;err.textContent='';document.getElementById('edit-x').onclick=document.getElementById('edit-cancel').onclick=()=>d.close();f.onsubmit=e=>{e.preventDefault();try{result=read();d.close();}catch(error){err.textContent=error.message;}};d.onclose=()=>{for(const select of area.querySelectorAll('select'))searchableRegistry.delete(select);area.replaceChildren();d.onclose=null;f.onsubmit=null;resolve(result);};d.showModal();queueIcons();});
@@ -2164,13 +2171,14 @@ function applyLedgerAction(source,action,p,id,today){
     function openMigrationFromTeam(){closeTeamModal();openMigrationModal();}
     function renderTeamList(){const q=val('team-search').toLowerCase(),list=document.getElementById('team-list');document.getElementById('team-active-count').textContent=appState.teamDues.filter(memberActive).length;document.getElementById('team-inactive-count').textContent=appState.teamDues.filter(m=>!memberActive(m)).length;list.replaceChildren();appState.teamDues.forEach((m,i)=>{if(!m.name.toLowerCase().includes(q))return;const active=memberActive(m),r=document.createElement('div');r.className='team-row flex flex-wrap justify-between gap-2 items-center border border-stone-200 rounded-xl p-3';r.innerHTML=`<div class="min-w-0 flex-1"><p class="font-bold text-sm">${escapeHTML(m.name)}</p><p class="text-xs text-slate-600">${formatRupiah(m.rate)} / bulan · ${active?'Aktif':'Nonaktif'}</p></div><div class="flex gap-1 flex-wrap"><button onclick="editTeamRate(${i})" class="border border-stone-200 rounded-lg p-2 text-xs font-bold">Ubah tarif</button><button onclick="changeTeamStatus(${i})" class="rounded-lg p-2 text-xs font-bold ${active?'bg-rose-50 text-rose-700':'bg-blue-50 text-blue-700'}">${active?'Nonaktifkan':'Aktifkan'}</button></div>`;list.append(r);});if(!list.children.length)list.textContent='Belum ada anggota yang cocok.';}
     async function saveTeamBulk(){if(busy)return;try{const startMonth=Number(val('team-effective')),rate=amt('team-default-rate');const members=val('team-bulk').split(/\r?\n/).filter(x=>x.trim()).map(line=>{const parts=line.split(';');requireRule(parts.length<=2,'Format harus nama;nominal.');const name=textValue(parts[0],'Nama anggota',100);const raw=parts[1]?.trim();requireRule(!raw||/^\d[\d.]*$/.test(raw),'Tarif tidak valid: '+name);return {name,rate:raw?parseRupiahInput(raw):rate,startMonth};});if(await mutate('UPDATE_DUES',{mode:'bulkAdd',members,pic:val('team-pic')})){document.getElementById('team-bulk').value='';renderTeamList();}}catch(e){showToast(e.message,'error');}}
-    async function changeTeamStatus(i){if(busy)return;const m=appState.teamDues[i];if(!m)return;const memberStatus=memberActive(m)?'Inactive':'Active',effectiveMonth=Number(val('team-effective'));if(!await askConfirm('Ubah status anggota',(memberStatus==='Inactive'?'Nonaktifkan ':'Aktifkan ')+m.name+' mulai '+(effectiveMonth===12?'setelah 2026':MONTHS_FULL[effectiveMonth]+' 2026')+'? Histori pembayaran tetap disimpan.','Lanjut ke PIN'))return;await mutate('UPDATE_DUES',{mode:'setMemberStatus',name:m.name,memberStatus,effectiveMonth,pic:val('team-pic')});}
+    async function changeTeamStatus(i){if(busy)return;const m=appState.teamDues[i];if(!m)return;const memberStatus=memberActive(m)?'Inactive':'Active',effectiveMonth=Number(val('team-effective'));if(!await askConfirm('Ubah status anggota',(memberStatus==='Inactive'?'Nonaktifkan ':'Aktifkan ')+m.name+' mulai '+(effectiveMonth===12?'setelah '+duesYear:MONTHS_FULL[effectiveMonth]+' '+duesYear)+'? Histori pembayaran tetap disimpan.','Lanjut ke PIN'))return;await mutate('UPDATE_DUES',{mode:'setMemberStatus',name:m.name,memberStatus,effectiveMonth,pic:val('team-pic')});}
     async function editTeamRate(i){if(busy)return;const m=appState.teamDues[i];if(!m)return;const rate=await editDialog('Ubah Tarif Iuran',m.name+' · Setoran lama tidak berubah.',editMoney('edit-rate','Tarif baru (Rp)',m.rate),()=>readEditMoney('edit-rate',true));if(rate===null)return;await mutate('UPDATE_DUES',{mode:'setRate',name:m.name,rate,pic:val('team-pic')});}
 
     // =========================================================
     // HISTORICAL MIGRATION & BULK CHECK MODAL
     // =========================================================
     function openMigrationModal() {
+      if(busy||!onlineReady||!pinReady)return showToast('Koneksi dan PIN backend harus siap.','error');
       document.getElementById("migration-pic").value="";
       const stats = calculateBalances();
       document.querySelector('input[name="migration-mode"][value="both"]').checked=true;syncMigrationMode();
@@ -2267,7 +2275,7 @@ function applyLedgerAction(source,action,p,id,today){
               type="text"
               value="${formattedRate}"
               inputmode="numeric"
-              oninput="handleMemberMigrationRateChange(${mIdx}, this)"
+              aria-label="Tarif ${escapeHTML(m.name)}" oninput="handleMemberMigrationRateChange(${mIdx}, this)"
               class="w-20 px-2 py-1 rounded-lg border border-blue-200 bg-white text-[11px] font-extrabold text-blue-900 tabular-nums text-right focus:outline-none focus:border-blue-600"
             />
           </td>
@@ -2275,8 +2283,8 @@ function applyLedgerAction(source,action,p,id,today){
         m.status.forEach((amt, colIdx) => {
           const checked = amt > 0;
           html += `
-            <td class="py-1.5 px-1 text-center">
-              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleMigrationCell(${mIdx}, ${colIdx}, this.checked)" title="${checked ? formatRupiah(amt) : 'Belum Bayar'}" class="w-4 h-4 rounded accent-blue-700 cursor-pointer" />
+            <td data-month="${MONTHS_SHORT[colIdx]}" class="py-1.5 px-1 text-center">
+              <input type="checkbox" aria-label="${escapeHTML(m.name)} ${MONTHS_FULL[colIdx]} ${duesYear}" ${checked ? 'checked' : ''} onchange="toggleMigrationCell(${mIdx}, ${colIdx}, this.checked)" title="${checked ? formatRupiah(amt) : 'Belum Bayar'}" class="w-4 h-4 rounded accent-blue-700 cursor-pointer" />
             </td>
           `;
         });
@@ -2332,11 +2340,11 @@ function applyLedgerAction(source,action,p,id,today){
       let totalSlots = 0;
       let paidSlots = 0;
       let totalCollectedRupiah = 0;
-      let decUnpaidCount = 0;
+      let decUnpaidCount = 0; const cutoff=duesCutoff(todayID()), summaryMonth=defaultDuesMonth();
 
       appState.teamDues.forEach((member, mIdx) => {
         let memberPaidTotal = 0;
-        if (memberEligible(member,11) && !(member.status[11]>0)) decUnpaidCount++;
+        if (summaryMonth<=cutoff && memberEligible(member,summaryMonth) && !(member.status[summaryMonth]>0)) decUnpaidCount++;
 
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-stone-50/80 transition';
@@ -2348,22 +2356,23 @@ function applyLedgerAction(source,action,p,id,today){
         `;
 
         member.status.forEach((paidAmt, monthIdx) => {
-          const eligible=memberEligible(member,monthIdx);if(eligible)totalSlots++;
+          const eligible=memberEligible(member,monthIdx);if(eligible&&monthIdx<=cutoff)totalSlots++;
           const isPaid = paidAmt > 0;
           if (isPaid) {
-            if(eligible)paidSlots++;
+            if(eligible&&monthIdx<=cutoff)paidSlots++;
             memberPaidTotal += paidAmt;
             totalCollectedRupiah += paidAmt;
           }
 
+          const dueNow=eligible&&monthIdx<=cutoff;
           const pillClass = isPaid
             ? 'bg-blue-100 text-blue-900 border-blue-200 hover:bg-blue-200/80'
-            : eligible?'bg-rose-50 text-rose-600 border-rose-200 hover:bg-rose-100':'bg-stone-100 text-slate-500 border-stone-200';
+            : dueNow?'bg-rose-50 text-rose-600 border-rose-200 hover:bg-rose-100':'bg-stone-100 text-slate-500 border-stone-200';
 
           cellsHtml += `
-            <td class="py-2.5 px-1.5 text-center ${monthIdx === 11 ? 'bg-blue-50/40' : ''}">
-              <button onclick="toggleDuesStatus(${mIdx}, ${monthIdx})" title="${isPaid ? formatRupiah(paidAmt) : eligible?'Belum Bayar':'Tidak wajib bulan ini'}" class="w-full py-1 px-2 rounded-lg text-[11px] font-bold border transition cursor-pointer tabular-nums ${pillClass}">
-                ${isPaid ? formatShortK(paidAmt) : eligible?'Belum':'—'}
+            <td class="py-2.5 px-1.5 text-center ${monthIdx === summaryMonth ? 'bg-blue-50/40' : ''}">
+              <button onclick="toggleDuesStatus(${mIdx}, ${monthIdx})" title="${isPaid ? formatRupiah(paidAmt) : dueNow?'Belum Bayar':eligible?'Mendatang':'Tidak wajib bulan ini'}" class="w-full py-1 px-2 rounded-lg text-[11px] font-bold border transition cursor-pointer tabular-nums ${pillClass}">
+                ${isPaid ? formatShortK(paidAmt) : dueNow?'Belum':eligible?'Nanti':'—'}
               </button>
             </td>
           `;
@@ -2385,7 +2394,7 @@ function applyLedgerAction(source,action,p,id,today){
       document.getElementById('dues-summary-sub').textContent =
         `${paidSlots} dari ${totalSlots} bulan terbayar (Total ${formatRupiah(totalCollectedRupiah)})`;
       document.getElementById('dues-unpaid-dec-summary').textContent =
-        `Desember 2026: ${decUnpaidCount} orang belum bayar`;
+        cutoff<0?'Periode mendatang · belum jatuh tempo':`${MONTHS_FULL[summaryMonth]} ${duesYear}: ${decUnpaidCount} orang belum bayar`;
       document.getElementById('unpaid-dot-badge').textContent = decUnpaidCount;
       applyDuesView();
     }
@@ -2396,7 +2405,7 @@ function applyLedgerAction(source,action,p,id,today){
       const months=Array.from({length:12},(_,i)=>{const amount=Number(m.status[i])||0,eligible=memberEligible(m,i);return {month:i,amount,eligible,state:amount>0?'recorded':!eligible?'exempt':i>cutoff?'future':'unpaid'};});
       return {months,total:months.reduce((a,x)=>a+x.amount,0),unpaid:months.filter(x=>x.state==='unpaid').length,recorded:months.filter(x=>x.amount>0).length};
     }
-    function duesCutoff(date){const year=Number(date.slice(0,4));return year<2026?-1:year>2026?11:Number(date.slice(5,7))-1;}
+    function duesCutoff(date){const year=Number(date.slice(0,4));return year<duesYear?-1:year>duesYear?11:Number(date.slice(5,7))-1;}
     function setMemberFilter(f){memberFilter=f;memberLimit=12;renderMemberOverview();}
     function renderMemberOverview(){
       const list=document.getElementById('member-list'),q=val('member-search').toLowerCase();list.replaceChildren();
@@ -2413,25 +2422,26 @@ function applyLedgerAction(source,action,p,id,today){
     function renderMemberProfile(){
       const i=appState.teamDues.findIndex(m=>m.name===selectedMemberName);if(i<0){closeMemberProfile();return;}const m=appState.teamDues[i],v=memberProfileModel(m,duesCutoff(todayID())),el=document.getElementById('member-profile');
       document.getElementById('member-overview').classList.add('hidden');el.classList.remove('hidden');
-      el.innerHTML=`<button id="member-back" type="button" class="pk-btn outline" onclick="closeMemberProfile()"><i data-lucide="chevron-left" class="w-4 h-4"></i> Semua anggota</button><div class="pk-hero space-y-3"><div class="flex items-center gap-3"><i data-lucide="user-round" class="w-8 h-8 shrink-0"></i><div class="min-w-0"><small>Profil anggota · ${memberActive(m)?'Aktif':'Nonaktif'}</small><h2 class="text-xl font-extrabold break-words">${escapeHTML(m.name)}</h2></div></div><div><small>Total setoran tercatat 2026</small><div class="pk-amount">${formatRupiah(v.total)}</div></div><div class="grid grid-cols-2 gap-3"><div><small>Tarif saat ini / bulan</small><p class="font-bold">${formatRupiah(m.rate)}</p></div><div><small>Bulan belum ada setoran</small><p class="font-bold">${v.unpaid}</p></div></div></div><div class="pk-panel space-y-2"><h3 class="font-extrabold">Riwayat iuran 2026</h3><p class="pk-note">Nominal aktual, bukan target. Setoran fleksibel. Bulan tidak wajib dan bulan mendatang tidak dihitung sebagai belum bayar. Tarif sekarang bukan tarif historis.</p><div id="member-months" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div></div><div class="pk-panel flex flex-wrap items-center justify-between gap-2"><p class="pk-note">Koreksi pembayaran atau tarif memerlukan PIN bendahara.</p><button type="button" class="pk-btn outline" onclick="editTeamRate(${i})">Ubah tarif</button></div>`;
+      el.innerHTML=`<button id="member-back" type="button" class="pk-btn outline" onclick="closeMemberProfile()"><i data-lucide="chevron-left" class="w-4 h-4"></i> Semua anggota</button><div class="pk-hero space-y-3"><div class="flex items-center gap-3"><i data-lucide="user-round" class="w-8 h-8 shrink-0"></i><div class="min-w-0"><small>Profil anggota · ${memberActive(m)?'Aktif':'Nonaktif'}</small><h2 class="text-xl font-extrabold break-words">${escapeHTML(m.name)}</h2></div></div><div><small>Total setoran tercatat ${duesYear}</small><div class="pk-amount">${formatRupiah(v.total)}</div></div><div class="grid grid-cols-2 gap-3"><div><small>Tarif saat ini / bulan</small><p class="font-bold">${formatRupiah(m.rate)}</p></div><div><small>Bulan belum ada setoran</small><p class="font-bold">${v.unpaid}</p></div></div></div><div class="pk-panel space-y-2"><h3 class="font-extrabold">Riwayat iuran ${duesYear}</h3><p class="pk-note">Nominal aktual, bukan target. Setoran fleksibel. Bulan tidak wajib dan bulan mendatang tidak dihitung sebagai belum bayar. Tarif sekarang bukan tarif historis.</p><div id="member-months" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div></div><div class="pk-panel flex flex-wrap items-center justify-between gap-2"><p class="pk-note">Koreksi pembayaran atau tarif memerlukan PIN bendahara.</p><button type="button" class="pk-btn outline" onclick="editTeamRate(${i})">Ubah tarif</button></div>`;
       const list=document.getElementById('member-months'),labels={recorded:'Ada setoran',exempt:'Tidak wajib',future:'Belum waktunya',unpaid:'Belum ada setoran'};
       for(const x of v.months){const b=document.createElement('button');b.type='button';b.className='pk-panel flex items-center justify-between text-left gap-2 w-full';b.onclick=()=>toggleDuesStatus(i,x.month);b.innerHTML=`<span class="min-w-0"><strong class="block">${MONTHS_FULL[x.month]}</strong><span class="text-xs ${x.state==='unpaid'?'text-rose-700':x.state==='recorded'?'text-blue-700':'text-slate-500'}">${labels[x.state]}</span></span><span class="flex items-center gap-2"><strong class="text-sm">${formatRupiah(x.amount)}</strong><i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i></span>`;list.append(b);}queueIcons();
     }
 
     // View controls only: do not alter dues, member indices, or aggregate totals.
-    let duesMonthView = window.matchMedia('(max-width:767px)').matches ? Number(todayID().slice(5,7))-1 : -1;
+    let duesMonthView = window.matchMedia('(max-width:767px)').matches ? defaultDuesMonth() : -1;
     function applyDuesView(){
       const table=document.getElementById('dues-table'), q=document.getElementById('dues-search').value.trim().toLowerCase();
       let shown=0;Array.from(table.tBodies[0].rows).forEach((row,i)=>{const match=String(appState.teamDues[i]?.name||'').toLowerCase().includes(q);row.hidden=!match;if(match)shown++;});
       Array.from(table.rows).forEach(row=>Array.from(row.cells).forEach((cell,i)=>{cell.hidden=duesMonthView>=0&&i>=1&&i<=12&&i!==duesMonthView+1;}));
-      document.getElementById('dues-month-label').textContent=duesMonthView<0?'Semua bulan':MONTHS_FULL[duesMonthView]+' 2026';
+      document.getElementById('dues-month-label').textContent=duesMonthView<0?'Semua bulan':MONTHS_FULL[duesMonthView]+' '+duesYear;
       document.getElementById('dues-prev').disabled=duesMonthView===0;document.getElementById('dues-next').disabled=duesMonthView===11;
       document.getElementById('dues-view-toggle').textContent=duesMonthView<0?'Per bulan':'Setahun';
-      document.getElementById('dues-view-info').textContent=shown+' dari '+appState.teamDues.length+' anggota · '+(duesMonthView<0?'Geser tabel untuk melihat bulan lain.':'Ketuk nominal untuk koreksi. Total Setor tetap setahun.');
+      renderDuesCards(q);if(window.matchMedia('(max-width:767px)').matches){shown=document.querySelectorAll('#dues-card-list article').length;}document.getElementById('dues-view-info').textContent=shown+' dari '+appState.teamDues.length+' anggota · '+(window.matchMedia('(max-width:767px)').matches?'Ketuk nominal untuk koreksi atau nama untuk profil.':duesMonthView<0?'Geser tabel untuk melihat bulan lain.':'Ketuk nominal untuk koreksi. Total Setor tetap setahun.');
       table.classList.toggle('month-only',duesMonthView>=0);
     }
-    function moveDuesMonth(step){duesMonthView=duesMonthView<0?Number(todayID().slice(5,7))-1:Math.max(0,Math.min(11,duesMonthView+step));applyDuesView();}
-    function toggleDuesView(){duesMonthView=duesMonthView<0?Number(todayID().slice(5,7))-1:-1;applyDuesView();}
+    function renderDuesCards(q){const list=document.getElementById('dues-card-list');list.replaceChildren();const cutoff=duesCutoff(todayID());for(const [i,m] of appState.teamDues.entries()){const status=val('dues-card-status');if(!m.name.toLowerCase().includes(q)||(status!=='all'&&memberActive(m)!==(status==='active')))continue;const model=memberProfileModel(m,cutoff),months=duesMonthView<0?model.months:[model.months[duesMonthView]];const card=document.createElement('article');card.className='dues-member-card';card.innerHTML=`<button class="dues-card-heading" type="button" onclick="openMemberProfile(${i})"><span><strong>${escapeHTML(m.name)}</strong><small>${memberActive(m)?'Aktif':'Nonaktif'} · ${formatRupiah(m.rate)}/bulan</small></span><span aria-hidden="true">›</span></button><div class="dues-card-months ${duesMonthView<0?'year-grid':''}">${months.map(v=>{const labels={recorded:'Ada setoran',exempt:'Tidak wajib',future:'Mendatang',unpaid:'Belum bayar'};return `<button type="button" class="dues-month-card ${v.state}" onclick="toggleDuesStatus(${i},${v.month})" aria-label="${escapeHTML(m.name)} ${MONTHS_FULL[v.month]} ${duesYear}, ${formatRupiah(v.amount)}, koreksi"><span>${duesMonthView<0?MONTHS_SHORT[v.month]:MONTHS_FULL[v.month]}</span><strong>${formatRupiah(v.amount)}</strong><small>${labels[v.state]}</small></button>`}).join('')}</div><div class="dues-card-total"><span>Total setoran ${duesYear}</span><strong>${formatRupiah(model.total)}</strong></div>`;list.append(card);}if(!list.children.length){const msg=document.createElement('p');msg.className='pk-empty';msg.textContent='Tidak ada anggota yang cocok.';list.append(msg);}}
+    function moveDuesMonth(step){duesMonthView=duesMonthView<0?defaultDuesMonth():Math.max(0,Math.min(11,duesMonthView+step));applyDuesView();}
+    function toggleDuesView(){duesMonthView=duesMonthView<0?defaultDuesMonth():-1;applyDuesView();}
     function clearLedgerFilters(){document.getElementById('filter-search').value='';document.getElementById('filter-category').value='ALL';refreshAllSearchableSelects();setTypeFilter('ALL');}
     async function toggleDuesStatus(memberIdx,monthIdx){
       if(document.getElementById('edit-dialog').open)return;if(busy||!onlineReady||!pinReady)return showToast('Koneksi dan PIN backend harus siap.','error');const m=appState.teamDues[memberIdx];if(!m)return;const previous=m.status[monthIdx]||0;
@@ -2440,7 +2450,7 @@ function applyLedgerAction(source,action,p,id,today){
       <fieldset class="border border-slate-200 rounded-xl p-3 space-y-2"><legend class="px-1 text-xs font-bold">Jenis koreksi</legend><label class="flex gap-2 items-center text-sm font-bold"><input type="radio" name="correction-kind" value="cash" checked onchange="correctionPreview()"> Iuran &amp; saldo kas</label><label class="flex gap-2 items-center text-sm"><input type="radio" name="correction-kind" value="status" onchange="correctionPreview()"> Status iuran saja</label></fieldset>
       <div id="correction-cash-fields" class="space-y-3"><label class="block text-xs font-bold">Lokasi dana<select id="correction-method" data-searchable="true" class="${editInputClass}" onchange="correctionPreview()"><option value="">Pilih lokasi...</option>${['Tunai','Transfer'].map(k=>`<option value="${k}">${escapeHTML(locationLabel(k))}</option>`).join('')}</select></label><label class="block text-xs font-bold">Alokasi kantong<select id="correction-pocket" data-searchable="true" class="${editInputClass}" onchange="correctionPreview()"><option value="main">Umum / Operasional</option>${appState.pockets.map(k=>`<option value="${escapeHTML(k.id)}">${escapeHTML(k.name)}</option>`).join('')}</select></label></div>
       <label class="block text-xs font-bold">Alasan koreksi<input id="edit-reason" class="${editInputClass}" maxlength="300" required placeholder="Misal: pembayaran belum diterima"></label><label class="block text-xs font-bold">PIC / Pelapor<input id="edit-pic" list="icsc-members-datalist" class="${editInputClass}" maxlength="100" required placeholder="Nama bendahara"></label><div class="rounded-2xl bg-[#005CA9] text-white p-4 space-y-1"><div class="flex justify-between text-xs">Penyesuaian kas <strong id="correction-delta"></strong></div><div class="text-xs text-blue-100">Total kas setelah koreksi</div><div id="correction-total" class="text-xl font-extrabold"></div></div><p id="correction-note" class="text-xs text-slate-500"></p>`;
-      const promise=editDialog('Koreksi Iuran',m.name+' · '+MONTHS_FULL[monthIdx]+' 2026',fields,()=>{const amount=readEditMoney('edit-amount'),correction=document.querySelector('input[name="correction-kind"]:checked').value,method=val('correction-method'),pocketId=val('correction-pocket'),reason=textValue(val('edit-reason'),'Alasan koreksi',300),pic=textValue(val('edit-pic'),'PIC / Pelapor',100);const payload={mode:'setMonthReconcile',name:m.name,month:monthIdx,previous,amount,correction,method,pocketId,reason,pic};applyLedgerAction(appState,'UPDATE_DUES',payload,'preview-'+Date.now(),todayID());return payload;});
+      const promise=editDialog('Koreksi Iuran',m.name+' · '+MONTHS_FULL[monthIdx]+' '+duesYear,fields,()=>{const amount=readEditMoney('edit-amount'),correction=document.querySelector('input[name="correction-kind"]:checked').value,method=val('correction-method'),pocketId=val('correction-pocket'),reason=textValue(val('edit-reason'),'Alasan koreksi',300),pic=textValue(val('edit-pic'),'PIC / Pelapor',100);const payload={mode:'setMonthReconcile',name:m.name,month:monthIdx,duesYear,previous,amount,correction,method,pocketId,reason,pic};applyLedgerAction(appState,'UPDATE_DUES',payload,'preview-'+Date.now(),todayID());return payload;});
       const input=document.getElementById('edit-amount');input.dataset.previous=previous;input.dataset.rate=m.rate||DEFAULT_DUES_FEE;input.addEventListener('input',correctionPreview);refreshAllSearchableSelects();correctionPreview();const payload=await promise;if(payload)await mutate('UPDATE_DUES',payload);
     }
 
@@ -2482,13 +2492,14 @@ function applyLedgerAction(source,action,p,id,today){
         .map(p => `  • ${p.emoji} ${p.name}: *${formatRupiah(p.current)}*`)
         .join('\n');
 
+      const future=monthIdx>duesCutoff(todayID());
       const unpaidSection = unpaidMembers.length > 0
         ? unpaidMembers.map((name, i) => `${i + 1}. ${name}`).join('\n')
-        : '🎉 _Semua anggota tim ICSC sudah LUNAS bulan ini!_';
+        : 'Semua anggota yang wajib iuran memiliki setoran tercatat, atau tidak ada anggota wajib iuran.';
 
       const message =
 `📊 *UPDATE KAS & IURAN TIM ICSC*
-Periode: *${monthName} 2026*
+Periode: *${monthName} ${duesYear}*
 ━━━━━━━━━━━━━━━━━━━━
 
 💰 *POSISI SALDO SAAT INI*
@@ -2504,13 +2515,13 @@ ${pocketLines||'Belum ada kantong aktif.'}
 • Pengeluaran: -${formatRupiah(stats.keluarBulanIni)}
 
 ━━━━━━━━━━━━━━━━━━━━
-🔔 *REMINDER IURAN ${monthName.toUpperCase()} 2026*
+🔔 *${future?'RENCANA IURAN':'REMINDER IURAN'} ${monthName.toUpperCase()} ${duesYear}*
 Status: *${paidMembers.length}/${paidMembers.length+unpaidMembers.length} Anggota Terbayar*
 
 *Daftar Belum Bayar (${unpaidMembers.length} orang):*
 ${unpaidSection}
 
-Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai arahan bendahara. Kirim bukti transfer atau konfirmasi pembayaran kepada bendahara. Seluruh pencatatan pemasukan dan pengeluaran dilakukan oleh bendahara melalui *ICSC Pocket*. Jika ada pembayaran yang belum tercatat, silakan hubungi bendahara. 🙏\n\n📱 Pantau saldo kas, riwayat transaksi, kantong dan status iuran anggota melalui *ICSC Pocket*:\nhttps://icsc-pocket.vercel.app/`;
+${future?'Periode mendatang, belum jatuh tempo.':'Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai arahan bendahara.'} Kirim bukti transfer atau konfirmasi pembayaran kepada bendahara. Seluruh pencatatan pemasukan dan pengeluaran dilakukan oleh bendahara melalui *ICSC Pocket*. Jika ada pembayaran yang belum tercatat, silakan hubungi bendahara. 🙏\n\n📱 Pantau saldo kas, riwayat transaksi, kantong dan status iuran anggota melalui *ICSC Pocket*:\nhttps://icsc-pocket.vercel.app/`;
 
       document.getElementById('blast-wa-textarea').value = message;
     }
@@ -2849,10 +2860,10 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
       const wb = XLSX.utils.book_new();
 
       const mutasiData = [
-        ['LAPORAN MUTASI KAS DEPARTEMEN ICSC (2026)'],
+        ['LAPORAN MUTASI KAS DEPARTEMEN ICSC (SELURUH TAHUN)'],
         ['Total Saldo Kas', stats.totalSaldo, 'Kas Utama (Bebas)', stats.kasUtama, 'Total Kantong Dana', stats.totalKantong],
         [],
-        ['ID Transaksi', 'Tanggal', 'Tipe', 'Kantong', 'Kategori', 'Keterangan', 'Metode', 'PIC', 'Nominal (Rp)', 'File Bukti']
+        ['ID Transaksi', 'Tanggal', 'Tipe', 'Kantong', 'Kategori', 'Keterangan', 'Metode', 'PIC', 'Nominal (Rp)', 'File Bukti', 'Periode Iuran']
       ];
 
       appState.transactions.forEach(t => {
@@ -2866,7 +2877,8 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
           locationLabel(t.method),
           t.pic,
           t.type === 'Masuk' ? Number(t.amount) : -Number(t.amount),
-          (String(t.receiptUrl||'').startsWith('https://') ? t.receiptUrl : t.receiptFile)
+          (String(t.receiptUrl||'').startsWith('https://') ? t.receiptUrl : t.receiptFile),
+          t.duesMember&&t.duesMonth>=0?MONTHS_FULL[t.duesMonth]+' '+(t.duesYear||2026):''
         ]);
       });
 
@@ -2895,11 +2907,11 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
       });
       const wsIuran = XLSX.utils.aoa_to_sheet(iuranRows);
       wsIuran['!cols'] = [{ wch: 22 },{wch:12},{wch:16}, ...MONTHS_SHORT.map(() => ({ wch: 10 })), { wch: 18 }];
-      XLSX.utils.book_append_sheet(wb, wsIuran, 'Iuran Anggota 2026');
+      XLSX.utils.book_append_sheet(wb, wsIuran, 'Iuran Anggota '+duesYear);
 
       const opRows=[['ID','Tanggal','Saldo Sistem',locationLabel('Tunai'),locationLabel('Transfer'),'Selisih','PIC','Catatan'],...appState.opnameLogs.map(o=>[o.id,o.date,o.systemBalance,o.physicalCash,o.bankBalance,o.diff,o.pic,o.note])];
       XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(opRows),'Cash Opname');
-      XLSX.writeFile(wb, 'ICSC_Pocket_Laporan_Kas_2026.xlsx');
+      XLSX.writeFile(wb, 'ICSC_Pocket_Kas_Iuran_'+duesYear+'.xlsx');
       showToast('File Excel (.xlsx) lengkap 4 sheet berhasil diunduh!', 'success');
     }
 
@@ -2975,11 +2987,11 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
         headStyles: { fillColor: [15, 23, 42], textColor: [255, 255, 255] }
       });
 
-      doc.addPage('a4','landscape'); doc.text('Matriks Iuran 2026 (Rp)',14,16);
+      doc.addPage('a4','landscape'); doc.text('Matriks Iuran '+duesYear+' (Rp)',14,16);
       doc.autoTable({startY:20,head:[['Anggota','Status','Tarif',...MONTHS_SHORT,'Total']],body:appState.teamDues.map(m=>[m.name,memberActive(m)?'Aktif':'Nonaktif',String(m.rate),...m.status.map(String),String(m.status.reduce((a,b)=>a+b,0))]),styles:{fontSize:7},headStyles:{fillColor:[0,92,169]}});
       doc.addPage('a4','landscape'); doc.text('Riwayat Cash Opname',14,16);
       doc.autoTable({startY:20,head:[['Tanggal','Saldo Sistem',locationLabel('Tunai'),locationLabel('Transfer'),'Selisih','PIC','Catatan']],body:appState.opnameLogs.map(o=>[o.date,o.systemBalance,o.physicalCash,o.bankBalance,o.diff,o.pic,o.note]),styles:{fontSize:8},headStyles:{fillColor:[0,92,169]}});
-      doc.save('ICSC_Pocket_Laporan_Kas_2026.pdf');
+      doc.save('ICSC_Pocket_Kas_Iuran_'+duesYear+'.pdf');
       showToast('File PDF laporan kas berhasil diunduh!', 'success');
     }
 
@@ -3001,7 +3013,13 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
     async function saveLocations(e){e.preventDefault();const p={cash:val('loc-cash'),bank:val('loc-bank'),pic:val('loc-pic')};try{applyLedgerAction(appState,'SAVE_LOCATIONS',p,'preview-'+Date.now(),todayID());}catch(err){return showToast(err.message,'error');}if(await mutate('SAVE_LOCATIONS',p))closeLocations();}
     const BASE_CATEGORIES=['Iuran Rutin','Dana Perusahaan','Konsumsi Rapat','Perlengkapan ATK','Dana Sosial','Operasional Lainnya'];
     function syncCategories(){const list=[...new Set([...BASE_CATEGORIES,...appState.transactions.map(t=>t.category)])];for(const id of ['filter-category','trx-category']){const sel=document.getElementById(id),old=sel.value,filter=id==='filter-category';const options=filter?['ALL',...list,'Saldo Awal','Alokasi Kantong'] : list.filter(x=>!['Saldo Awal','Alokasi Kantong','Koreksi Iuran Anggota'].includes(x));sel.replaceChildren(...[...new Set(options)].map(x=>new Option(x==='ALL'?'Semua Kategori':x,x)));if(Array.from(sel.options).some(o=>o.value===old))sel.value=old;}refreshAllSearchableSelects();}
+    function defaultDuesMonth(){const current=Number(todayID().slice(0,4));return duesYear<current?11:duesYear>current?0:Number(todayID().slice(5,7))-1;}
+    function syncYearUI(){const sel=document.getElementById('dues-year-select'),current=Number(todayID().slice(0,4));if(!sel.options.length)for(let y=2026;y<=Math.max(2026,current+1);y++)sel.add(new Option(String(y),String(y)));sel.value=String(duesYear);document.getElementById('dues-title-year').textContent=duesYear;document.getElementById('dues-progress-year').textContent=duesYear;document.querySelectorAll('.dues-period-label').forEach(e=>e.textContent=duesYear);for(const id of ['trx-dues-month','blast-month-select']){const el=document.getElementById(id);Array.from(el.options).forEach((o,i)=>o.textContent=MONTHS_FULL[i]+' '+duesYear);if(el.dataset.year!==String(duesYear)){el.value=String(defaultDuesMonth());el.dataset.year=String(duesYear);}}
+      document.getElementById('dues-year-note').textContent=appState.duesInherited?'Daftar tim dibawa dari tahun sebelumnya; setoran baru Rp0. Saldo kas tetap gabungan.':'Saldo kas gabungan seluruh tahun. Iuran mengikuti periode terpilih.';
+    }
+    async function changeDuesYear(v){if(busy||exportBusy||!REMOTE||document.querySelector('dialog[open], [id$="-modal"]:not(.hidden)')){syncYearUI();refreshAllSearchableSelects();return;}const y=Number(v);if(!Number.isInteger(y)||y<2026||y>Number(todayID().slice(0,4))+1||y===duesYear)return;duesYear=y;selectedMemberName=null;closeMemberProfile();duesMonthView=window.matchMedia('(max-width:767px)').matches?defaultDuesMonth():-1;appState={...appState,teamDues:[],duesInherited:false};syncYearUI();renderDuesMatrix();renderMemberOverview();await loadRemote();}
     function refreshAllUI() {
+      syncYearUI();
       syncCategories();syncLocationLabels();
       syncMemberDropdowns();
       updateKPIs();
@@ -3024,21 +3042,21 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
     async function apiCall(action,payload,id,pin){
       if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(API_URL.trim()))throw new Error('API_URL harus URL Web App /exec.');
       const isGet=action==='GET_ALL_STATE'; const abort=new AbortController();const timeout=setTimeout(()=>abort.abort(),60000);
-      try{const response=await fetch(API_URL.trim()+(isGet?'?action=GET_ALL_STATE&_='+Date.now():''),{method:isGet?'GET':'POST',redirect:'follow',credentials:'omit',cache:'no-store',signal:abort.signal,...(isGet?{}:{headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,payload,requestId:id,revision:revisionToken,authProtocol:PIN_PROTOCOL,pin})})});
+      try{const response=await fetch(API_URL.trim()+(isGet?'?action=GET_ALL_STATE&year='+duesYear+'&_='+Date.now():''),{method:isGet?'GET':'POST',redirect:'follow',credentials:'omit',cache:'no-store',signal:abort.signal,...(isGet?{}:{headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,year:duesYear,payload,requestId:id,revision:revisionToken,authProtocol:PIN_PROTOCOL,pin})})});
       if(!response.ok)throw new Error('HTTP '+response.status);const result=await response.json();if(!result.ok){const e=new Error(result.error||'API gagal');e.code=result.code;throw e;}return result;
       }finally{clearTimeout(timeout);}
     }
-    async function loadRemote(){if(!REMOTE||busy)return;busy=true;onlineReady=false;statusText('Menghubungkan ke Google Sheets…');motionPending(true);try{const r=await apiCall('GET_ALL_STATE');appState=r.state;revisionToken=r.revision;pinReady=r.security?.protocol===PIN_PROTOCOL&&r.security.configured===true&&r.security.locations===true&&r.security.duesReconciliation===true;onlineReady=true;document.getElementById('pin-change-btn').classList.toggle('hidden',!pinReady);document.querySelectorAll('[id$="-modal"]').forEach(m=>{m.classList.add('hidden');m.classList.remove('flex');});motionPending(false);motionHasSnapshot=true;refreshAllUI();statusText(pinReady?'Online • Google Sheets • PIN Protected':'Online • hanya baca • PIN belum siap / backend lama');}catch(e){pinReady=false;motionPending(false,true);statusText('Koneksi gagal • perubahan diblokir. Muat ulang data.');showToast(e.message,'error');}finally{busy=false;}}
+    async function loadRemote(){if(!REMOTE||busy)return;busy=true;onlineReady=false;statusText('Menghubungkan ke Google Sheets…');motionPending(true);try{const r=await apiCall('GET_ALL_STATE');if(r.security?.multiYear!==true||r.state.duesYear!==duesYear)throw new Error('Backend perlu diperbarui ke V1.6.0.');appState=r.state;revisionToken=r.revision;pinReady=r.security?.protocol===PIN_PROTOCOL&&r.security.configured===true&&r.security.locations===true&&r.security.duesReconciliation===true&&r.security.multiYear===true&&r.state.duesYear===duesYear;onlineReady=true;document.getElementById('pin-change-btn').classList.toggle('hidden',!pinReady);document.querySelectorAll('[id$="-modal"]').forEach(m=>{m.classList.add('hidden');m.classList.remove('flex');});motionPending(false);motionHasSnapshot=true;refreshAllUI();statusText(pinReady?'Online • Google Sheets • PIN Protected':'Online • hanya baca • PIN belum siap / backend lama');}catch(e){pinReady=false;motionPending(false,true);statusText('Koneksi gagal • perubahan diblokir. Muat ulang data.');showToast(e.message,'error');}finally{busy=false;}}
     function readReceipt(file){return new Promise((resolve,reject)=>{if(file.size>5*1024*1024||!['image/jpeg','image/png','image/webp','image/gif','application/pdf'].includes(file.type))return reject(new Error('Lampiran JPG/PNG/WEBP/GIF/PDF maksimal 5 MB.'));const reader=new FileReader();reader.onerror=()=>reject(new Error('File gagal dibaca.'));reader.onload=()=>resolve({name:file.name,mime:file.type,base64:String(reader.result).split(',')[1]});reader.readAsDataURL(file);});}
     let savingInert=[],savingFocus=null;
     function setSavingUI(active,message){const layer=document.getElementById('saving-overlay');if(active){if(layer.classList.contains('hidden')){savingFocus=document.activeElement;savingInert=Array.from(document.body.children).filter(el=>el!==layer&&el.id!=='toast-container'&&el.tagName!=='SCRIPT'&&el.tagName!=='DATALIST').map(el=>[el,el.inert]);savingInert.forEach(([el])=>el.inert=true);layer.classList.remove('hidden');layer.classList.add('flex');layer.focus();}document.getElementById('saving-message').textContent=message||'Sedang mengirim perubahan ke database. Jangan tutup halaman.';}else{layer.classList.add('hidden');layer.classList.remove('flex');savingInert.forEach(([el,prior])=>el.inert=prior);savingInert=[];if(savingFocus&&savingFocus.isConnected)savingFocus.focus();savingFocus=null;}}
     window.addEventListener('beforeunload',e=>{if(busy&& !document.getElementById('saving-overlay').classList.contains('hidden')){e.preventDefault();e.returnValue='';}});
-    function pinSummary(action,p){const labels={ADD_TRANSACTION:p.type==='Masuk'?'Uang masuk':'Pengeluaran',SAVE_POCKET:'Perubahan kantong',DELETE_POCKET:'Hapus kantong',UPDATE_DUES:'Perubahan anggota / iuran',SAVE_MIGRATION:'Migrasi saldo / iuran',SAVE_OPNAME:'Simpan cash opname',SAVE_LOCATIONS:'Ubah nama lokasi dana',CHANGE_PIN:'Ganti PIN bendahara'};const lines=[labels[action]||action];if(p.amount!==undefined)lines.push('Rp '+Number(p.amount).toLocaleString('id-ID'));if(p.description)lines.push(p.description);if(action==='ADD_TRANSACTION'){lines.push('Tanggal: '+formatDateID(p.date));lines.push('Kategori: '+p.category);if(p.duesMember)lines.push('Iuran: '+p.duesMember+' • '+MONTHS_FULL[p.duesMonth]+' 2026');}if(p.method)lines.push(locationLabel(p.method));if(action==='SAVE_LOCATIONS')lines.push(p.cash+' / '+p.bank);if(p.pocketId){const k=appState.pockets.find(x=>x.id===p.pocketId);lines.push((action==='ADD_TRANSACTION'?(p.type==='Keluar'?'Sumber alokasi: ':'Tujuan alokasi: '):'Kantong: ')+(k?k.name:'Umum / Operasional'));if(action==='ADD_TRANSACTION'&&p.type==='Keluar'&&k){const used=Math.min(k.current,p.amount);lines.push('Alokasi terpakai: '+formatRupiah(used));if(p.amount>used)lines.push('Dari kas umum: '+formatRupiah(p.amount-used));}}if(p.name)lines.push(p.name);if(p.pic)lines.push('PIC: '+p.pic);if(action==='UPDATE_DUES'&&p.mode==='setMonthReconcile'){lines.push('Iuran: '+formatRupiah(p.previous)+' → '+formatRupiah(p.amount));lines.push('Perubahan kas: '+formatRupiah(p.correction==='cash'?p.amount-p.previous:0));lines.push(p.reason);}if(action==='SAVE_MIGRATION')lines.push(p.applyBalance?(p.applyDues?'Saldo dan iuran':'Saldo saja'):'Iuran saja — kas tidak berubah');return lines.join('\n');}
+    function pinSummary(action,p){const labels={ADD_TRANSACTION:p.type==='Masuk'?'Uang masuk':'Pengeluaran',SAVE_POCKET:'Perubahan kantong',DELETE_POCKET:'Hapus kantong',UPDATE_DUES:'Perubahan anggota / iuran',SAVE_MIGRATION:'Migrasi saldo / iuran',SAVE_OPNAME:'Simpan cash opname',SAVE_LOCATIONS:'Ubah nama lokasi dana',CHANGE_PIN:'Ganti PIN bendahara'};const lines=[labels[action]||action];if(action==='UPDATE_DUES'||action==='SAVE_MIGRATION'||p.duesMember)lines.push('Periode iuran: '+duesYear);if(p.amount!==undefined)lines.push('Rp '+Number(p.amount).toLocaleString('id-ID'));if(p.description)lines.push(p.description);if(action==='ADD_TRANSACTION'){lines.push('Tanggal: '+formatDateID(p.date));lines.push('Kategori: '+p.category);if(p.duesMember)lines.push('Iuran: '+p.duesMember+' • '+MONTHS_FULL[p.duesMonth]+' '+duesYear);}if(p.method)lines.push(locationLabel(p.method));if(action==='SAVE_LOCATIONS')lines.push(p.cash+' / '+p.bank);if(p.pocketId){const k=appState.pockets.find(x=>x.id===p.pocketId);lines.push((action==='ADD_TRANSACTION'?(p.type==='Keluar'?'Sumber alokasi: ':'Tujuan alokasi: '):'Kantong: ')+(k?k.name:'Umum / Operasional'));if(action==='ADD_TRANSACTION'&&p.type==='Keluar'&&k){const used=Math.min(k.current,p.amount);lines.push('Alokasi terpakai: '+formatRupiah(used));if(p.amount>used)lines.push('Dari kas umum: '+formatRupiah(p.amount-used));}}if(p.name)lines.push(p.name);if(p.pic)lines.push('PIC: '+p.pic);if(action==='UPDATE_DUES'&&p.mode==='setMonthReconcile'){lines.push('Iuran: '+formatRupiah(p.previous)+' → '+formatRupiah(p.amount));lines.push('Perubahan kas: '+formatRupiah(p.correction==='cash'?p.amount-p.previous:0));lines.push(p.reason);}if(action==='SAVE_MIGRATION')lines.push(p.applyBalance?(p.applyDues?'Saldo dan iuran':'Saldo saja'):'Iuran saja — kas tidak berubah');return lines.join('\n');}
     function askTreasurerPIN(action,payload){return new Promise(resolve=>{const dialog=document.getElementById('pin-dialog'),form=document.getElementById('pin-form'),input=document.getElementById('pin-input'),newPin=document.getElementById('pin-new'),confirmPin=document.getElementById('pin-confirm'),message=document.getElementById('pin-message'),changing=action==='CHANGE_PIN';form.reset();message.textContent='';document.getElementById('pin-summary').textContent=pinSummary(action,payload);document.getElementById('pin-new-fields').classList.toggle('hidden',!changing);newPin.required=confirmPin.required=changing;newPin.disabled=confirmPin.disabled=!changing;let result=null;const syncDots=()=>{input.value=input.value.replace(/[^0-9]/g,'').slice(0,6);document.querySelectorAll('#pin-dots span').forEach((d,i)=>d.classList.toggle('filled',i<input.value.length));document.getElementById('pin-count').textContent=input.value.length+' / 6 digit';};input.oninput=syncDots;syncDots();const keypad=document.getElementById('pin-keypad');keypad.replaceChildren();for(const n of ['1','2','3','4','5','6','7','8','9','Clear','0','⌫']){const b=document.createElement('button');b.type='button';b.className='pin-key bg-slate-50 hover:bg-blue-50 rounded-xl font-bold';b.textContent=n;b.setAttribute('aria-label',n==='Clear'?'Hapus semua digit':n==='⌫'?'Hapus digit terakhir':'Digit '+n);b.onclick=()=>{input.value=n==='Clear'?'':n==='⌫'?input.value.slice(0,-1):(input.value+n).slice(0,6);syncDots();};keypad.append(b);}form.onsubmit=e=>{e.preventDefault();if(!/^\d{6}$/.test(input.value)){message.textContent='Masukkan 6 digit PIN.';return;}if(changing&&(!/^\d{6}$/.test(newPin.value)||newPin.value!==confirmPin.value)){message.textContent='PIN baru harus 6 digit dan kedua isian sama.';return;}result={pin:input.value,...(changing?{newPin:newPin.value}:{})};dialog.close();};document.getElementById('pin-cancel').onclick=()=>dialog.close();dialog.onclose=()=>{form.reset();input.value=newPin.value=confirmPin.value='';syncDots();input.oninput=null;form.onsubmit=null;dialog.onclose=null;resolve(result);};dialog.showModal();input.focus();});}
     async function changeTreasurerPIN(){await mutate('CHANGE_PIN',{});}
     async function mutate(action,payload,file){if(busy||!onlineReady||!REMOTE||!pinReady){showToast('Perubahan diblokir. Koneksi dan PIN backend harus siap.','error');return false;}busy=true;let sent=false,auth=null;const id=globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
       try{auth=await askTreasurerPIN(action,payload);if(!auth)return false;statusText('Menyimpan…');setSavingUI(true,file?'Menyiapkan lampiran bukti…':'Memproses perubahan…');await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));if(file)payload.receipt=await readReceipt(file);if(action==='CHANGE_PIN')payload.newPin=auth.newPin;
-        setSavingUI(true,'Mengirim data dan menunggu konfirmasi Google Sheets…');sent=true;const r=await apiCall(action,payload,id,auth.pin);if(r.security?.protocol!==PIN_PROTOCOL)throw new Error('Backend tidak mendukung otorisasi PIN.');appState=r.state;revisionToken=r.revision;pinReady=r.security.configured===true&&r.security.locations===true&&r.security.duesReconciliation===true;refreshAllUI();statusText('Online • Google Sheets • tersimpan • PIN Protected');showToast(action==='CHANGE_PIN'?'PIN berhasil diganti.':'Data berhasil disimpan.');return true;
+        setSavingUI(true,'Mengirim data dan menunggu konfirmasi Google Sheets…');sent=true;const r=await apiCall(action,payload,id,auth.pin);if(r.security?.protocol!==PIN_PROTOCOL||r.security.multiYear!==true||r.state.duesYear!==duesYear)throw new Error('Backend tidak mendukung otorisasi PIN.');appState=r.state;revisionToken=r.revision;pinReady=r.security.configured===true&&r.security.locations===true&&r.security.duesReconciliation===true&&r.security.multiYear===true&&r.state.duesYear===duesYear;refreshAllUI();statusText('Online • Google Sheets • tersimpan • PIN Protected');showToast(action==='CHANGE_PIN'?'PIN berhasil diganti.':'Data berhasil disimpan.');return true;
       }catch(e){if(sent&&!['ERROR','PIN_REQUIRED','PIN_INVALID','PIN_LOCKED','PIN_NOT_CONFIGURED'].includes(e.code)){onlineReady=false;statusText('Status belum terkonfirmasi / data berubah • muat ulang sebelum mengulangi.');}else{if(e.code==='PIN_NOT_CONFIGURED'){pinReady=false;document.getElementById('pin-change-btn').classList.add('hidden');}statusText('Online • perubahan ditolak');}showToast(e.message,'error');return false;}finally{if(auth){auth.pin='';auth.newPin='';}delete payload.newPin;busy=false;setSavingUI(false);}}
     function setupAccessibleModals(){
       const modals=[...document.querySelectorAll('[id$="-modal"]')].filter(m=>m.id!=='transaction-modal');

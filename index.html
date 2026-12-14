@@ -29,7 +29,7 @@
   </script>
   <style>
     body {
-      background-color: #F6F7F5;
+      background-color: #F3F7FC;
       color: #0F172A;
       -webkit-tap-highlight-color: transparent;
     }
@@ -43,12 +43,12 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    /* Crisp Forest Emerald & Warm Gold Neo-Bank Card (Zero Purple) */
+    /* Blue mobile-banking inspired card */
     .hero-bank-card {
       background:
-        radial-gradient(at 92% 10%, rgba(217, 249, 157, 0.24) 0px, transparent 48%),
-        radial-gradient(at 8% 92%, rgba(16, 185, 129, 0.25) 0px, transparent 52%),
-        linear-gradient(135deg, #064E3B 0%, #047857 56%, #065F46 100%);
+        radial-gradient(at 92% 10%, rgba(186, 230, 253, 0.24) 0px, transparent 48%),
+        radial-gradient(at 8% 92%, rgba(14, 165, 233, 0.25) 0px, transparent 52%),
+        linear-gradient(135deg, #00376D 0%, #005CA9 56%, #0079C8 100%);
     }
     @keyframes popUp {
       from { transform: translateY(16px) scale(0.98); opacity: 0; }
@@ -66,12 +66,16 @@
     .icsc-header-actions{grid-column:2;grid-row:1;justify-content:flex-end}.icsc-header-actions button{white-space:nowrap;flex-shrink:0}
     @media(min-width:768px){.icsc-desktop-nav{grid-column:1/-1;grid-row:2;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}.icsc-desktop-nav button{justify-content:center;white-space:nowrap;min-width:0}.icsc-brand p{white-space:nowrap}}
     @media(max-width:639px){.icsc-brand>div:nth-child(2)>div>span:nth-child(2){display:none}.icsc-brand>div:nth-child(2)>div>span:first-child{font-size:13px}.icsc-header-layout{gap:6px;padding-left:10px;padding-right:10px}.icsc-header-actions{gap:5px}.icsc-header-actions button{padding-left:9px;padding-right:9px}.icsc-brand{gap:6px}.icsc-brand>div:first-child{width:34px;height:34px}}
-    .icsc-spinner{width:38px;height:38px;border:4px solid #D1FAE5;border-top-color:#047857;border-radius:50%;animation:icsc-spin .8s linear infinite}@keyframes icsc-spin{to{transform:rotate(360deg)}}
+    .icsc-spinner{width:38px;height:38px;border:4px solid #DCEEFF;border-top-color:#005CA9;border-radius:50%;animation:icsc-spin .8s linear infinite}@keyframes icsc-spin{to{transform:rotate(360deg)}}
     @media(prefers-reduced-motion:reduce){.icsc-spinner{animation-duration:2s}}
     #team-modal .team-row{overflow-wrap:anywhere}
+  
+    .pin-entry{position:relative;height:54px;display:flex;align-items:center;justify-content:center;border-radius:14px}.pin-entry:focus-within{outline:2px solid #93c5fd;outline-offset:2px}.pin-native{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:1;cursor:text}.pin-dots{display:flex;gap:15px;pointer-events:none}.pin-dots span{width:15px;height:15px;border:2px solid #005CA9;border-radius:50%;background:white}.pin-dots .filled{background:#005CA9}.pin-key{min-height:54px;font-size:22px;color:#12365b;transition:background .15s,transform .15s}.pin-key:active{transform:scale(.94);background:#dbeafe}.pin-key:nth-child(10){font-size:13px}.pin-key:focus-visible{outline:2px solid #005CA9}.hero-bank-card button{min-height:62px}.hero-bank-card button:active{transform:scale(.97)}
+    @media(max-width:767px){body{background:#f3f7fc}.icsc-header-layout{gap:8px}.icsc-header-actions button{min-height:40px}.icsc-header-actions button:last-child{display:none}.icsc-brand>div:nth-child(2)>div>span:first-child{font-size:15px}.icsc-brand p{display:none!important}nav.md\:hidden{padding:8px 8px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -6px 25px #12365b12;border-top:1px solid #e4edf7}.mob-nav-btn{min-height:52px;border-radius:14px}.mob-nav-btn>span:first-child:not(#unpaid-dot-badge){width:34px;height:34px}.mob-nav-btn i{width:20px;height:20px}.mob-nav-btn[aria-current="page"]{background:#eaf4ff}.mob-nav-btn:active{background:#eaf4ff}.hero-bank-card{border-radius:22px}.hero-bank-card button{background:rgba(255,255,255,.13);border-radius:15px}.hero-bank-card button>div{width:40px;height:40px}.hero-bank-card button>span{font-size:10px}#pin-dialog{width:min(100vw,440px);max-height:94dvh;margin:auto auto 0;border-radius:26px 26px 0 0;border:0}#pin-form{padding:18px 20px calc(20px + env(safe-area-inset-bottom))}#pin-keypad{gap:8px}.pin-key{min-height:55px}#api-status{overflow-wrap:anywhere}.pb-safe{padding-bottom:calc(6rem + env(safe-area-inset-bottom))}}
+    @media(max-width:360px){.pin-dots{gap:11px}.icsc-header-actions button{padding-inline:7px}.hero-bank-card button>span{font-size:9px}.pin-key{min-height:46px}}
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-lime-200 selection:text-emerald-950">
+<body class="min-h-screen flex flex-col antialiased selection:bg-sky-200 selection:text-blue-950">
 
   <!-- Shared Datalist for ICSC Members -->
   <datalist id="icsc-members-datalist"></datalist>
@@ -83,14 +87,14 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 icsc-header-layout">
       <!-- Brand Identity -->
       <div class="flex items-center gap-3 icsc-brand">
-        <div class="w-10 h-10 shrink-0 rounded-2xl bg-emerald-800 text-lime-200 flex items-center justify-center font-extrabold text-sm tracking-tight shadow-xs">
+        <div class="w-10 h-10 shrink-0 rounded-2xl bg-blue-800 text-sky-200 flex items-center justify-center font-extrabold text-sm tracking-tight shadow-xs">
           ICSC
         </div>
         <div>
           <div class="flex items-center gap-2">
             <span class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight">ICSC Pocket</span>
-            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
+              <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
               Open Ledger · PIN
             </span>
           </div>
@@ -101,7 +105,7 @@
       <!-- Desktop Navigation Tabs with Distinct Color-Coded Module Icons -->
       <nav class="hidden md:flex icsc-desktop-nav items-center gap-1.5 bg-stone-100 p-1 rounded-2xl border border-stone-200/80">
         <button id="desk-nav-home" onclick="switchTab('home')" class="desk-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white transition cursor-pointer">
-          <span class="w-5 h-5 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+          <span class="w-5 h-5 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center">
             <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
           </span>
           <span>Beranda &amp; Mutasi</span>
@@ -130,15 +134,15 @@
       <!-- Top Right Actions -->
       <div class="flex items-center gap-2 icsc-header-actions">
         <button onclick="openMigrationModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-slate-700 text-xs font-bold transition cursor-pointer" title="Setup Saldo Awal & Centang Iuran Lalu">
-          <i data-lucide="database-backup" class="w-3.5 h-3.5 text-emerald-700"></i>
+          <i data-lucide="database-backup" class="w-3.5 h-3.5 text-blue-700"></i>
           <span>Migrasi Awal</span>
         </button>
-        <button onclick="openBlastWAModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-extrabold transition cursor-pointer">
+        <button onclick="openBlastWAModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-extrabold transition cursor-pointer">
           <i data-lucide="message-circle" class="w-3.5 h-3.5 text-[#16A34A]"></i>
           <span class="hidden sm:inline">Blast WA</span>
         </button>
         <button onclick="openTransactionModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold shadow-xs transition cursor-pointer">
-          <i data-lucide="plus" class="w-4 h-4 text-lime-300"></i>
+          <i data-lucide="plus" class="w-4 h-4 text-sky-300"></i>
           <span>Catat Kas</span>
         </button>
       </div>
@@ -148,7 +152,7 @@
   <!-- ========================================================= -->
   <!-- MAIN CONTENT AREA                                         -->
   <!-- ========================================================= -->
-  <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-3 flex items-center justify-between gap-2"><span id="api-status" role="status" class="text-xs font-semibold text-emerald-800">Memuat...</span><div class="flex flex-wrap justify-end items-center gap-3"><button id="pin-change-btn" type="button" onclick="changeTreasurerPIN()" class="hidden text-xs font-bold text-emerald-700 underline">Ganti PIN</button><button id="api-refresh" onclick="loadRemote()" class="hidden text-xs font-bold text-emerald-700 underline">Muat ulang data</button></div></div>
+  <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-3 flex items-center justify-between gap-2"><span id="api-status" role="status" class="text-xs font-semibold text-blue-800">Memuat...</span><div class="flex flex-wrap justify-end items-center gap-3"><button id="locations-btn" type="button" onclick="openLocations()" class="text-xs font-bold text-blue-700 underline">Lokasi Dana</button><button id="pin-change-btn" type="button" onclick="changeTreasurerPIN()" class="hidden text-xs font-bold text-blue-700 underline">Ganti PIN</button><button id="api-refresh" onclick="loadRemote()" class="hidden text-xs font-bold text-blue-700 underline">Muat ulang data</button></div></div>
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 pb-safe">
 
     <!-- ======================================================= -->
@@ -159,18 +163,18 @@
       <!-- Top Grid: Hero Neo-Bank Card + Monthly KPIs -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <!-- Hero Virtual Cash Card (5 cols) -->
-        <div class="lg:col-span-5 hero-bank-card rounded-3xl p-5 sm:p-6 text-white shadow-lg shadow-emerald-950/10 flex flex-col justify-between relative overflow-hidden">
+        <div class="lg:col-span-5 hero-bank-card rounded-3xl p-5 sm:p-6 text-white shadow-lg shadow-blue-950/10 flex flex-col justify-between relative overflow-hidden">
           <div class="flex items-center justify-between">
             <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-200">Total Saldo Kas ICSC</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-blue-200">Total Saldo Kas ICSC</span>
               <div class="flex items-center gap-2.5 mt-1">
                 <h1 id="hero-total-saldo" class="text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums">Rp 0</h1>
-                <button onclick="toggleHideBalance()" class="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-emerald-100 transition cursor-pointer" title="Sembunyikan / Tampilkan Saldo">
+                <button onclick="toggleHideBalance()" class="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-blue-100 transition cursor-pointer" title="Sembunyikan / Tampilkan Saldo">
                   <i id="eye-icon" data-lucide="eye" class="w-4 h-4"></i>
                 </button>
               </div>
             </div>
-            <div class="px-2.5 py-1 rounded-xl bg-white/10 border border-white/15 text-[11px] font-bold text-lime-200">
+            <div class="px-2.5 py-1 rounded-xl bg-white/10 border border-white/15 text-[11px] font-bold text-sky-200">
               <span id="hero-period">Des 2026</span>
             </div>
           </div>
@@ -178,15 +182,15 @@
           <!-- Split Kas Utama vs Kantong Goals -->
           <div class="grid grid-cols-2 gap-3 mt-5 pt-4 border-t border-white/15">
             <div class="bg-white/10 rounded-2xl p-3">
-              <div class="text-[10px] font-semibold text-emerald-200">Kas Utama (Bebas)</div>
+              <div class="text-[10px] font-semibold text-blue-200">Kas Utama (Bebas)</div>
               <div id="hero-kas-utama" class="text-sm sm:text-base font-extrabold text-white tabular-nums mt-0.5">Rp 0</div>
             </div>
             <div onclick="switchTab('kantong')" class="bg-white/10 hover:bg-white/15 rounded-2xl p-3 cursor-pointer transition">
-              <div class="flex items-center justify-between text-[10px] font-semibold text-lime-200">
+              <div class="flex items-center justify-between text-[10px] font-semibold text-sky-200">
                 <span>Kantong Goals</span>
                 <span>›</span>
               </div>
-              <div id="hero-total-kantong" class="text-sm sm:text-base font-extrabold text-lime-200 tabular-nums mt-0.5">Rp 0</div>
+              <div id="hero-total-kantong" class="text-sm sm:text-base font-extrabold text-sky-200 tabular-nums mt-0.5">Rp 0</div>
             </div>
           </div>
 
@@ -194,7 +198,7 @@
           <!-- Native M-Banking Quick Action Dock -->
           <div class="grid grid-cols-4 gap-2 mt-5">
             <button onclick="openTransactionModal('Masuk')" class="flex flex-col items-center gap-1.5 py-2 rounded-2xl bg-white/10 hover:bg-white/20 transition cursor-pointer">
-              <div class="w-8 h-8 rounded-full bg-lime-300 text-emerald-950 flex items-center justify-center">
+              <div class="w-8 h-8 rounded-full bg-sky-300 text-blue-950 flex items-center justify-center">
                 <i data-lucide="arrow-down-left" class="w-4 h-4"></i>
               </div>
               <span class="text-[10px] font-bold text-white">Uang Masuk</span>
@@ -212,7 +216,7 @@
               <span class="text-[10px] font-bold text-white">Blast WA</span>
             </button>
             <button onclick="openMigrationModal()" class="flex flex-col items-center gap-1.5 py-2 rounded-2xl bg-white/10 hover:bg-white/20 transition cursor-pointer">
-              <div class="w-8 h-8 rounded-full bg-white/15 text-lime-200 flex items-center justify-center">
+              <div class="w-8 h-8 rounded-full bg-white/15 text-sky-200 flex items-center justify-center">
                 <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
               </div>
               <span class="text-[10px] font-bold text-white">Setup Awal</span>
@@ -227,11 +231,11 @@
             <div class="bg-white rounded-2xl border border-stone-200/80 p-4 shadow-2xs">
               <div class="flex items-center justify-between text-xs font-bold text-slate-500">
                 <span>Masuk Bulan Ini</span>
-                <span class="w-7 h-7 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                <span class="w-7 h-7 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
                   <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
                 </span>
               </div>
-              <div id="kpi-kas-masuk" class="text-lg font-extrabold text-emerald-700 tabular-nums mt-2">Rp 0</div>
+              <div id="kpi-kas-masuk" class="text-lg font-extrabold text-blue-700 tabular-nums mt-2">Rp 0</div>
               <div id="kpi-masuk-count" class="text-[11px] text-slate-400 mt-0.5">0 transaksi</div>
             </div>
 
@@ -255,11 +259,11 @@
               </div>
               <div class="mt-2 space-y-1 text-xs tabular-nums">
                 <div class="flex justify-between">
-                  <span class="text-slate-500">Tunai Laci</span>
+                  <span id="loc-kpi-cash" class="text-slate-500 break-words min-w-0">Tunai Fisik</span>
                   <span id="kpi-saldo-tunai" class="font-extrabold text-slate-900">Rp 0</span>
                 </div>
                 <div class="flex justify-between">
-                  <span class="text-slate-500">Rek. BCA</span>
+                  <span id="loc-kpi-bank" class="text-slate-500 break-words min-w-0">Saldo Rekening</span>
                   <span id="kpi-saldo-rekening" class="font-extrabold text-slate-900">Rp 0</span>
                 </div>
               </div>
@@ -275,7 +279,7 @@
                 </span>
                 <h2 class="text-xs sm:text-sm font-extrabold text-slate-900">Kantong Goals Tim ICSC</h2>
               </div>
-              <button onclick="switchTab('kantong')" class="text-xs font-bold text-emerald-700 hover:underline cursor-pointer">
+              <button onclick="switchTab('kantong')" class="text-xs font-bold text-blue-700 hover:underline cursor-pointer">
                 Kelola Semua ›
               </button>
             </div>
@@ -294,8 +298,8 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-              <button onclick="exportToXLSX()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100 text-emerald-800 text-xs font-extrabold transition cursor-pointer">
-                <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-emerald-700"></i>
+              <button onclick="exportToXLSX()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-blue-200 bg-blue-50/70 hover:bg-blue-100 text-blue-800 text-xs font-extrabold transition cursor-pointer">
+                <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-blue-700"></i>
                 <span>Ekspor .XLSX</span>
               </button>
               <button onclick="exportToPDF()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-rose-200 bg-rose-50/70 hover:bg-rose-100 text-rose-800 text-xs font-extrabold transition cursor-pointer">
@@ -318,7 +322,7 @@
             </div>
 
             <div class="grid grid-cols-2 gap-2 w-full sm:w-auto sm:grid-cols-[180px_208px]">
-              <select id="filter-category" data-searchable="true" data-search-placeholder="Cari kategori..." onchange="renderTransactions()" class="px-3 py-1.5 rounded-xl border border-stone-200 bg-stone-50 text-xs font-semibold text-slate-700 focus:outline-none focus:border-emerald-600">
+              <select id="filter-category" data-searchable="true" data-search-placeholder="Cari kategori..." onchange="renderTransactions()" class="px-3 py-1.5 rounded-xl border border-stone-200 bg-stone-50 text-xs font-semibold text-slate-700 focus:outline-none focus:border-blue-600">
                 <option value="ALL">Semua Kategori</option>
                 <option value="Iuran Rutin">Iuran Rutin</option>
                 <option value="Dana Perusahaan">Dana Perusahaan</option>
@@ -331,7 +335,7 @@
               </select>
               <div class="relative min-w-0 w-full">
                 <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                <input type="text" id="filter-search" oninput="renderTransactions()" placeholder="Cari PIC / ket..." class="w-full pl-8 pr-3 py-1.5 rounded-xl border border-stone-200 bg-stone-50 text-xs font-medium text-slate-800 focus:outline-none focus:border-emerald-600" />
+                <input type="text" id="filter-search" oninput="renderTransactions()" placeholder="Cari PIC / ket..." class="w-full pl-8 pr-3 py-1.5 rounded-xl border border-stone-200 bg-stone-50 text-xs font-medium text-slate-800 focus:outline-none focus:border-blue-600" />
               </div>
             </div>
           </div>
@@ -374,12 +378,12 @@
     <section id="view-kantong" class="hidden space-y-5">
       <div class="bg-white rounded-3xl border border-stone-200/80 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Goal-Based Pockets</span>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Goal-Based Pockets</span>
           <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">Kantong Tabungan &amp; Tujuan Tim ICSC</h2>
           <p class="text-xs text-slate-500 mt-0.5">Kantong adalah alokasi tujuan, bukan rekening terpisah. Seluruh uang tetap satu kas.</p>
         </div>
-        <button onclick="openCreateKantongModal()" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold shadow-xs transition cursor-pointer shrink-0">
-          <i data-lucide="plus-circle" class="w-4 h-4 text-lime-200"></i>
+        <button onclick="openCreateKantongModal()" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-extrabold shadow-xs transition cursor-pointer shrink-0">
+          <i data-lucide="plus-circle" class="w-4 h-4 text-sky-200"></i>
           <span>+ Buat Kantong Baru</span>
         </button>
       </div>
@@ -388,7 +392,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div class="bg-white rounded-2xl border border-stone-200/80 p-4">
           <span class="text-xs font-bold text-slate-500">Total Dana di Kantong</span>
-          <div id="kantong-summary-allocated" class="text-xl font-extrabold text-emerald-700 tabular-nums mt-1">Rp 0</div>
+          <div id="kantong-summary-allocated" class="text-xl font-extrabold text-blue-700 tabular-nums mt-1">Rp 0</div>
         </div>
         <div class="bg-white rounded-2xl border border-stone-200/80 p-4">
           <span class="text-xs font-bold text-slate-500">Sisa Kas Utama (Operasional)</span>
@@ -413,7 +417,7 @@
           <div>
             <div class="flex items-center gap-2">
               <h2 class="text-lg font-extrabold text-slate-900">Matriks Iuran Tim ICSC (2026)</h2>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-blue-50 text-blue-700 border border-blue-200">
                 Nominal Fleksibel
               </span>
             </div>
@@ -424,11 +428,11 @@
 
           <div class="flex flex-wrap items-center gap-2">
             <button onclick="openMigrationModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 text-slate-800 text-xs font-bold transition cursor-pointer">
-              <i data-lucide="check-square" class="w-3.5 h-3.5 text-emerald-700"></i>
+              <i data-lucide="check-square" class="w-3.5 h-3.5 text-blue-700"></i>
               <span>Centang Massal / Migrasi</span>
             </button>
             <button onclick="openTeamModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-slate-800 text-xs font-bold transition cursor-pointer">
-              <i data-lucide="user-plus" class="w-3.5 h-3.5 text-emerald-700"></i>
+              <i data-lucide="user-plus" class="w-3.5 h-3.5 text-blue-700"></i>
               <span>Kelola Tim</span>
             </button>
             <button onclick="openBlastWAModal()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1fb858] text-white text-xs font-extrabold shadow-xs transition cursor-pointer">
@@ -441,11 +445,11 @@
         <!-- Collection Progress Bar -->
         <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-2">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
-            <span class="font-bold text-slate-700">Kolektibilitas Iuran Tahun 2026: <strong id="dues-progress-text" class="text-emerald-700">0%</strong></span>
+            <span class="font-bold text-slate-700">Kolektibilitas Iuran Tahun 2026: <strong id="dues-progress-text" class="text-blue-700">0%</strong></span>
             <span id="dues-summary-sub" class="text-slate-500 tabular-nums">0 bulan terbayar</span>
           </div>
           <div class="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden">
-            <div id="dues-progress-bar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+            <div id="dues-progress-bar" class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
           <div id="dues-unpaid-dec-summary" class="text-[11px] font-bold text-rose-600">
             Desember 2026: 0 orang belum bayar
@@ -469,7 +473,7 @@
                 <th class="py-3 px-2 text-center">Sep</th>
                 <th class="py-3 px-2 text-center">Okt</th>
                 <th class="py-3 px-2 text-center">Nov</th>
-                <th class="py-3 px-2 text-center bg-emerald-50/70 text-emerald-800">Des</th>
+                <th class="py-3 px-2 text-center bg-blue-50/70 text-blue-800">Des</th>
                 <th class="py-3 px-4 text-right border-l border-stone-200">Total Setor</th>
               </tr>
             </thead>
@@ -486,38 +490,38 @@
       <div class="lg:col-span-6 bg-white rounded-3xl border border-stone-200/80 p-5 shadow-2xs space-y-4">
         <div>
           <h2 class="text-base font-extrabold text-slate-900">Hitung Cash Opname Fisik</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Cocokkan saldo catatan aplikasi dengan uang tunai di laci &amp; saldo rekening bank.</p>
+          <p class="text-xs text-slate-500 mt-0.5">Cocokkan saldo catatan aplikasi dengan tunai fisik &amp; saldo rekening.</p>
         </div>
 
-        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80">
-          <span class="text-[11px] font-bold uppercase text-emerald-800">Saldo Tercatat di Sistem</span>
-          <div id="opname-system-balance" class="text-2xl font-extrabold text-emerald-950 tabular-nums mt-0.5">Rp 0</div>
-          <div id="opname-system-breakdown" class="text-xs text-emerald-700 mt-1 tabular-nums">Tunai: Rp 0 • BCA: Rp 0</div>
+        <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200/80">
+          <span class="text-[11px] font-bold uppercase text-blue-800">Saldo Tercatat di Sistem</span>
+          <div id="opname-system-balance" class="text-2xl font-extrabold text-blue-950 tabular-nums mt-0.5">Rp 0</div>
+          <div id="opname-system-breakdown" class="text-xs text-blue-700 mt-1 tabular-nums">Tunai: Rp 0 • Rekening: Rp 0</div>
         </div>
 
         <form onsubmit="saveOpnameLog(event)" class="space-y-3.5">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label for="opname-input-tunai" class="block text-xs font-bold text-slate-700 mb-1">Uang Tunai Fisik di Laci (Rp)</label>
-              <input type="text" id="opname-input-tunai" inputmode="numeric" oninput="handleCurrencyInput(this); calculateOpname()" required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-sm font-extrabold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-600" />
+              <label for="opname-input-tunai" class="block text-xs font-bold text-slate-700 mb-1">Tunai Fisik (Rp)</label>
+              <input type="text" id="opname-input-tunai" inputmode="numeric" oninput="handleCurrencyInput(this); calculateOpname()" required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-sm font-extrabold text-slate-900 tabular-nums focus:outline-none focus:border-blue-600" />
             </div>
             <div>
-              <label for="opname-input-rekening" class="block text-xs font-bold text-slate-700 mb-1">Saldo Mutasi Rekening BCA (Rp)</label>
-              <input type="text" id="opname-input-rekening" inputmode="numeric" oninput="handleCurrencyInput(this); calculateOpname()" required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-sm font-extrabold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-600" />
+              <label for="opname-input-rekening" class="block text-xs font-bold text-slate-700 mb-1">Saldo Rekening (Rp)</label>
+              <input type="text" id="opname-input-rekening" inputmode="numeric" oninput="handleCurrencyInput(this); calculateOpname()" required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-sm font-extrabold text-slate-900 tabular-nums focus:outline-none focus:border-blue-600" />
             </div>
           </div>
 
-          <div id="opname-diff-box" class="p-4 rounded-2xl border bg-emerald-50 border-emerald-200 flex items-center justify-between">
+          <div id="opname-diff-box" class="p-4 rounded-2xl border bg-blue-50 border-blue-200 flex items-center justify-between">
             <div class="flex items-center gap-3">
-              <div id="opname-diff-icon" class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+              <div id="opname-diff-icon" class="w-10 h-10 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
                 <i data-lucide="check-circle-2" class="w-5 h-5"></i>
               </div>
               <div>
-                <div id="opname-diff-label" class="text-xs font-extrabold text-emerald-900">Status: KLOP (Sesuai)</div>
-                <div id="opname-physical-total" class="text-[11px] text-slate-600 tabular-nums">Total Fisik + BCA: Rp 0</div>
+                <div id="opname-diff-label" class="text-xs font-extrabold text-blue-900">Status: KLOP (Sesuai)</div>
+                <div id="opname-physical-total" class="text-[11px] text-slate-600 tabular-nums">Total Dana Aktual: Rp 0</div>
               </div>
             </div>
-            <div id="opname-diff-amount" class="text-lg font-extrabold text-emerald-700 tabular-nums">Rp 0</div>
+            <div id="opname-diff-amount" class="text-lg font-extrabold text-blue-700 tabular-nums">Rp 0</div>
           </div>
 
           <div>
@@ -527,7 +531,7 @@
 
           <div>
             <label for="opname-note" class="block text-xs font-bold text-slate-700 mb-1">Catatan Berita Acara</label>
-            <input type="text" id="opname-note" placeholder="Contoh: Cek rutin mingguan laci & m-banking BCA" class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-xs font-medium text-slate-800 focus:outline-none focus:border-emerald-600" />
+            <input type="text" id="opname-note" placeholder="Contoh: Cek rutin saldo tunai dan rekening" class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-xs font-medium text-slate-800 focus:outline-none focus:border-blue-600" />
           </div>
 
           <button type="submit" class="w-full py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition cursor-pointer">
@@ -555,8 +559,8 @@
   <!-- ========================================================= -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-stone-200 px-2 py-1.5">
     <div class="grid grid-cols-5 items-center">
-      <button id="mob-nav-home" onclick="switchTab('home')" class="mob-nav-btn flex flex-col items-center justify-center py-1 text-emerald-700 font-extrabold cursor-pointer">
-        <span class="w-7 h-7 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+      <button id="mob-nav-home" aria-current="page" onclick="switchTab('home')" class="mob-nav-btn flex flex-col items-center justify-center py-1 text-blue-700 font-extrabold cursor-pointer">
+        <span class="w-7 h-7 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
           <i data-lucide="wallet" class="w-4 h-4"></i>
         </span>
         <span class="text-[10px] mt-0.5">Beranda</span>
@@ -569,10 +573,10 @@
       </button>
 
       <!-- Floating Center "+" Direct Entry Button -->
-      <div class="flex justify-center -mt-6">
-        <button onclick="openTransactionModal()" class="w-[52px] h-[52px] rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-lime-200 shadow-lg shadow-emerald-900/25 flex items-center justify-center transition active:scale-95 cursor-pointer" aria-label="Catat Kas">
+      <div class="flex flex-col items-center justify-center -mt-4 gap-1">
+        <button onclick="openTransactionModal()" class="w-[52px] h-[52px] rounded-2xl bg-blue-700 hover:bg-blue-800 text-sky-200 shadow-lg shadow-blue-900/25 flex items-center justify-center transition active:scale-95 cursor-pointer" aria-label="Catat Kas">
           <i data-lucide="plus" class="w-6 h-6"></i>
-        </button>
+        </button><span class="text-[10px] text-blue-700 font-bold">Catat Kas</span>
       </div>
 
       <button id="mob-nav-iuran" onclick="switchTab('iuran')" class="mob-nav-btn relative flex flex-col items-center justify-center py-1 text-slate-500 font-semibold cursor-pointer">
@@ -622,22 +626,22 @@
         </div>
 
         <!-- Dues Member Linker (Shown when Uang Masuk is active) -->
-        <div id="dues-payment-section" class="hidden p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200 space-y-3">
+        <div id="dues-payment-section" class="hidden p-3.5 rounded-2xl bg-blue-50/80 border border-blue-200 space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-emerald-900 flex items-center gap-1.5">
-              <i data-lucide="user-check" class="w-4 h-4 text-emerald-700"></i>
+            <span class="text-xs font-extrabold text-blue-900 flex items-center gap-1.5">
+              <i data-lucide="user-check" class="w-4 h-4 text-blue-700"></i>
               Pembayaran Iuran Anggota?
             </span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-emerald-700 border border-emerald-200">Nominal Fleksibel</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-blue-700 border border-blue-200">Nominal Fleksibel</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
-              <label for="trx-dues-member" class="block text-[11px] font-bold text-emerald-900 mb-1">Nama Anggota Pembayar</label>
-              <select id="trx-dues-member" data-searchable="true" data-search-placeholder="Cari nama anggota..." onchange="handleDuesSelectionChange()" class="w-full px-3 py-2 rounded-xl border border-emerald-200 bg-white text-xs font-bold text-slate-900 focus:outline-none focus:border-emerald-600"></select>
+              <label for="trx-dues-member" class="block text-[11px] font-bold text-blue-900 mb-1">Nama Anggota Pembayar</label>
+              <select id="trx-dues-member" data-searchable="true" data-search-placeholder="Cari nama anggota..." onchange="handleDuesSelectionChange()" class="w-full px-3 py-2 rounded-xl border border-blue-200 bg-white text-xs font-bold text-slate-900 focus:outline-none focus:border-blue-600"></select>
             </div>
             <div id="trx-dues-month-wrap">
-              <label for="trx-dues-month" class="block text-[11px] font-bold text-emerald-900 mb-1">Untuk Bulan Iuran</label>
-              <select id="trx-dues-month" data-searchable="true" data-search-placeholder="Cari bulan..." onchange="handleDuesSelectionChange()" class="w-full px-3 py-2 rounded-xl border border-emerald-200 bg-white text-xs font-bold text-slate-900 focus:outline-none focus:border-emerald-600">
+              <label for="trx-dues-month" class="block text-[11px] font-bold text-blue-900 mb-1">Untuk Bulan Iuran</label>
+              <select id="trx-dues-month" data-searchable="true" data-search-placeholder="Cari bulan..." onchange="handleDuesSelectionChange()" class="w-full px-3 py-2 rounded-xl border border-blue-200 bg-white text-xs font-bold text-slate-900 focus:outline-none focus:border-blue-600">
                 <option value="0">Januari 2026</option>
                 <option value="1">Februari 2026</option>
                 <option value="2">Maret 2026</option>
@@ -653,7 +657,7 @@
               </select>
             </div>
           </div>
-          <p id="trx-dues-hint" class="text-[11px] text-emerald-800 leading-relaxed">
+          <p id="trx-dues-hint" class="text-[11px] text-blue-800 leading-relaxed">
             Pilih nama anggota jika pemasukan berasal dari iuran kas rutin tim.
           </p>
         </div>
@@ -662,11 +666,11 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="trx-amount" class="block text-xs font-bold text-slate-700 mb-1">Nominal (Rp) <span class="text-rose-500">*</span></label>
-            <input type="text" id="trx-amount" inputmode="numeric" oninput="handleCurrencyInput(this); updateTransactionAllocationPreview()" placeholder="Contoh: 50.000 atau 100.000" required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-base font-extrabold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-600" />
+            <input type="text" id="trx-amount" inputmode="numeric" oninput="handleCurrencyInput(this); updateTransactionAllocationPreview()" placeholder="Contoh: 50.000 atau 100.000" required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-base font-extrabold text-slate-900 tabular-nums focus:outline-none focus:border-blue-600" />
           </div>
           <div>
             <label for="trx-date" class="block text-xs font-bold text-slate-700 mb-1">Tanggal Transaksi <span class="text-rose-500">*</span></label>
-            <input type="date" id="trx-date" required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-xs font-bold text-slate-800 focus:outline-none focus:border-emerald-600" />
+            <input type="date" id="trx-date" required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-xs font-bold text-slate-800 focus:outline-none focus:border-blue-600" />
           </div>
         </div>
 
@@ -674,11 +678,11 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="trx-pocket" class="block text-xs font-bold text-slate-700 mb-1"><span id="trx-pocket-label">Sumber alokasi pengeluaran</span> <span class="text-rose-500">*</span></label>
-            <select id="trx-pocket" onchange="updateTransactionAllocationPreview()" data-searchable="true" data-search-placeholder="Cari kantong..." class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:border-emerald-600"></select>
+            <select id="trx-pocket" onchange="updateTransactionAllocationPreview()" data-searchable="true" data-search-placeholder="Cari kantong..." class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:border-blue-600"></select>
           </div>
           <div>
             <label for="trx-category" class="block text-xs font-bold text-slate-700 mb-1">Kategori</label>
-            <select id="trx-category" data-searchable="true" data-search-placeholder="Cari kategori..." class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:border-emerald-600">
+            <select id="trx-category" data-searchable="true" data-search-placeholder="Cari kategori..." class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:border-blue-600">
               <option value="Konsumsi Rapat">Konsumsi Rapat</option>
               <option value="Iuran Rutin">Iuran Rutin</option>
               <option value="Dana Perusahaan">Dana Perusahaan</option>
@@ -692,30 +696,30 @@
         <!-- Metode & PIC -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="trx-method" class="block text-xs font-bold text-slate-700 mb-1">Metode Pembayaran</label>
-            <select id="trx-method" onchange="updateTransactionAllocationPreview()" data-searchable="true" data-search-placeholder="Cari metode..." class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:border-emerald-600">
-              <option value="Transfer">Transfer Rekening BCA</option>
-              <option value="Tunai">Tunai Laci Kas</option>
+            <label for="trx-method" class="block text-xs font-bold text-slate-700 mb-1">Lokasi Dana / Metode Pembayaran</label>
+            <select id="trx-method" onchange="updateTransactionAllocationPreview()" data-searchable="true" data-search-placeholder="Cari metode..." class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:border-blue-600">
+              <option value="Transfer">Saldo Rekening</option>
+              <option value="Tunai">Tunai Fisik</option>
             </select>
           </div>
           <div>
             <label for="trx-pic" class="block text-xs font-bold text-slate-700 mb-1">Dicatat Oleh / PIC <span class="text-rose-500">*</span></label>
-            <input type="text" id="trx-pic" list="icsc-members-datalist" placeholder="Nama pelapor..." required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-xs font-bold text-slate-900 focus:outline-none focus:border-emerald-600" />
+            <input type="text" id="trx-pic" list="icsc-members-datalist" placeholder="Nama pelapor..." required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-xs font-bold text-slate-900 focus:outline-none focus:border-blue-600" />
           </div>
         </div>
 
-        <div id="trx-allocation-preview" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3 space-y-1 text-xs text-slate-700" aria-live="polite"></div>
+        <div id="trx-allocation-preview" class="rounded-2xl border border-blue-200 bg-blue-50/70 p-3 space-y-1 text-xs text-slate-700" aria-live="polite"></div>
         <!-- Deskripsi -->
         <div>
           <label for="trx-desc" class="block text-xs font-bold text-slate-700 mb-1">Keterangan Transaksi <span class="text-rose-500">*</span></label>
-          <input type="text" id="trx-desc" placeholder="Contoh: Beli snack rapat atau Iuran bulanan" required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-xs font-medium text-slate-900 focus:outline-none focus:border-emerald-600" />
+          <input type="text" id="trx-desc" placeholder="Contoh: Beli snack rapat atau Iuran bulanan" required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-xs font-medium text-slate-900 focus:outline-none focus:border-blue-600" />
         </div>
 
         <!-- Upload Struk -->
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Lampiran Bukti / Struk (Opsional)</label>
           <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border border-dashed border-stone-300 bg-stone-50 hover:bg-stone-100/70 cursor-pointer transition">
-            <i data-lucide="camera" class="w-4 h-4 text-emerald-700 shrink-0"></i>
+            <i data-lucide="camera" class="w-4 h-4 text-blue-700 shrink-0"></i>
             <span id="receipt-file-label" class="text-xs font-semibold text-slate-600 truncate">Upload Foto Struk / Bukti Transfer</span>
             <input type="file" id="trx-receipt-file" accept="image/jpeg,image/png,image/webp,image/gif,application/pdf" onchange="handleReceiptSelect(this)" class="hidden" />
           </label>
@@ -723,7 +727,7 @@
 
         <div class="pt-1 flex gap-2.5">
           <button type="button" onclick="closeTransactionModal()" class="flex-1 py-3 rounded-2xl border border-stone-200 text-xs font-bold text-slate-600 cursor-pointer">Batal</button>
-          <button type="submit" class="flex-1 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold shadow-xs cursor-pointer">Simpan Transaksi</button>
+          <button type="submit" class="flex-1 py-3 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-extrabold shadow-xs cursor-pointer">Simpan Transaksi</button>
         </div>
       </form>
     </div>
@@ -749,7 +753,7 @@
           <label class="block text-xs font-bold text-slate-700 mb-1.5">Pilih Ikon Kantong</label>
           <input type="hidden" id="new-kantong-emoji" value="🏖️" />
           <div class="grid grid-cols-6 gap-2">
-            <button type="button" onclick="selectKantongEmoji('🏖️', this)" class="emoji-btn py-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-lg cursor-pointer">🏖️</button>
+            <button type="button" onclick="selectKantongEmoji('🏖️', this)" class="emoji-btn py-2.5 rounded-xl border-2 border-blue-600 bg-blue-50 text-lg cursor-pointer">🏖️</button>
             <button type="button" onclick="selectKantongEmoji('🎁', this)" class="emoji-btn py-2.5 rounded-xl border border-stone-200 hover:bg-stone-50 text-lg cursor-pointer">🎁</button>
             <button type="button" onclick="selectKantongEmoji('🛡️', this)" class="emoji-btn py-2.5 rounded-xl border border-stone-200 hover:bg-stone-50 text-lg cursor-pointer">🛡️</button>
             <button type="button" onclick="selectKantongEmoji('🍽️', this)" class="emoji-btn py-2.5 rounded-xl border border-stone-200 hover:bg-stone-50 text-lg cursor-pointer">🍽️</button>
@@ -760,24 +764,24 @@
 
         <div>
           <label for="new-kantong-name" class="block text-xs font-bold text-slate-700 mb-1.5">Nama Kantong / Tujuan <span class="text-rose-500">*</span></label>
-          <input type="text" id="new-kantong-name" placeholder="Contoh: Bukber Tim ICSC 2027" required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-sm font-semibold text-slate-900 focus:outline-none focus:border-emerald-600" />
+          <input type="text" id="new-kantong-name" placeholder="Contoh: Bukber Tim ICSC 2027" required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-sm font-semibold text-slate-900 focus:outline-none focus:border-blue-600" />
         </div>
 
         <label class="block text-xs font-bold text-slate-700">PIC / Pelapor *<input id="new-kantong-pic" required list="icsc-members-datalist" class="mt-1 w-full px-3 py-2 rounded-xl border border-stone-200" placeholder="Nama pelapor" /></label>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="new-kantong-target" class="block text-xs font-bold text-slate-700 mb-1.5">Target Dana (Rp) <span class="text-rose-500">*</span></label>
-            <input type="text" id="new-kantong-target" inputmode="numeric" oninput="handleCurrencyInput(this)" placeholder="2.500.000" required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-600" />
+            <input type="text" id="new-kantong-target" inputmode="numeric" oninput="handleCurrencyInput(this)" placeholder="2.500.000" required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:border-blue-600" />
           </div>
           <div>
             <label for="new-kantong-initial" class="block text-xs font-bold text-slate-700 mb-1.5">Alokasi Awal (Opsional)</label>
-            <input type="text" id="new-kantong-initial" inputmode="numeric" oninput="handleCurrencyInput(this)" placeholder="0" class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-600" />
+            <input type="text" id="new-kantong-initial" inputmode="numeric" oninput="handleCurrencyInput(this)" placeholder="0" class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-sm font-bold text-slate-900 tabular-nums focus:outline-none focus:border-blue-600" />
           </div>
         </div>
 
         <div class="pt-1 flex gap-2.5">
           <button type="button" onclick="closeCreateKantongModal()" class="flex-1 py-2.5 rounded-2xl border border-stone-200 text-xs font-bold text-slate-600 cursor-pointer">Batal</button>
-          <button type="submit" class="flex-1 py-2.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold cursor-pointer">Buat Kantong</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-extrabold cursor-pointer">Buat Kantong</button>
         </div>
       </form>
     </div>
@@ -806,7 +810,7 @@
         <input type="hidden" id="mk-mode" value="add" />
 
         <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-stone-100 border border-stone-200/80">
-          <button type="button" id="mk-mode-add" onclick="setKantongMoveMode('add')" class="py-2 rounded-xl text-xs font-extrabold bg-emerald-700 text-white transition cursor-pointer">
+          <button type="button" id="mk-mode-add" onclick="setKantongMoveMode('add')" class="py-2 rounded-xl text-xs font-extrabold bg-blue-700 text-white transition cursor-pointer">
             + Tambah Dana
           </button>
           <button type="button" id="mk-mode-withdraw" onclick="setKantongMoveMode('withdraw')" class="py-2 rounded-xl text-xs font-bold text-slate-600 transition cursor-pointer">
@@ -816,12 +820,12 @@
 
         <div>
           <label for="mk-amount" class="block text-xs font-bold text-slate-700 mb-1.5">Nominal Transfer (Rp) <span class="text-rose-500">*</span></label>
-          <input type="text" id="mk-amount" inputmode="numeric" oninput="handleCurrencyInput(this)" placeholder="250.000" required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-lg font-extrabold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-600" />
+          <input type="text" id="mk-amount" inputmode="numeric" oninput="handleCurrencyInput(this)" placeholder="250.000" required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-lg font-extrabold text-slate-900 tabular-nums focus:outline-none focus:border-blue-600" />
         </div>
 
         <div>
           <label for="mk-pic" class="block text-xs font-bold text-slate-700 mb-1.5">PIC Pelaksana</label>
-          <input type="text" id="mk-pic" data-searchable="true" list="icsc-members-datalist" placeholder="Nama pelapor..." required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-emerald-600" />
+          <input type="text" id="mk-pic" data-searchable="true" list="icsc-members-datalist" placeholder="Nama pelapor..." required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-blue-600" />
         </div>
 
         <div class="pt-1 flex gap-2.5">
@@ -861,7 +865,7 @@
   <!-- ========================================================= -->
   <div id="blast-wa-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/60 backdrop-blur-xs">
     <div class="bg-white rounded-t-3xl sm:rounded-3xl border border-stone-200 shadow-2xl w-full max-w-lg overflow-hidden animate-pop-up max-h-[92vh] flex flex-col">
-      <div class="px-5 py-4 border-b border-stone-100 flex items-center justify-between bg-emerald-50/70">
+      <div class="px-5 py-4 border-b border-stone-100 flex items-center justify-between bg-blue-50/70">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-[#25D366] text-white flex items-center justify-center shrink-0">
             <i data-lucide="message-circle" class="w-5 h-5"></i>
@@ -880,7 +884,7 @@
         <div class="flex items-center justify-between gap-3">
           <div class="flex-1">
             <label for="blast-month-select" class="block text-[11px] font-bold text-slate-600 mb-1">Periode Penagihan Iuran</label>
-            <select id="blast-month-select" data-searchable="true" data-search-placeholder="Cari bulan..." onchange="generateBlastWAMessage()" class="w-full px-3.5 py-2 rounded-xl border border-stone-200 bg-stone-50 text-xs font-extrabold text-slate-900 focus:outline-none focus:border-emerald-600">
+            <select id="blast-month-select" data-searchable="true" data-search-placeholder="Cari bulan..." onchange="generateBlastWAMessage()" class="w-full px-3.5 py-2 rounded-xl border border-stone-200 bg-stone-50 text-xs font-extrabold text-slate-900 focus:outline-none focus:border-blue-600">
               <option value="0">Januari 2026</option>
               <option value="1">Februari 2026</option>
               <option value="2">Maret 2026</option>
@@ -904,7 +908,7 @@
 
         <div>
           <label for="blast-wa-textarea" class="block text-[11px] font-bold text-slate-600 mb-1">Preview Pesan Siap Kirim (Bisa Diedit)</label>
-          <textarea id="blast-wa-textarea" rows="11" class="w-full p-3.5 rounded-2xl border border-stone-200 bg-stone-50/70 text-xs font-mono text-slate-800 leading-relaxed focus:outline-none focus:border-emerald-600"></textarea>
+          <textarea id="blast-wa-textarea" rows="11" class="w-full p-3.5 rounded-2xl border border-stone-200 bg-stone-50/70 text-xs font-mono text-slate-800 leading-relaxed focus:outline-none focus:border-blue-600"></textarea>
         </div>
 
         <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
@@ -940,7 +944,7 @@
         <div class="p-4 rounded-2xl bg-stone-50 border border-dashed border-stone-300 space-y-3">
           <div class="text-center border-b border-dashed border-stone-200 pb-3">
             <div id="rcpt-merchant" class="text-xs font-extrabold tracking-wide text-slate-900 uppercase">MERCHANT</div>
-            <div id="rcpt-amount" class="text-2xl font-extrabold text-emerald-700 tabular-nums mt-1">Rp 0</div>
+            <div id="rcpt-amount" class="text-2xl font-extrabold text-blue-700 tabular-nums mt-1">Rp 0</div>
           </div>
 
           <div class="space-y-2 text-xs">
@@ -950,7 +954,7 @@
             </div>
             <div class="flex justify-between">
               <span class="text-slate-400">Kantong</span>
-              <span id="rcpt-pocket" class="font-bold text-emerald-700">-</span>
+              <span id="rcpt-pocket" class="font-bold text-blue-700">-</span>
             </div>
             <div class="flex justify-between">
               <span class="text-slate-400">Kategori</span>
@@ -975,7 +979,7 @@
         <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-stone-100 text-[11px] text-slate-600">
           <i data-lucide="paperclip" class="w-3.5 h-3.5 text-slate-500 shrink-0"></i>
           <span id="rcpt-filename" class="truncate font-mono">Tanpa lampiran</span>
-          <a id="rcpt-link" target="_blank" rel="noopener noreferrer" class="hidden text-emerald-700 font-bold underline shrink-0">Buka file</a>
+          <a id="rcpt-link" target="_blank" rel="noopener noreferrer" class="hidden text-blue-700 font-bold underline shrink-0">Buka file</a>
         </div>
 
         <button type="button" onclick="closeReceiptModal()" class="w-full py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold cursor-pointer">
@@ -990,7 +994,7 @@
   <!-- ========================================================= -->
   <div id="migration-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/60 backdrop-blur-xs">
     <div class="bg-white rounded-t-3xl sm:rounded-3xl border border-stone-200 shadow-2xl w-full max-w-3xl overflow-hidden animate-pop-up max-h-[92vh] flex flex-col">
-      <div class="px-5 py-4 border-b border-stone-100 flex items-center justify-between bg-emerald-50/60">
+      <div class="px-5 py-4 border-b border-stone-100 flex items-center justify-between bg-blue-50/60">
         <div>
           <h3 class="text-base font-extrabold text-slate-900">Migrasi Saldo Awal &amp; Iuran Bulan Lalu</h3>
           <p class="text-xs text-slate-500">Atur saldo awal tiap kantong &amp; nominal iuran berbeda per anggota tanpa input satu per satu</p>
@@ -1002,13 +1006,13 @@
 
       <div class="p-5 space-y-5 overflow-y-auto">
         <label class="block text-xs font-bold text-slate-700">PIC / Pelapor *<input id="migration-pic" list="icsc-members-datalist" class="mt-1 w-full px-3 py-2 rounded-xl border border-stone-200" placeholder="Nama pelapor" /></label>
-        <div class="flex flex-wrap gap-2 items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 p-3"><p class="text-xs text-emerald-900">Belum ada daftar anggota? Kelola Tim dahulu, lalu migrasi iuran.</p><button type="button" onclick="openTeamFromMigration()" class="text-xs font-bold text-emerald-800 underline">Kelola Tim</button></div>
+        <div class="flex flex-wrap gap-2 items-center justify-between rounded-xl border border-blue-200 bg-blue-50 p-3"><p class="text-xs text-blue-900">Belum ada daftar anggota? Kelola Tim dahulu, lalu migrasi iuran.</p><button type="button" onclick="openTeamFromMigration()" class="text-xs font-bold text-blue-800 underline">Kelola Tim</button></div>
         <!-- Step 1: Set Opening Balance & Multi-Pocket Allocation -->
         <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-3.5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-extrabold text-slate-900">1. Saldo Awal Fisik &amp; Pembagian per Kantong</span>
-            <label class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 cursor-pointer">
-              <input type="checkbox" id="mig-apply-balance" class="rounded accent-emerald-700" />
+            <label class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 cursor-pointer">
+              <input type="checkbox" id="mig-apply-balance" class="rounded accent-blue-700" />
               <span>Terapkan Saldo Awal</span>
             </label>
           </div>
@@ -1019,12 +1023,12 @@
           <!-- Total Physical Cash & Bank -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label for="mig-tunai" class="block text-[11px] font-bold text-slate-700 mb-1">Total Uang Tunai Laci (Rp)</label>
-              <input type="text" id="mig-tunai" inputmode="numeric" oninput="handleCurrencyInput(this); updateMigrationPocketPreview()" placeholder="2.450.000" class="w-full px-3 py-2 rounded-xl border border-stone-200 bg-white text-sm font-extrabold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-600" />
+              <label for="mig-tunai" class="block text-[11px] font-bold text-slate-700 mb-1">Total Tunai Fisik (Rp)</label>
+              <input type="text" id="mig-tunai" inputmode="numeric" oninput="handleCurrencyInput(this); updateMigrationPocketPreview()" placeholder="2.450.000" class="w-full px-3 py-2 rounded-xl border border-stone-200 bg-white text-sm font-extrabold text-slate-900 tabular-nums focus:outline-none focus:border-blue-600" />
             </div>
             <div>
-              <label for="mig-rekening" class="block text-[11px] font-bold text-slate-700 mb-1">Total Saldo Rekening BCA (Rp)</label>
-              <input type="text" id="mig-rekening" inputmode="numeric" oninput="handleCurrencyInput(this); updateMigrationPocketPreview()" placeholder="4.748.500" class="w-full px-3 py-2 rounded-xl border border-stone-200 bg-white text-sm font-extrabold text-slate-900 tabular-nums focus:outline-none focus:border-emerald-600" />
+              <label for="mig-rekening" class="block text-[11px] font-bold text-slate-700 mb-1">Total Saldo Rekening (Rp)</label>
+              <input type="text" id="mig-rekening" inputmode="numeric" oninput="handleCurrencyInput(this); updateMigrationPocketPreview()" placeholder="4.748.500" class="w-full px-3 py-2 rounded-xl border border-stone-200 bg-white text-sm font-extrabold text-slate-900 tabular-nums focus:outline-none focus:border-blue-600" />
             </div>
           </div>
 
@@ -1032,7 +1036,7 @@
           <div class="pt-2 border-t border-stone-200/80 space-y-2.5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
               <span class="text-[11px] font-extrabold text-slate-800">Rincian Saldo Awal Tiap Kantong Goals:</span>
-              <span id="mig-kas-utama-preview" class="text-[11px] font-extrabold text-emerald-700 tabular-nums">
+              <span id="mig-kas-utama-preview" class="text-[11px] font-extrabold text-blue-700 tabular-nums">
                 Sisa Kas Utama (Operasional): Rp 0
               </span>
             </div>
@@ -1057,19 +1061,19 @@
               <thead>
                 <tr class="bg-stone-50 border-b border-stone-200 font-extrabold text-slate-600">
                   <th class="py-2 px-3 sticky left-0 bg-stone-50 z-10 border-r border-stone-200">Anggota</th>
-                  <th class="py-2 px-2 bg-emerald-50/70 text-emerald-900 border-r border-stone-200 whitespace-nowrap">Tarif/Bln (Rp)</th>
-                  <th class="py-2 px-1 text-center"><button type="button" onclick="bulkToggleMonthColumn(0)" class="px-1.5 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-800 cursor-pointer" title="Centang/Batal Semua Jan">Jan</button></th>
-                  <th class="py-2 px-1 text-center"><button type="button" onclick="bulkToggleMonthColumn(1)" class="px-1.5 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-800 cursor-pointer">Feb</button></th>
-                  <th class="py-2 px-1 text-center"><button type="button" onclick="bulkToggleMonthColumn(2)" class="px-1.5 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-800 cursor-pointer">Mar</button></th>
-                  <th class="py-2 px-1 text-center"><button type="button" onclick="bulkToggleMonthColumn(3)" class="px-1.5 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-800 cursor-pointer">Apr</button></th>
-                  <th class="py-2 px-1 text-center"><button type="button" onclick="bulkToggleMonthColumn(4)" class="px-1.5 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-800 cursor-pointer">Mei</button></th>
-                  <th class="py-2 px-1 text-center"><button type="button" onclick="bulkToggleMonthColumn(5)" class="px-1.5 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-800 cursor-pointer">Jun</button></th>
-                  <th class="py-2 px-1 text-center"><button type="button" onclick="bulkToggleMonthColumn(6)" class="px-1.5 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-800 cursor-pointer">Jul</button></th>
-                  <th class="py-2 px-1 text-center"><button type="button" onclick="bulkToggleMonthColumn(7)" class="px-1.5 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-800 cursor-pointer">Agu</button></th>
-                  <th class="py-2 px-1 text-center"><button type="button" onclick="bulkToggleMonthColumn(8)" class="px-1.5 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-800 cursor-pointer">Sep</button></th>
-                  <th class="py-2 px-1 text-center"><button type="button" onclick="bulkToggleMonthColumn(9)" class="px-1.5 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-800 cursor-pointer">Okt</button></th>
-                  <th class="py-2 px-1 text-center"><button type="button" onclick="bulkToggleMonthColumn(10)" class="px-1.5 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-800 cursor-pointer">Nov</button></th>
-                  <th class="py-2 px-1 text-center"><button type="button" onclick="bulkToggleMonthColumn(11)" class="px-1.5 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-800 cursor-pointer">Des</button></th>
+                  <th class="py-2 px-2 bg-blue-50/70 text-blue-900 border-r border-stone-200 whitespace-nowrap">Tarif/Bln (Rp)</th>
+                  <th class="py-2 px-1 text-center"><button type="button" onclick="bulkToggleMonthColumn(0)" class="px-1.5 py-0.5 rounded bg-blue-50 hover:bg-blue-100 text-blue-800 cursor-pointer" title="Centang/Batal Semua Jan">Jan</button></th>
+                  <th class="py-2 px-1 text-center"><button type="button" onclick="bulkToggleMonthColumn(1)" class="px-1.5 py-0.5 rounded bg-blue-50 hover:bg-blue-100 text-blue-800 cursor-pointer">Feb</button></th>
+                  <th class="py-2 px-1 text-center"><button type="button" onclick="bulkToggleMonthColumn(2)" class="px-1.5 py-0.5 rounded bg-blue-50 hover:bg-blue-100 text-blue-800 cursor-pointer">Mar</button></th>
+                  <th class="py-2 px-1 text-center"><button type="button" onclick="bulkToggleMonthColumn(3)" class="px-1.5 py-0.5 rounded bg-blue-50 hover:bg-blue-100 text-blue-800 cursor-pointer">Apr</button></th>
+                  <th class="py-2 px-1 text-center"><button type="button" onclick="bulkToggleMonthColumn(4)" class="px-1.5 py-0.5 rounded bg-blue-50 hover:bg-blue-100 text-blue-800 cursor-pointer">Mei</button></th>
+                  <th class="py-2 px-1 text-center"><button type="button" onclick="bulkToggleMonthColumn(5)" class="px-1.5 py-0.5 rounded bg-blue-50 hover:bg-blue-100 text-blue-800 cursor-pointer">Jun</button></th>
+                  <th class="py-2 px-1 text-center"><button type="button" onclick="bulkToggleMonthColumn(6)" class="px-1.5 py-0.5 rounded bg-blue-50 hover:bg-blue-100 text-blue-800 cursor-pointer">Jul</button></th>
+                  <th class="py-2 px-1 text-center"><button type="button" onclick="bulkToggleMonthColumn(7)" class="px-1.5 py-0.5 rounded bg-blue-50 hover:bg-blue-100 text-blue-800 cursor-pointer">Agu</button></th>
+                  <th class="py-2 px-1 text-center"><button type="button" onclick="bulkToggleMonthColumn(8)" class="px-1.5 py-0.5 rounded bg-blue-50 hover:bg-blue-100 text-blue-800 cursor-pointer">Sep</button></th>
+                  <th class="py-2 px-1 text-center"><button type="button" onclick="bulkToggleMonthColumn(9)" class="px-1.5 py-0.5 rounded bg-blue-50 hover:bg-blue-100 text-blue-800 cursor-pointer">Okt</button></th>
+                  <th class="py-2 px-1 text-center"><button type="button" onclick="bulkToggleMonthColumn(10)" class="px-1.5 py-0.5 rounded bg-blue-50 hover:bg-blue-100 text-blue-800 cursor-pointer">Nov</button></th>
+                  <th class="py-2 px-1 text-center"><button type="button" onclick="bulkToggleMonthColumn(11)" class="px-1.5 py-0.5 rounded bg-blue-50 hover:bg-blue-100 text-blue-800 cursor-pointer">Des</button></th>
                 </tr>
               </thead>
               <tbody id="mig-dues-tbody" class="divide-y divide-stone-100"></tbody>
@@ -1079,7 +1083,7 @@
 
         <div class="pt-1 flex gap-2.5">
           <button type="button" onclick="closeMigrationModal()" class="flex-1 py-3 rounded-2xl border border-stone-200 text-xs font-bold text-slate-600 cursor-pointer">Batal</button>
-          <button type="button" onclick="applyMigrationSetup()" class="flex-1 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold cursor-pointer">Simpan Migrasi Awal</button>
+          <button type="button" onclick="applyMigrationSetup()" class="flex-1 py-3 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-extrabold cursor-pointer">Simpan Migrasi Awal</button>
         </div>
       </div>
     </div>
@@ -1089,13 +1093,13 @@
     <div class="bg-white rounded-t-3xl sm:rounded-3xl border border-stone-200 shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden">
       <div class="p-4 border-b border-stone-200 flex justify-between items-center"><div><h3 class="font-extrabold text-slate-900">Kelola Tim ICSC</h3><p class="text-xs text-slate-500">Anggota baru, tarif iuran dan status keanggotaan • histori tetap tersimpan</p></div><button type="button" onclick="closeTeamModal()" class="p-2" aria-label="Tutup"><i data-lucide="x"></i></button></div>
       <div class="p-4 space-y-4 overflow-y-auto">
-        <div class="grid grid-cols-2 gap-2"><div class="rounded-xl bg-emerald-50 p-3"><p class="text-xs text-emerald-800">Aktif</p><strong id="team-active-count" class="text-lg text-emerald-900">0</strong></div><div class="rounded-xl bg-stone-100 p-3"><p class="text-xs text-slate-600">Nonaktif</p><strong id="team-inactive-count" class="text-lg">0</strong></div></div>
+        <div class="grid grid-cols-2 gap-2"><div class="rounded-xl bg-blue-50 p-3"><p class="text-xs text-blue-800">Aktif</p><strong id="team-active-count" class="text-lg text-blue-900">0</strong></div><div class="rounded-xl bg-stone-100 p-3"><p class="text-xs text-slate-600">Nonaktif</p><strong id="team-inactive-count" class="text-lg">0</strong></div></div>
         <label class="block text-xs font-bold">PIC / Pelapor *<input id="team-pic" list="icsc-members-datalist" class="mt-1 w-full px-3 py-2 rounded-xl border border-stone-200" placeholder="Nama pelapor" /></label>
         <label class="block text-xs font-bold">Bulan efektif (matriks 2026)<select id="team-effective" data-searchable="true" class="mt-1 w-full px-3 py-2 rounded-xl border border-stone-200 bg-white text-xs font-bold"></select></label>
         <p class="text-xs text-slate-500">Anggota keluar tidak ditagih sejak bulan efektif; pembayaran sebelumnya tetap ada. Pilih Januari untuk anggota lama saat migrasi awal. Pilih Setelah 2026 untuk perubahan yang tidak memengaruhi matriks 2026.</p>
-        <div class="border rounded-2xl border-stone-200 p-3 space-y-2"><h4 class="text-sm font-extrabold">Tambah anggota / impor daftar</h4><p class="text-xs text-slate-500">Satu nama per baris. Opsional: nama;nominal iuran. Contoh: Budi;50000. Nama tanpa tarif menggunakan tarif default di bawah.</p><label class="block text-xs font-bold">Tarif default (Rp)<input id="team-default-rate" inputmode="numeric" oninput="handleCurrencyInput(this)" class="mt-1 w-full px-3 py-2 border border-stone-200 rounded-xl" /></label><textarea id="team-bulk" rows="4" class="w-full border border-stone-200 rounded-xl p-3 text-sm" placeholder="Budi;50000&#10;Siti;75000&#10;Andi"></textarea><button onclick="saveTeamBulk()" class="w-full rounded-xl bg-emerald-700 text-white p-2.5 text-xs font-bold">Simpan Anggota</button></div>
+        <div class="border rounded-2xl border-stone-200 p-3 space-y-2"><h4 class="text-sm font-extrabold">Tambah anggota / impor daftar</h4><p class="text-xs text-slate-500">Satu nama per baris. Opsional: nama;nominal iuran. Contoh: Budi;50000. Nama tanpa tarif menggunakan tarif default di bawah.</p><label class="block text-xs font-bold">Tarif default (Rp)<input id="team-default-rate" inputmode="numeric" oninput="handleCurrencyInput(this)" class="mt-1 w-full px-3 py-2 border border-stone-200 rounded-xl" /></label><textarea id="team-bulk" rows="4" class="w-full border border-stone-200 rounded-xl p-3 text-sm" placeholder="Budi;50000&#10;Siti;75000&#10;Andi"></textarea><button onclick="saveTeamBulk()" class="w-full rounded-xl bg-blue-700 text-white p-2.5 text-xs font-bold">Simpan Anggota</button></div>
         <div><h4 class="text-sm font-extrabold mb-2">Daftar anggota</h4><input id="team-search" oninput="renderTeamList()" class="w-full border border-stone-200 rounded-xl p-2.5 text-sm mb-2" placeholder="Cari nama anggota..." /><div id="team-list" class="space-y-2"></div></div>
-        <button onclick="openMigrationFromTeam()" class="w-full p-3 rounded-xl border border-emerald-200 text-emerald-800 text-xs font-bold">Lanjut ke Migrasi Awal</button>
+        <button onclick="openMigrationFromTeam()" class="w-full p-3 rounded-xl border border-blue-200 text-blue-800 text-xs font-bold">Lanjut ke Migrasi Awal</button>
       </div>
     </div>
   </div>
@@ -1109,16 +1113,17 @@
   <!-- ========================================================= -->
   <!-- JAVASCRIPT APPLICATION STATE & LOGIC                      -->
   <!-- ========================================================= -->
+  <div id="locations-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/50 p-3"><form onsubmit="saveLocations(event)" class="bg-white rounded-3xl w-full max-w-md p-5 space-y-4"><div class="flex justify-between items-center"><h2 class="text-lg font-extrabold">Lokasi Dana</h2><button type="button" onclick="closeLocations()" aria-label="Tutup"><i data-lucide="x"></i></button></div><p class="text-xs text-slate-500">Sesuaikan nama dua tempat penyimpanan dana. Perubahan nama tidak memindahkan saldo atau mengubah histori nominal.</p><label class="block text-sm font-bold">Lokasi tunai<input id="loc-cash" required maxlength="40" class="block w-full mt-1 border rounded-xl p-3 font-medium"/></label><label class="block text-sm font-bold">Lokasi rekening<input id="loc-bank" required maxlength="40" class="block w-full mt-1 border rounded-xl p-3 font-medium"/></label><label class="block text-sm font-bold">PIC / Pelapor<input id="loc-pic" required maxlength="100" list="icsc-members-datalist" class="block w-full mt-1 border rounded-xl p-3 font-medium"/></label><button type="submit" class="w-full bg-blue-700 text-white p-3 rounded-xl font-bold">Simpan Lokasi Dana</button></form></div>
   <dialog id="pin-dialog" aria-labelledby="pin-title" class="fixed inset-0 m-auto w-[min(92vw,360px)] max-h-[90vh] overflow-y-auto rounded-3xl border border-stone-200 p-0 bg-white text-slate-900 shadow-2xl backdrop:bg-slate-900/60">
   <form id="pin-form" class="p-5 space-y-4" autocomplete="off">
-    <div class="flex items-center gap-3"><span class="bg-emerald-50 text-emerald-700 rounded-xl p-3"><i data-lucide="shield-check" class="w-5 h-5"></i></span><div><h2 id="pin-title" class="font-extrabold text-base">Otorisasi Bendahara</h2><p class="text-xs text-slate-500">PIN diperlukan setiap perubahan.</p></div></div>
+    <div class="flex items-center gap-3"><span class="bg-blue-50 text-blue-700 rounded-xl p-3"><i data-lucide="shield-check" class="w-5 h-5"></i></span><div><h2 id="pin-title" class="font-extrabold text-base">Otorisasi Bendahara</h2><p class="text-xs text-slate-500">PIN diperlukan setiap perubahan.</p></div></div>
     <div id="pin-summary" class="bg-stone-50 rounded-xl p-3 text-sm font-bold whitespace-pre-line break-words"></div>
     <label class="block text-xs font-bold text-slate-700" for="pin-input">PIN bendahara (6 digit)</label>
-    <input id="pin-input" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="off" class="w-full rounded-xl border border-stone-300 p-3 text-center tracking-[0.45em] text-xl focus:outline-emerald-700" />
-    <div id="pin-keypad" class="grid grid-cols-3 gap-2"></div>
+    <div class="pin-entry"><input id="pin-input" type="password" inputmode="none" pattern="[0-9]{6}" maxlength="6" required autocomplete="off" class="pin-native" aria-describedby="pin-count" />
+    <div id="pin-dots" aria-hidden="true" class="pin-dots"><span></span><span></span><span></span><span></span><span></span><span></span></div></div><p id="pin-count" class="text-center text-xs text-slate-500" aria-live="polite">0 / 6 digit</p><div id="pin-keypad" class="grid grid-cols-3 gap-2"></div>
     <div id="pin-new-fields" class="hidden space-y-2"><label class="block text-xs font-bold" for="pin-new">PIN baru</label><input id="pin-new" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off" class="w-full rounded-xl border border-stone-300 p-3"/><label class="block text-xs font-bold" for="pin-confirm">Ulangi PIN baru</label><input id="pin-confirm" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off" class="w-full rounded-xl border border-stone-300 p-3"/></div>
     <p id="pin-message" role="alert" class="text-xs text-rose-700"></p>
-    <div class="flex gap-2"><button id="pin-cancel" type="button" class="flex-1 rounded-xl border border-stone-200 p-3 text-xs font-bold">Batal</button><button type="submit" class="flex-1 rounded-xl bg-emerald-700 p-3 text-xs font-bold text-white">Otorisasi</button></div>
+    <div class="flex gap-2"><button id="pin-cancel" type="button" class="flex-1 rounded-xl border border-stone-200 p-3 text-xs font-bold">Batal</button><button type="submit" class="flex-1 rounded-xl bg-blue-700 p-3 text-xs font-bold text-white">Otorisasi</button></div>
   </form>
 </dialog>
 <script>
@@ -1245,7 +1250,7 @@
           pocketId: 'main',
           pocketName: 'Kas Utama',
           category: 'Saldo Awal',
-          description: 'Saldo awal bawaan kas akhir November 2026 (Tunai Laci)',
+          description: 'Saldo awal bawaan kas akhir November 2026 (Tunai Fisik)',
           method: 'Tunai',
           pic: 'Rina Wijaya',
           amount: 2450000,
@@ -1259,7 +1264,7 @@
           pocketId: 'main',
           pocketName: 'Kas Utama',
           category: 'Saldo Awal',
-          description: 'Saldo awal bawaan kas akhir November 2026 (Rekening BCA)',
+          description: 'Saldo awal bawaan kas akhir November 2026 (Saldo Rekening)',
           method: 'Transfer',
           pic: 'Rina Wijaya',
           amount: 4748500,
@@ -1299,7 +1304,9 @@
     let migrationDraftDues = [];
 
 // Shared financial rules: identical in browser and Apps Script.
-function emptyLedger(){return {transactions:[],pockets:[],teamDues:[],opnameLogs:[]};}
+function emptyLedger(){return {transactions:[],pockets:[],teamDues:[],opnameLogs:[],locations:{Tunai:'Tunai Fisik',Transfer:'Saldo Rekening'}};}
+function locationNames(s){return s.locations||{Tunai:'Tunai Fisik',Transfer:'Saldo Rekening'};}
+function cleanCategory(s,v){const c=textValue(v,'Kategori',80).replace(/\s+/g,' ');requireRule(!/[\x00-\x1f\x7f]/.test(c)&&!['alokasi kantong','saldo awal','all','__new__'].includes(c.toLowerCase()),'Kategori tersebut dicadangkan untuk sistem.');const existing=['Iuran Rutin','Dana Perusahaan','Konsumsi Rapat','Perlengkapan ATK','Dana Sosial','Operasional Lainnya',...s.transactions.map(t=>t.category)];return existing.find(x=>x.toLowerCase()===c.toLowerCase())||c;}
 function validEligibility(v){return typeof v==='string'&&/^[YN]{12}$/.test(v)?v:'YYYYYYYYYYYY';}
 function memberEligible(m,month){return validEligibility(m.eligibleMonths)[month]==='Y';}
 function memberActive(m){return m.memberStatus!=='Inactive';}
@@ -1319,10 +1326,11 @@ function applyLedgerAction(source,action,p,id,today){
  const balanceCheck=()=>{const b=ledgerTotals(s);requireRule(b.tunai>=0&&b.rekening>=0,'Saldo metode pembayaran tidak mencukupi.');requireRule(s.pockets.every(x=>x.current>=0),'Saldo kantong tidak mencukupi.');};
  const monthIndex=v=>{requireRule(Number.isInteger(v)&&v>=0&&v<12,'Bulan iuran tidak valid.');return v;};
  switch(action){
+ case 'SAVE_LOCATIONS': {const cash=textValue(p.cash,'Nama tunai',40),bank=textValue(p.bank,'Nama rekening',40);requireRule(cash.toLowerCase()!==bank.toLowerCase()&&!/[\x00-\x1f\x7f]/.test(cash+bank),'Nama lokasi harus berbeda dan valid.');s.locations={Tunai:cash,Transfer:bank};break;}
  case 'ADD_TRANSACTION': {
   const amount=money(p.amount,true),date=validDate(p.date),type=p.type,method=p.method;
   requireRule(['Masuk','Keluar'].includes(type)&&['Tunai','Transfer'].includes(method),'Jenis / metode transaksi tidak valid.');
-  const category=textValue(p.category,'Kategori',80);requireRule(['Iuran Rutin','Dana Perusahaan','Konsumsi Rapat','Perlengkapan ATK','Dana Sosial','Operasional Lainnya'].includes(category),'Kategori tidak valid.');
+  const category=cleanCategory(s,p.category);
   const description=textValue(p.description,'Keterangan',500);let pocketName='Kas Utama';
   if(p.pocketId!=='main'){const a=pocket(p.pocketId);pocketName=a.name;a.current=type==='Masuk'?a.current+amount:Math.max(0,a.current-amount);}
   let duesMember='',duesMonth=-1;if(p.duesMember){requireRule(type==='Masuk'&&category==='Iuran Rutin','Iuran harus pemasukan.');const m=member(p.duesMember);duesMonth=monthIndex(p.duesMonth);duesMember=m.name;m.status[duesMonth]=money(m.status[duesMonth]+amount);m.lastPic=pic;}
@@ -1498,7 +1506,7 @@ function applyLedgerAction(source,action,p,id,today){
 
       document.getElementById('opname-system-balance').textContent = formatRupiah(stats.totalSaldo);
       document.getElementById('opname-system-breakdown').textContent =
-        `Tunai: ${formatRupiah(stats.tunai)} • BCA: ${formatRupiah(stats.rekening)}`;
+        `${locationLabel('Tunai')}: ${formatRupiah(stats.tunai)} • ${locationLabel('Transfer')}: ${formatRupiah(stats.rekening)}`;
     }
 
     // =========================================================
@@ -1520,15 +1528,15 @@ function applyLedgerAction(source,action,p,id,today){
           <div>
             <div class="flex items-center justify-between gap-2">
               <span class="w-9 h-9 rounded-xl bg-white border border-stone-200/70 flex items-center justify-center text-lg shadow-2xs">${escapeHTML(pkt.emoji)}</span>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-700 tabular-nums">${pct}%</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-50 text-blue-700 tabular-nums">${pct}%</span>
             </div>
-            <div class="mt-2.5 font-extrabold text-xs text-slate-900 truncate group-hover:text-emerald-700 transition">${escapeHTML(pkt.name)}</div>
+            <div class="mt-2.5 font-extrabold text-xs text-slate-900 truncate group-hover:text-blue-700 transition">${escapeHTML(pkt.name)}</div>
             <div class="text-sm font-extrabold text-slate-900 tabular-nums mt-0.5">${formatRupiah(pkt.current)}</div>
             <div class="text-[10px] text-slate-400 tabular-nums">Target ${formatRupiah(pkt.target)}</div>
           </div>
           <div class="mt-3">
             <div class="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden">
-              <div class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+              <div class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
             </div>
           </div>
         `;
@@ -1545,7 +1553,7 @@ function applyLedgerAction(source,action,p,id,today){
                 </div>
                 <div>
                   <h3 class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHTML(pkt.name)}</h3>
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 mt-0.5 tabular-nums">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 mt-0.5 tabular-nums">
                     Tercapai ${pct}%
                   </span>
                 </div>
@@ -1561,15 +1569,15 @@ function applyLedgerAction(source,action,p,id,today){
                 <span class="text-xs font-semibold text-slate-400 tabular-nums">dari ${formatRupiah(pkt.target)}</span>
               </div>
               <div class="w-full h-2.5 bg-stone-100 rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-emerald-700 to-lime-500 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+                <div class="h-full bg-gradient-to-r from-blue-700 to-sky-500 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
               </div>
             </div>
           </div>
 
           <div class="pt-3 border-t border-stone-100 flex flex-wrap items-center gap-2">
-            <button onclick="openTransactionModal('Keluar','${uiId(pkt.id)}')" class="w-full py-2.5 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center justify-center gap-1.5"><i data-lucide="arrow-up-right" class="w-4 h-4"></i> Catat Pengeluaran dari Kantong</button>
+            <button onclick="openTransactionModal('Keluar','${uiId(pkt.id)}')" class="w-full py-2.5 px-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold flex items-center justify-center gap-1.5"><i data-lucide="arrow-up-right" class="w-4 h-4"></i> Catat Pengeluaran dari Kantong</button>
             <button onclick="openManageKantongModal('${uiId(pkt.id)}', 'add')" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
-              <i data-lucide="plus" class="w-3.5 h-3.5 text-lime-300"></i>
+              <i data-lucide="plus" class="w-3.5 h-3.5 text-sky-300"></i>
               <span>Tambah Dana</span>
             </button>
             <button onclick="openManageKantongModal('${uiId(pkt.id)}', 'withdraw')" class="py-2.5 px-3 rounded-xl border border-stone-200 hover:bg-stone-50 text-slate-700 text-xs font-bold transition cursor-pointer">
@@ -1582,7 +1590,7 @@ function applyLedgerAction(source,action,p,id,today){
 
       const addSlot = document.createElement('button');
       addSlot.onclick = openCreateKantongModal;
-      addSlot.className = 'min-w-[140px] rounded-2xl border-2 border-dashed border-stone-200 hover:border-emerald-600 bg-stone-50/50 hover:bg-emerald-50/30 p-3.5 flex flex-col items-center justify-center gap-1.5 text-slate-500 hover:text-emerald-700 transition shrink-0 cursor-pointer';
+      addSlot.className = 'min-w-[140px] rounded-2xl border-2 border-dashed border-stone-200 hover:border-blue-600 bg-stone-50/50 hover:bg-blue-50/30 p-3.5 flex flex-col items-center justify-center gap-1.5 text-slate-500 hover:text-blue-700 transition shrink-0 cursor-pointer';
       addSlot.innerHTML = `
         <div class="w-9 h-9 rounded-full bg-white border border-stone-200 flex items-center justify-center">
           <i data-lucide="plus" class="w-4 h-4"></i>
@@ -1616,7 +1624,7 @@ function applyLedgerAction(source,action,p,id,today){
       document.querySelectorAll('.emoji-btn').forEach(b => {
         b.className = 'emoji-btn py-2.5 rounded-xl border border-stone-200 hover:bg-stone-50 text-lg cursor-pointer';
       });
-      btnEl.className = 'emoji-btn py-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-lg cursor-pointer';
+      btnEl.className = 'emoji-btn py-2.5 rounded-xl border-2 border-blue-600 bg-blue-50 text-lg cursor-pointer';
     }
 
     async function submitNewKantong(e) {
@@ -1653,7 +1661,7 @@ function applyLedgerAction(source,action,p,id,today){
       const btnAdd = document.getElementById('mk-mode-add');
       const btnWd = document.getElementById('mk-mode-withdraw');
       if (mode === 'add') {
-        btnAdd.className = 'py-2 rounded-xl text-xs font-extrabold bg-emerald-700 text-white transition cursor-pointer';
+        btnAdd.className = 'py-2 rounded-xl text-xs font-extrabold bg-blue-700 text-white transition cursor-pointer';
         btnWd.className = 'py-2 rounded-xl text-xs font-bold text-slate-600 transition cursor-pointer';
       } else {
         btnWd.className = 'py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white transition cursor-pointer';
@@ -1735,9 +1743,9 @@ function applyLedgerAction(source,action,p,id,today){
 
       filtered.forEach(trx => {
         const isMasuk = trx.type === 'Masuk';
-        const amountClass = isMasuk ? 'text-emerald-700' : 'text-rose-600';
+        const amountClass = isMasuk ? 'text-blue-700' : 'text-rose-600';
         const amountPrefix = isMasuk ? '+' : '-';
-        const iconBg = isMasuk ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-600';
+        const iconBg = isMasuk ? 'bg-blue-50 text-blue-700' : 'bg-rose-50 text-rose-600';
         const pocketLabel = trx.pocketName || 'Kas Utama';
 
         const tr = document.createElement('tr');
@@ -1753,12 +1761,12 @@ function applyLedgerAction(source,action,p,id,today){
               </div>
               <div class="min-w-0">
                 <div class="text-xs font-extrabold text-slate-900 truncate">${escapeHTML(trx.description)}</div>
-                <div class="text-[11px] text-slate-400 font-medium">${escapeHTML(trx.category)} • ${escapeHTML(trx.method)}</div>
+                <div class="text-[11px] text-slate-400 font-medium">${escapeHTML(trx.category)} • ${escapeHTML(locationLabel(trx.method))}</div>
               </div>
             </div>
           </td>
           <td class="py-3.5 px-4 whitespace-nowrap">
-            <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50/80 text-emerald-800">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-50/80 text-blue-800">
               ${escapeHTML(pocketLabel)}
             </span>
           </td>
@@ -1770,7 +1778,7 @@ function applyLedgerAction(source,action,p,id,today){
           </td>
           <td class="py-3.5 px-5 whitespace-nowrap text-center">
             <button onclick="openReceiptModal('${uiId(trx.id)}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-slate-700 text-xs font-bold transition cursor-pointer">
-              <i data-lucide="file-text" class="w-3.5 h-3.5 text-emerald-700"></i>
+              <i data-lucide="file-text" class="w-3.5 h-3.5 text-blue-700"></i>
               <span>Struk</span>
             </button>
           </td>
@@ -1788,7 +1796,7 @@ function applyLedgerAction(source,action,p,id,today){
             <div class="min-w-0">
               <div class="text-xs font-extrabold text-slate-900 truncate">${escapeHTML(trx.description)}</div>
               <div class="flex items-center gap-1.5 text-[11px] text-slate-400 mt-0.5 flex-wrap">
-                <span class="font-semibold text-emerald-700">${escapeHTML(pocketLabel)}</span>
+                <span class="font-semibold text-blue-700">${escapeHTML(pocketLabel)}</span>
                 <span>•</span>
                 <span>${escapeHTML(trx.pic)}</span>
                 <span>•</span>
@@ -1816,11 +1824,11 @@ function applyLedgerAction(source,action,p,id,today){
       document.getElementById('rcpt-merchant').textContent = trx.merchant || 'ICSC CASH LEDGER';
       const amtEl = document.getElementById('rcpt-amount');
       amtEl.textContent = `${trx.type === 'Masuk' ? '+' : '-'}${formatRupiah(trx.amount)}`;
-      amtEl.className = `text-2xl font-extrabold tabular-nums mt-1 ${trx.type === 'Masuk' ? 'text-emerald-700' : 'text-rose-600'}`;
+      amtEl.className = `text-2xl font-extrabold tabular-nums mt-1 ${trx.type === 'Masuk' ? 'text-blue-700' : 'text-rose-600'}`;
       document.getElementById('rcpt-date').textContent = formatDateID(trx.date);
       document.getElementById('rcpt-pocket').textContent = trx.pocketName || 'Kas Utama';
       document.getElementById('rcpt-category').textContent = trx.category;
-      document.getElementById('rcpt-method').textContent = trx.method;
+      document.getElementById('rcpt-method').textContent = locationLabel(trx.method);
       document.getElementById('rcpt-pic').textContent = trx.pic;
       document.getElementById('rcpt-desc').textContent = trx.description;
       document.getElementById('rcpt-filename').textContent = trx.receiptFile || 'Tanpa lampiran';
@@ -1872,6 +1880,7 @@ function applyLedgerAction(source,action,p,id,today){
     function updateOpnamePic(){const sel=document.getElementById('opname-pic'),input=document.getElementById('opname-pic-manual'),manual=sel.value==='OTHER';input.classList.toggle('hidden',!manual);input.required=manual;if(!manual)input.value=sel.options[sel.selectedIndex]?.text||'';}
 
     function openTransactionModal(defaultType = 'Keluar', preferredPocket = '') {
+      syncCategories();
       syncMemberDropdowns();
 
       const pocketSelect = document.getElementById('trx-pocket');
@@ -1919,7 +1928,7 @@ function applyLedgerAction(source,action,p,id,today){
         catSelect.value = 'Konsumsi Rapat';
         duesSection.classList.add('hidden');
       } else {
-        btnMasuk.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 bg-emerald-700 text-white shadow-xs transition cursor-pointer';
+        btnMasuk.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 bg-blue-700 text-white shadow-xs transition cursor-pointer';
         btnKeluar.className = 'py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900 transition cursor-pointer';
         catSelect.value = 'Iuran Rutin';
         duesSection.classList.remove('hidden');
@@ -1940,13 +1949,13 @@ function applyLedgerAction(source,action,p,id,today){
       const physical=method==='Tunai'?b.tunai:b.rekening, expense=type==='Keluar';
       const used=p?Math.min(p.current,amount):0,excess=expense&&p?amount-used:0;
       const cashAfter=b.totalSaldo+(expense?-amount:amount),allocationAfter=b.totalKantong+(p?(expense?-used:amount):0);
-      const lines=['Satu kas ICSC: '+formatRupiah(b.totalSaldo),'Saldo '+(method==='Tunai'?'Tunai Laci':'Rekening BCA')+': '+formatRupiah(physical)];
+      const lines=['Satu kas ICSC: '+formatRupiah(b.totalSaldo),'Saldo '+locationLabel(method)+': '+formatRupiah(physical)];
       if(!id)lines.push('Pilih Umum / Operasional atau salah satu kantong.');
       else if(p)lines.push('Alokasi '+p.name+': '+formatRupiah(p.current)+(amount?' → '+formatRupiah(expense?p.current-used:p.current+amount):''));
       else lines.push('Umum / Operasional — alokasi kantong lain tidak berubah.');
       if(id&&amount){lines.push('Total kas setelah transaksi: '+formatRupiah(cashAfter));if(excess)lines.push('Kelebihan '+formatRupiah(excess)+' dibebankan pada kas umum; kantong lain tidak dipotong.');if(cashAfter-allocationAfter<0)lines.push('Perhatian: alokasi melebihi saldo kas sebesar '+formatRupiah(allocationAfter-cashAfter)+'.');}
       if(expense&&amount>physical)lines.push('Saldo metode pembayaran tidak mencukupi. Pilih metode yang sesuai.');
-      el.replaceChildren(...lines.map((line,i)=>{const d=document.createElement('p');d.textContent=line;if(i===0)d.className='font-extrabold text-emerald-900';if(line.startsWith('Perhatian:')||line.startsWith('Kelebihan'))d.className='font-bold text-amber-800';if(line.startsWith('Saldo metode'))d.className='font-bold text-rose-700';return d;}));
+      el.replaceChildren(...lines.map((line,i)=>{const d=document.createElement('p');d.textContent=line;if(i===0)d.className='font-extrabold text-blue-900';if(line.startsWith('Perhatian:')||line.startsWith('Kelebihan'))d.className='font-bold text-amber-800';if(line.startsWith('Saldo metode'))d.className='font-bold text-rose-700';return d;}));
     }
 
     function handleDuesSelectionChange() {
@@ -2013,7 +2022,7 @@ function applyLedgerAction(source,action,p,id,today){
     function closeTeamModal(){if(busy)return;const modal=document.getElementById('team-modal');modal.classList.add('hidden');modal.classList.remove('flex');}
     function openTeamFromMigration(){if(!confirm('Tutup draft migrasi yang belum disimpan dan kelola daftar anggota?'))return;closeMigrationModal();openTeamModal();}
     function openMigrationFromTeam(){closeTeamModal();openMigrationModal();}
-    function renderTeamList(){const q=val('team-search').toLowerCase(),list=document.getElementById('team-list');document.getElementById('team-active-count').textContent=appState.teamDues.filter(memberActive).length;document.getElementById('team-inactive-count').textContent=appState.teamDues.filter(m=>!memberActive(m)).length;list.replaceChildren();appState.teamDues.forEach((m,i)=>{if(!m.name.toLowerCase().includes(q))return;const active=memberActive(m),r=document.createElement('div');r.className='team-row flex flex-wrap justify-between gap-2 items-center border border-stone-200 rounded-xl p-3';r.innerHTML=`<div class="min-w-0 flex-1"><p class="font-bold text-sm">${escapeHTML(m.name)}</p><p class="text-xs text-slate-600">${formatRupiah(m.rate)} / bulan · ${active?'Aktif':'Nonaktif'}</p></div><div class="flex gap-1 flex-wrap"><button onclick="editTeamRate(${i})" class="border border-stone-200 rounded-lg p-2 text-xs font-bold">Ubah tarif</button><button onclick="changeTeamStatus(${i})" class="rounded-lg p-2 text-xs font-bold ${active?'bg-rose-50 text-rose-700':'bg-emerald-50 text-emerald-700'}">${active?'Nonaktifkan':'Aktifkan'}</button></div>`;list.append(r);});if(!list.children.length)list.textContent='Belum ada anggota yang cocok.';}
+    function renderTeamList(){const q=val('team-search').toLowerCase(),list=document.getElementById('team-list');document.getElementById('team-active-count').textContent=appState.teamDues.filter(memberActive).length;document.getElementById('team-inactive-count').textContent=appState.teamDues.filter(m=>!memberActive(m)).length;list.replaceChildren();appState.teamDues.forEach((m,i)=>{if(!m.name.toLowerCase().includes(q))return;const active=memberActive(m),r=document.createElement('div');r.className='team-row flex flex-wrap justify-between gap-2 items-center border border-stone-200 rounded-xl p-3';r.innerHTML=`<div class="min-w-0 flex-1"><p class="font-bold text-sm">${escapeHTML(m.name)}</p><p class="text-xs text-slate-600">${formatRupiah(m.rate)} / bulan · ${active?'Aktif':'Nonaktif'}</p></div><div class="flex gap-1 flex-wrap"><button onclick="editTeamRate(${i})" class="border border-stone-200 rounded-lg p-2 text-xs font-bold">Ubah tarif</button><button onclick="changeTeamStatus(${i})" class="rounded-lg p-2 text-xs font-bold ${active?'bg-rose-50 text-rose-700':'bg-blue-50 text-blue-700'}">${active?'Nonaktifkan':'Aktifkan'}</button></div>`;list.append(r);});if(!list.children.length)list.textContent='Belum ada anggota yang cocok.';}
     async function saveTeamBulk(){if(busy)return;try{const startMonth=Number(val('team-effective')),rate=amt('team-default-rate');const members=val('team-bulk').split(/\r?\n/).filter(x=>x.trim()).map(line=>{const parts=line.split(';');requireRule(parts.length<=2,'Format harus nama;nominal.');const name=textValue(parts[0],'Nama anggota',100);const raw=parts[1]?.trim();requireRule(!raw||/^\d[\d.]*$/.test(raw),'Tarif tidak valid: '+name);return {name,rate:raw?parseRupiahInput(raw):rate,startMonth};});if(await mutate('UPDATE_DUES',{mode:'bulkAdd',members,pic:val('team-pic')})){document.getElementById('team-bulk').value='';renderTeamList();}}catch(e){showToast(e.message,'error');}}
     async function changeTeamStatus(i){if(busy)return;const m=appState.teamDues[i];if(!m)return;const memberStatus=memberActive(m)?'Inactive':'Active',effectiveMonth=Number(val('team-effective'));if(!confirm((memberStatus==='Inactive'?'Nonaktifkan ':'Aktifkan ')+m.name+' mulai '+(effectiveMonth===12?'setelah 2026':MONTHS_FULL[effectiveMonth]+' 2026')+'? Histori pembayaran tetap disimpan.'))return;await mutate('UPDATE_DUES',{mode:'setMemberStatus',name:m.name,memberStatus,effectiveMonth,pic:val('team-pic')});}
     async function editTeamRate(i){if(busy)return;const m=appState.teamDues[i];if(!m)return;const raw=prompt('Tarif baru '+m.name+' (Rp). Setoran lama tidak berubah.',String(m.rate));if(raw===null)return;if(!/^\d[\d.]*$/.test(raw.trim()))return showToast('Tarif tidak valid.','error');await mutate('UPDATE_DUES',{mode:'setRate',name:m.name,rate:parseRupiahInput(raw),pic:val('team-pic')});}
@@ -2075,7 +2084,7 @@ function applyLedgerAction(source,action,p,id,today){
             inputmode="numeric"
             oninput="handleCurrencyInput(this); updateMigrationPocketPreview()"
             placeholder="0"
-            class="mig-pocket-input w-28 px-2.5 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-extrabold text-slate-900 tabular-nums text-right focus:outline-none focus:border-emerald-600"
+            class="mig-pocket-input w-28 px-2.5 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-extrabold text-slate-900 tabular-nums text-right focus:outline-none focus:border-blue-600"
           />
         `;
         container.appendChild(div);
@@ -2100,7 +2109,7 @@ function applyLedgerAction(source,action,p,id,today){
         previewEl.className = 'text-[11px] font-extrabold text-rose-600 tabular-nums';
         previewEl.textContent = `Peringatan: alokasi melebihi kas (${formatRupiah(sisaKasUtama)})`;
       } else {
-        previewEl.className = 'text-[11px] font-extrabold text-emerald-700 tabular-nums';
+        previewEl.className = 'text-[11px] font-extrabold text-blue-700 tabular-nums';
         previewEl.textContent = `Sisa Kas Utama (Operasional): ${formatRupiah(sisaKasUtama)}`;
       }
     }
@@ -2113,13 +2122,13 @@ function applyLedgerAction(source,action,p,id,today){
         const tr = document.createElement('tr');
         let html = `
           <td class="py-2 px-3 sticky left-0 bg-white z-10 font-bold text-slate-800 border-r border-stone-200 whitespace-nowrap">${escapeHTML(m.name)}${memberActive(appState.teamDues[mIdx])?'':' (Nonaktif)'}</td>
-          <td class="py-1.5 px-2 bg-emerald-50/30 border-r border-stone-200">
+          <td class="py-1.5 px-2 bg-blue-50/30 border-r border-stone-200">
             <input
               type="text"
               value="${formattedRate}"
               inputmode="numeric"
               oninput="handleMemberMigrationRateChange(${mIdx}, this)"
-              class="w-20 px-2 py-1 rounded-lg border border-emerald-200 bg-white text-[11px] font-extrabold text-emerald-900 tabular-nums text-right focus:outline-none focus:border-emerald-600"
+              class="w-20 px-2 py-1 rounded-lg border border-blue-200 bg-white text-[11px] font-extrabold text-blue-900 tabular-nums text-right focus:outline-none focus:border-blue-600"
             />
           </td>
         `;
@@ -2127,7 +2136,7 @@ function applyLedgerAction(source,action,p,id,today){
           const checked = amt > 0;
           html += `
             <td class="py-1.5 px-1 text-center">
-              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleMigrationCell(${mIdx}, ${colIdx}, this.checked)" title="${checked ? formatRupiah(amt) : 'Belum Bayar'}" class="w-4 h-4 rounded accent-emerald-700 cursor-pointer" />
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleMigrationCell(${mIdx}, ${colIdx}, this.checked)" title="${checked ? formatRupiah(amt) : 'Belum Bayar'}" class="w-4 h-4 rounded accent-blue-700 cursor-pointer" />
             </td>
           `;
         });
@@ -2193,7 +2202,7 @@ function applyLedgerAction(source,action,p,id,today){
 
         let cellsHtml = `
           <td class="py-3 px-4 sticky left-0 bg-white z-10 font-bold text-slate-900 border-r border-stone-200 whitespace-nowrap">
-            ${escapeHTML(member.name)}<div class="text-[10px] font-medium ${memberActive(member)?'text-emerald-700':'text-slate-500'}">${memberActive(member)?'Aktif':'Nonaktif'} · ${formatRupiah(member.rate)}/bln</div>
+            ${escapeHTML(member.name)}<div class="text-[10px] font-medium ${memberActive(member)?'text-blue-700':'text-slate-500'}">${memberActive(member)?'Aktif':'Nonaktif'} · ${formatRupiah(member.rate)}/bln</div>
           </td>
         `;
 
@@ -2207,11 +2216,11 @@ function applyLedgerAction(source,action,p,id,today){
           }
 
           const pillClass = isPaid
-            ? 'bg-emerald-100 text-emerald-900 border-emerald-200 hover:bg-emerald-200/80'
+            ? 'bg-blue-100 text-blue-900 border-blue-200 hover:bg-blue-200/80'
             : eligible?'bg-rose-50 text-rose-600 border-rose-200 hover:bg-rose-100':'bg-stone-100 text-slate-500 border-stone-200';
 
           cellsHtml += `
-            <td class="py-2.5 px-1.5 text-center ${monthIdx === 11 ? 'bg-emerald-50/40' : ''}">
+            <td class="py-2.5 px-1.5 text-center ${monthIdx === 11 ? 'bg-blue-50/40' : ''}">
               <button onclick="toggleDuesStatus(${mIdx}, ${monthIdx})" title="${isPaid ? formatRupiah(paidAmt) : eligible?'Belum Bayar':'Tidak wajib bulan ini'}" class="w-full py-1 px-2 rounded-lg text-[11px] font-bold border transition cursor-pointer tabular-nums ${pillClass}">
                 ${isPaid ? formatShortK(paidAmt) : eligible?'Belum':'—'}
               </button>
@@ -2286,7 +2295,7 @@ function applyLedgerAction(source,action,p,id,today){
         .join('\n');
 
       const unpaidSection = unpaidMembers.length > 0
-        ? unpaidMembers.map((name, i) => `${i + 1}. @${name}`).join('\n')
+        ? unpaidMembers.map((name, i) => `${i + 1}. ${name}`).join('\n')
         : '🎉 _Semua anggota tim ICSC sudah LUNAS bulan ini!_';
 
       const message =
@@ -2300,7 +2309,7 @@ Periode: *${monthName} 2026*
 • Total Kantong Goals: *${formatRupiah(stats.totalKantong)}*
 
 🎯 *Rincian Kantong Tim:*
-${pocketLines}
+${pocketLines||'Belum ada kantong aktif.'}
 
 📈 *Arus Kas Bulan ${MONTHS_FULL[Number(todayID().slice(5,7))-1]}:*
 • Pemasukan: +${formatRupiah(stats.masukBulanIni)}
@@ -2313,7 +2322,7 @@ Status: *${paidMembers.length}/${paidMembers.length+unpaidMembers.length} Anggot
 *Daftar Belum Bayar (${unpaidMembers.length} orang):*
 ${unpaidSection}
 
-Mohon transfer ke *BCA Kas ICSC* atau setor tunai ke bendahara ya tim, lalu langsung catat di *ICSC Pocket*! 🙏`;
+Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai arahan bendahara. Kirim bukti transfer atau konfirmasi pembayaran kepada bendahara. Seluruh pencatatan pemasukan dan pengeluaran dilakukan oleh bendahara melalui *ICSC Pocket*. Jika ada pembayaran yang belum tercatat, silakan hubungi bendahara. 🙏\n\nPantau saldo dan status iuran: https://ic21xxi.github.io/ICSC/`;
 
       document.getElementById('blast-wa-textarea').value = message;
     }
@@ -2351,19 +2360,19 @@ Mohon transfer ke *BCA Kas ICSC* atau setor tunai ke bendahara ya tim, lalu lang
       const totalFisik = tunaiFisik + rekFisik;
       const diff = totalFisik - stats.totalSaldo;
 
-      document.getElementById('opname-physical-total').textContent = `Total Fisik + BCA: ${formatRupiah(totalFisik)}`;
+      document.getElementById('opname-physical-total').textContent = `Total Dana Aktual: ${formatRupiah(totalFisik)}`;
       const diffAmountEl = document.getElementById('opname-diff-amount');
       const diffBox = document.getElementById('opname-diff-box');
       const diffLabel = document.getElementById('opname-diff-label');
       const diffIcon = document.getElementById('opname-diff-icon');
 
       if (diff === 0) {
-        diffBox.className = 'p-4 rounded-2xl border bg-emerald-50 border-emerald-200 flex items-center justify-between';
-        diffIcon.className = 'w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0';
+        diffBox.className = 'p-4 rounded-2xl border bg-blue-50 border-blue-200 flex items-center justify-between';
+        diffIcon.className = 'w-10 h-10 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0';
         diffIcon.innerHTML = '<i data-lucide="check-circle-2" class="w-5 h-5"></i>';
-        diffLabel.className = 'text-xs font-extrabold text-emerald-900';
+        diffLabel.className = 'text-xs font-extrabold text-blue-900';
         diffLabel.textContent = 'Status: KLOP (Sesuai)';
-        diffAmountEl.className = 'text-lg font-extrabold text-emerald-700 tabular-nums';
+        diffAmountEl.className = 'text-lg font-extrabold text-blue-700 tabular-nums';
         diffAmountEl.textContent = 'Rp 0';
       } else {
         diffBox.className = 'p-4 rounded-2xl border bg-amber-50 border-amber-200 flex items-center justify-between';
@@ -2392,7 +2401,7 @@ Mohon transfer ke *BCA Kas ICSC* atau setor tunai ke bendahara ya tim, lalu lang
       appState.opnameLogs.forEach(log => {
         const isKlop = log.diff === 0;
         const badgeClass = isKlop
-          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+          ? 'bg-blue-50 text-blue-700 border-blue-200'
           : 'bg-amber-50 text-amber-700 border-amber-200';
         const badgeText = isKlop ? 'KLOP Rp 0' : `Selisih ${(log.diff > 0 ? '+' : '') + formatRupiah(log.diff)}`;
 
@@ -2410,7 +2419,7 @@ Mohon transfer ke *BCA Kas ICSC* atau setor tunai ke bendahara ya tim, lalu lang
           </div>
           <p class="text-xs text-slate-700 font-medium">${escapeHTML(log.note)}</p>
           <div class="pt-2 border-t border-stone-200/70 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 tabular-nums">
-            <span>Tunai: <strong>${formatRupiah(log.physicalCash)}</strong> • BCA: <strong>${formatRupiah(log.bankBalance)}</strong></span>
+            <span>${escapeHTML(locationLabel('Tunai'))}: <strong>${formatRupiah(log.physicalCash)}</strong> • ${escapeHTML(locationLabel('Transfer'))}: <strong>${formatRupiah(log.bankBalance)}</strong></span>
             <span>PIC: <strong class="text-slate-800">${escapeHTML(log.pic)}</strong></span>
           </div>
         `;
@@ -2453,7 +2462,7 @@ Mohon transfer ke *BCA Kas ICSC* atau setor tunai ke bendahara ya tim, lalu lang
           <div class="p-2 border-b border-stone-100 bg-stone-50/80">
             <div class="relative">
               <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2"></i>
-              <input type="text" placeholder="${placeholder}" class="ss-search w-full pl-8 pr-2.5 py-1.5 rounded-xl border border-stone-200 bg-white text-xs font-medium text-slate-800 focus:outline-none focus:border-emerald-600" />
+              <input type="text" placeholder="${placeholder}" class="ss-search w-full pl-8 pr-2.5 py-1.5 rounded-xl border border-stone-200 bg-white text-xs font-medium text-slate-800 focus:outline-none focus:border-blue-600" />
             </div>
           </div>
           <div class="ss-options max-h-48 overflow-y-auto divide-y divide-stone-50"></div>
@@ -2477,12 +2486,12 @@ Mohon transfer ke *BCA Kas ICSC* atau setor tunai ke bendahara ya tim, lalu lang
             item.type = 'button';
             item.className = `w-full px-3 py-2 text-left text-xs flex items-center justify-between gap-2 transition cursor-pointer ${
               isSelected
-                ? 'bg-emerald-50 text-emerald-800 font-extrabold'
+                ? 'bg-blue-50 text-blue-800 font-extrabold'
                 : 'text-slate-700 font-medium hover:bg-stone-50'
             }`;
             item.innerHTML = `
               <span class="truncate">${escapeHTML(opt.text)}</span>
-              ${isSelected ? '<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-700 shrink-0"></i>' : ''}
+              ${isSelected ? '<i data-lucide="check" class="w-3.5 h-3.5 text-blue-700 shrink-0"></i>' : ''}
             `;
             item.onclick = (ev) => {
               ev.stopPropagation();
@@ -2494,6 +2503,7 @@ Mohon transfer ke *BCA Kas ICSC* atau setor tunai ke bendahara ya tim, lalu lang
             optionsList.appendChild(item);
           });
 
+          if(selectEl.id==='trx-category'&&q&&!Array.from(selectEl.options).some(o=>o.value.toLowerCase()===q)){const create=document.createElement('button');create.type='button';create.className='w-full p-3 text-left text-sm font-bold text-blue-700 border-t';create.textContent='+ Buat kategori: '+query.trim();create.onclick=ev=>{ev.stopPropagation();try{const name=cleanCategory(appState,query);if(!Array.from(selectEl.options).some(o=>o.value===name))selectEl.add(new Option(name,name));selectEl.value=name;syncLabel();closeDropdown();selectEl.dispatchEvent(new Event('change',{bubbles:true}));}catch(err){showToast(err.message,'error');}};optionsList.append(create);matchCount++;}
           if (matchCount === 0) {
             optionsList.innerHTML = `<div class="px-3 py-3 text-center text-[11px] text-slate-400">Tidak ditemukan</div>`;
           }
@@ -2569,7 +2579,7 @@ Mohon transfer ke *BCA Kas ICSC* atau setor tunai ke bendahara ya tim, lalu lang
             deskBtn.className = 'desk-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white transition cursor-pointer';
           }
           if (mobBtn) {
-            mobBtn.className = mobBtn.className.replace('text-slate-500 font-semibold', 'text-emerald-800 font-extrabold');
+            mobBtn.classList.remove('text-slate-500','font-semibold','text-blue-700');mobBtn.classList.add('text-blue-800','font-extrabold');mobBtn.setAttribute('aria-current','page');
           }
         } else {
           view.classList.add('hidden');
@@ -2578,7 +2588,7 @@ Mohon transfer ke *BCA Kas ICSC* atau setor tunai ke bendahara ya tim, lalu lang
             deskBtn.className = 'desk-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/70 transition cursor-pointer';
           }
           if (mobBtn) {
-            mobBtn.className = mobBtn.className.replace('text-emerald-800 font-extrabold', 'text-slate-500 font-semibold');
+            mobBtn.classList.remove('text-blue-800','text-blue-700','font-extrabold');mobBtn.classList.add('text-slate-500','font-semibold');mobBtn.removeAttribute('aria-current');
           }
         }
       });
@@ -2613,7 +2623,7 @@ Mohon transfer ke *BCA Kas ICSC* atau setor tunai ke bendahara ya tim, lalu lang
           t.pocketName || 'Kas Utama',
           t.category,
           t.description,
-          t.method,
+          locationLabel(t.method),
           t.pic,
           t.type === 'Masuk' ? Number(t.amount) : -Number(t.amount),
           (String(t.receiptUrl||'').startsWith('https://') ? t.receiptUrl : t.receiptFile)
@@ -2648,7 +2658,7 @@ Mohon transfer ke *BCA Kas ICSC* atau setor tunai ke bendahara ya tim, lalu lang
       wsIuran['!cols'] = [{ wch: 22 },{wch:12},{wch:16}, ...MONTHS_SHORT.map(() => ({ wch: 10 })), { wch: 18 }];
       XLSX.utils.book_append_sheet(wb, wsIuran, 'Iuran Anggota 2026');
 
-      const opRows=[['ID','Tanggal','Saldo Sistem','Tunai Fisik','BCA','Selisih','PIC','Catatan'],...appState.opnameLogs.map(o=>[o.id,o.date,o.systemBalance,o.physicalCash,o.bankBalance,o.diff,o.pic,o.note])];
+      const opRows=[['ID','Tanggal','Saldo Sistem',locationLabel('Tunai'),locationLabel('Transfer'),'Selisih','PIC','Catatan'],...appState.opnameLogs.map(o=>[o.id,o.date,o.systemBalance,o.physicalCash,o.bankBalance,o.diff,o.pic,o.note])];
       XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(opRows),'Cash Opname');
       XLSX.writeFile(wb, 'ICSC_Pocket_Laporan_Kas_2026.xlsx');
       showToast('File Excel (.xlsx) lengkap 4 sheet berhasil diunduh!', 'success');
@@ -2665,7 +2675,7 @@ Mohon transfer ke *BCA Kas ICSC* atau setor tunai ke bendahara ya tim, lalu lang
       const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
       const stats = calculateBalances();
 
-      doc.setFillColor(6, 78, 59);
+      doc.setFillColor(0, 55, 109);
       doc.rect(14, 14, 182, 24, 'F');
       doc.setTextColor(255, 255, 255);
       doc.setFont('helvetica', 'bold');
@@ -2673,7 +2683,7 @@ Mohon transfer ke *BCA Kas ICSC* atau setor tunai ke bendahara ya tim, lalu lang
       doc.text('LAPORAN KAS & KANTONG DIGITAL DEPARTEMEN ICSC', 20, 24);
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9);
-      doc.text(`Dicetak pada: ${formatDateID(todayID())}  •  Tunai Laci: ${formatRupiah(stats.tunai)}  •  Rekening BCA: ${formatRupiah(stats.rekening)}`, 20, 32);
+      doc.text(`Dicetak pada: ${formatDateID(todayID())}  •  ${locationLabel('Tunai')}: ${formatRupiah(stats.tunai)}  •  ${locationLabel('Transfer')}: ${formatRupiah(stats.rekening)}`, 20, 32);
 
       doc.setTextColor(15, 23, 42);
       doc.setFont('helvetica', 'bold');
@@ -2697,7 +2707,7 @@ Mohon transfer ke *BCA Kas ICSC* atau setor tunai ke bendahara ya tim, lalu lang
         body: tableBody,
         theme: 'grid',
         styles: { fontSize: 8, cellPadding: 2.5, textColor: [30, 41, 59] },
-        headStyles: { fillColor: [4, 120, 87], textColor: [255, 255, 255], fontStyle: 'bold' },
+        headStyles: { fillColor: [0, 92, 169], textColor: [255, 255, 255], fontStyle: 'bold' },
         columnStyles: {
           0: { cellWidth: 21 },
           1: { cellWidth: 28 },
@@ -2729,9 +2739,9 @@ Mohon transfer ke *BCA Kas ICSC* atau setor tunai ke bendahara ya tim, lalu lang
       });
 
       doc.addPage('a4','landscape'); doc.text('Matriks Iuran 2026 (Rp)',14,16);
-      doc.autoTable({startY:20,head:[['Anggota','Status','Tarif',...MONTHS_SHORT,'Total']],body:appState.teamDues.map(m=>[m.name,memberActive(m)?'Aktif':'Nonaktif',String(m.rate),...m.status.map(String),String(m.status.reduce((a,b)=>a+b,0))]),styles:{fontSize:7},headStyles:{fillColor:[4,120,87]}});
+      doc.autoTable({startY:20,head:[['Anggota','Status','Tarif',...MONTHS_SHORT,'Total']],body:appState.teamDues.map(m=>[m.name,memberActive(m)?'Aktif':'Nonaktif',String(m.rate),...m.status.map(String),String(m.status.reduce((a,b)=>a+b,0))]),styles:{fontSize:7},headStyles:{fillColor:[0,92,169]}});
       doc.addPage('a4','landscape'); doc.text('Riwayat Cash Opname',14,16);
-      doc.autoTable({startY:20,head:[['Tanggal','Saldo Sistem','Tunai','BCA','Selisih','PIC','Catatan']],body:appState.opnameLogs.map(o=>[o.date,o.systemBalance,o.physicalCash,o.bankBalance,o.diff,o.pic,o.note]),styles:{fontSize:8},headStyles:{fillColor:[4,120,87]}});
+      doc.autoTable({startY:20,head:[['Tanggal','Saldo Sistem',locationLabel('Tunai'),locationLabel('Transfer'),'Selisih','PIC','Catatan']],body:appState.opnameLogs.map(o=>[o.date,o.systemBalance,o.physicalCash,o.bankBalance,o.diff,o.pic,o.note]),styles:{fontSize:8},headStyles:{fillColor:[0,92,169]}});
       doc.save('ICSC_Pocket_Laporan_Kas_2026.pdf');
       showToast('File PDF laporan kas berhasil diunduh!', 'success');
     }
@@ -2743,7 +2753,7 @@ Mohon transfer ke *BCA Kas ICSC* atau setor tunai ke bendahara ya tim, lalu lang
 
       toast.className = `${bgClass} px-4 py-3 rounded-2xl shadow-xl text-xs font-bold flex items-center gap-2.5 animate-pop-up pointer-events-auto max-w-sm border border-white/10`;
       toast.innerHTML = `
-        <i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle-2'}" class="w-4 h-4 text-lime-300 shrink-0"></i>
+        <i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle-2'}" class="w-4 h-4 text-sky-300 shrink-0"></i>
         <span>${escapeHTML(message)}</span>
       `;
       container.appendChild(toast);
@@ -2756,7 +2766,15 @@ Mohon transfer ke *BCA Kas ICSC* atau setor tunai ke bendahara ya tim, lalu lang
       }, 3000);
     }
 
+    function locationLabel(method){return locationNames(appState)[method]||method;}
+    function syncLocationLabels(){const n=locationNames(appState);for(const [id,value] of [['loc-kpi-cash',n.Tunai],['loc-kpi-bank',n.Transfer]])document.getElementById(id).textContent=value;for(const [id,value] of [['opname-input-tunai',n.Tunai],['opname-input-rekening',n.Transfer],['mig-tunai',n.Tunai],['mig-rekening',n.Transfer]])document.querySelector('label[for="'+id+'"]').textContent=value+' (Rp)';for(const o of document.getElementById('trx-method').options)o.text=locationLabel(o.value);refreshAllSearchableSelects();}
+    function openLocations(){if(busy||!onlineReady)return showToast('Data belum siap.','error');const n=locationNames(appState);document.getElementById('loc-cash').value=n.Tunai;document.getElementById('loc-bank').value=n.Transfer;document.getElementById('loc-pic').value='';const d=document.getElementById('locations-modal');d.classList.remove('hidden');d.classList.add('flex');lucide.createIcons();}
+    function closeLocations(){const d=document.getElementById('locations-modal');d.classList.add('hidden');d.classList.remove('flex');}
+    async function saveLocations(e){e.preventDefault();const p={cash:val('loc-cash'),bank:val('loc-bank'),pic:val('loc-pic')};try{applyLedgerAction(appState,'SAVE_LOCATIONS',p,'preview-'+Date.now(),todayID());}catch(err){return showToast(err.message,'error');}if(await mutate('SAVE_LOCATIONS',p))closeLocations();}
+    const BASE_CATEGORIES=['Iuran Rutin','Dana Perusahaan','Konsumsi Rapat','Perlengkapan ATK','Dana Sosial','Operasional Lainnya'];
+    function syncCategories(){const list=[...new Set([...BASE_CATEGORIES,...appState.transactions.map(t=>t.category)])];for(const id of ['filter-category','trx-category']){const sel=document.getElementById(id),old=sel.value,filter=id==='filter-category';const options=filter?['ALL',...list,'Saldo Awal','Alokasi Kantong'] : list.filter(x=>!['Saldo Awal','Alokasi Kantong'].includes(x));sel.replaceChildren(...[...new Set(options)].map(x=>new Option(x==='ALL'?'Semua Kategori':x,x)));if(Array.from(sel.options).some(o=>o.value===old))sel.value=old;}refreshAllSearchableSelects();}
     function refreshAllUI() {
+      syncCategories();syncLocationLabels();
       syncMemberDropdowns();
       updateKPIs();
       renderKantong();
@@ -2781,17 +2799,17 @@ Mohon transfer ke *BCA Kas ICSC* atau setor tunai ke bendahara ya tim, lalu lang
       if(!response.ok)throw new Error('HTTP '+response.status);const result=await response.json();if(!result.ok){const e=new Error(result.error||'API gagal');e.code=result.code;throw e;}return result;
       }finally{clearTimeout(timeout);}
     }
-    async function loadRemote(){if(!REMOTE||busy)return;busy=true;onlineReady=false;statusText('Menghubungkan ke Google Sheets…');try{const r=await apiCall('GET_ALL_STATE');appState=r.state;revisionToken=r.revision;pinReady=r.security?.protocol===PIN_PROTOCOL&&r.security.configured===true;onlineReady=true;document.getElementById('pin-change-btn').classList.toggle('hidden',!pinReady);document.querySelectorAll('[id$="-modal"]').forEach(m=>{m.classList.add('hidden');m.classList.remove('flex');});refreshAllUI();statusText(pinReady?'Online • Google Sheets • PIN Protected':'Online • hanya baca • PIN belum siap / backend lama');}catch(e){pinReady=false;statusText('Koneksi gagal • perubahan diblokir. Muat ulang data.');showToast(e.message,'error');}finally{busy=false;}}
+    async function loadRemote(){if(!REMOTE||busy)return;busy=true;onlineReady=false;statusText('Menghubungkan ke Google Sheets…');try{const r=await apiCall('GET_ALL_STATE');appState=r.state;revisionToken=r.revision;pinReady=r.security?.protocol===PIN_PROTOCOL&&r.security.configured===true&&r.security.locations===true;onlineReady=true;document.getElementById('pin-change-btn').classList.toggle('hidden',!pinReady);document.querySelectorAll('[id$="-modal"]').forEach(m=>{m.classList.add('hidden');m.classList.remove('flex');});refreshAllUI();statusText(pinReady?'Online • Google Sheets • PIN Protected':'Online • hanya baca • PIN belum siap / backend lama');}catch(e){pinReady=false;statusText('Koneksi gagal • perubahan diblokir. Muat ulang data.');showToast(e.message,'error');}finally{busy=false;}}
     function readReceipt(file){return new Promise((resolve,reject)=>{if(file.size>5*1024*1024||!['image/jpeg','image/png','image/webp','image/gif','application/pdf'].includes(file.type))return reject(new Error('Lampiran JPG/PNG/WEBP/GIF/PDF maksimal 5 MB.'));const reader=new FileReader();reader.onerror=()=>reject(new Error('File gagal dibaca.'));reader.onload=()=>resolve({name:file.name,mime:file.type,base64:String(reader.result).split(',')[1]});reader.readAsDataURL(file);});}
     let savingInert=[],savingFocus=null;
     function setSavingUI(active,message){const layer=document.getElementById('saving-overlay');if(active){if(layer.classList.contains('hidden')){savingFocus=document.activeElement;savingInert=Array.from(document.body.children).filter(el=>el!==layer&&el.id!=='toast-container'&&el.tagName!=='SCRIPT'&&el.tagName!=='DATALIST').map(el=>[el,el.inert]);savingInert.forEach(([el])=>el.inert=true);layer.classList.remove('hidden');layer.classList.add('flex');layer.focus();}document.getElementById('saving-message').textContent=message||'Sedang mengirim perubahan ke database. Jangan tutup halaman.';}else{layer.classList.add('hidden');layer.classList.remove('flex');savingInert.forEach(([el,prior])=>el.inert=prior);savingInert=[];if(savingFocus&&savingFocus.isConnected)savingFocus.focus();savingFocus=null;}}
     window.addEventListener('beforeunload',e=>{if(busy&& !document.getElementById('saving-overlay').classList.contains('hidden')){e.preventDefault();e.returnValue='';}});
-    function pinSummary(action,p){const labels={ADD_TRANSACTION:p.type==='Masuk'?'Uang masuk':'Pengeluaran',SAVE_POCKET:'Perubahan kantong',DELETE_POCKET:'Hapus kantong',UPDATE_DUES:'Perubahan anggota / iuran',SAVE_MIGRATION:'Migrasi saldo / iuran',SAVE_OPNAME:'Simpan cash opname',CHANGE_PIN:'Ganti PIN bendahara'};const lines=[labels[action]||action];if(p.amount!==undefined)lines.push('Rp '+Number(p.amount).toLocaleString('id-ID'));if(p.description)lines.push(p.description);if(p.method)lines.push(p.method);if(p.pocketId){const k=appState.pockets.find(x=>x.id===p.pocketId);lines.push((action==='ADD_TRANSACTION'?(p.type==='Keluar'?'Sumber alokasi: ':'Tujuan alokasi: '):'Kantong: ')+(k?k.name:'Umum / Operasional'));if(action==='ADD_TRANSACTION'&&p.type==='Keluar'&&k){const used=Math.min(k.current,p.amount);lines.push('Alokasi terpakai: '+formatRupiah(used));if(p.amount>used)lines.push('Dari kas umum: '+formatRupiah(p.amount-used));}}if(p.name)lines.push(p.name);if(p.pic)lines.push('PIC: '+p.pic);if(action==='SAVE_MIGRATION')lines.push('Periksa saldo dan histori sebelum mengonfirmasi.');return lines.join('\n');}
-    function askTreasurerPIN(action,payload){return new Promise(resolve=>{const dialog=document.getElementById('pin-dialog'),form=document.getElementById('pin-form'),input=document.getElementById('pin-input'),newPin=document.getElementById('pin-new'),confirmPin=document.getElementById('pin-confirm'),message=document.getElementById('pin-message'),changing=action==='CHANGE_PIN';form.reset();message.textContent='';document.getElementById('pin-summary').textContent=pinSummary(action,payload);document.getElementById('pin-new-fields').classList.toggle('hidden',!changing);newPin.required=confirmPin.required=changing;newPin.disabled=confirmPin.disabled=!changing;let result=null;const keypad=document.getElementById('pin-keypad');keypad.replaceChildren();for(const n of ['1','2','3','4','5','6','7','8','9','Clear','0','⌫']){const b=document.createElement('button');b.type='button';b.className='bg-stone-100 hover:bg-emerald-50 rounded-xl p-2 font-bold';b.textContent=n;b.onclick=()=>{input.value=n==='Clear'?'':n==='⌫'?input.value.slice(0,-1):(input.value+n).slice(0,6);};keypad.append(b);}form.onsubmit=e=>{e.preventDefault();if(!/^\d{6}$/.test(input.value)){message.textContent='Masukkan 6 digit PIN.';return;}if(changing&&(!/^\d{6}$/.test(newPin.value)||newPin.value!==confirmPin.value)){message.textContent='PIN baru harus 6 digit dan kedua isian sama.';return;}result={pin:input.value,...(changing?{newPin:newPin.value}:{})};dialog.close();};document.getElementById('pin-cancel').onclick=()=>dialog.close();dialog.onclose=()=>{form.reset();input.value=newPin.value=confirmPin.value='';form.onsubmit=null;dialog.onclose=null;resolve(result);};dialog.showModal();input.focus();});}
+    function pinSummary(action,p){const labels={ADD_TRANSACTION:p.type==='Masuk'?'Uang masuk':'Pengeluaran',SAVE_POCKET:'Perubahan kantong',DELETE_POCKET:'Hapus kantong',UPDATE_DUES:'Perubahan anggota / iuran',SAVE_MIGRATION:'Migrasi saldo / iuran',SAVE_OPNAME:'Simpan cash opname',SAVE_LOCATIONS:'Ubah nama lokasi dana',CHANGE_PIN:'Ganti PIN bendahara'};const lines=[labels[action]||action];if(p.amount!==undefined)lines.push('Rp '+Number(p.amount).toLocaleString('id-ID'));if(p.description)lines.push(p.description);if(p.method)lines.push(locationLabel(p.method));if(action==='SAVE_LOCATIONS')lines.push(p.cash+' / '+p.bank);if(p.pocketId){const k=appState.pockets.find(x=>x.id===p.pocketId);lines.push((action==='ADD_TRANSACTION'?(p.type==='Keluar'?'Sumber alokasi: ':'Tujuan alokasi: '):'Kantong: ')+(k?k.name:'Umum / Operasional'));if(action==='ADD_TRANSACTION'&&p.type==='Keluar'&&k){const used=Math.min(k.current,p.amount);lines.push('Alokasi terpakai: '+formatRupiah(used));if(p.amount>used)lines.push('Dari kas umum: '+formatRupiah(p.amount-used));}}if(p.name)lines.push(p.name);if(p.pic)lines.push('PIC: '+p.pic);if(action==='SAVE_MIGRATION')lines.push('Periksa saldo dan histori sebelum mengonfirmasi.');return lines.join('\n');}
+    function askTreasurerPIN(action,payload){return new Promise(resolve=>{const dialog=document.getElementById('pin-dialog'),form=document.getElementById('pin-form'),input=document.getElementById('pin-input'),newPin=document.getElementById('pin-new'),confirmPin=document.getElementById('pin-confirm'),message=document.getElementById('pin-message'),changing=action==='CHANGE_PIN';form.reset();message.textContent='';document.getElementById('pin-summary').textContent=pinSummary(action,payload);document.getElementById('pin-new-fields').classList.toggle('hidden',!changing);newPin.required=confirmPin.required=changing;newPin.disabled=confirmPin.disabled=!changing;let result=null;const syncDots=()=>{input.value=input.value.replace(/[^0-9]/g,'').slice(0,6);document.querySelectorAll('#pin-dots span').forEach((d,i)=>d.classList.toggle('filled',i<input.value.length));document.getElementById('pin-count').textContent=input.value.length+' / 6 digit';};input.oninput=syncDots;syncDots();const keypad=document.getElementById('pin-keypad');keypad.replaceChildren();for(const n of ['1','2','3','4','5','6','7','8','9','Clear','0','⌫']){const b=document.createElement('button');b.type='button';b.className='pin-key bg-slate-50 hover:bg-blue-50 rounded-xl font-bold';b.textContent=n;b.onclick=()=>{input.value=n==='Clear'?'':n==='⌫'?input.value.slice(0,-1):(input.value+n).slice(0,6);syncDots();};keypad.append(b);}form.onsubmit=e=>{e.preventDefault();if(!/^\d{6}$/.test(input.value)){message.textContent='Masukkan 6 digit PIN.';return;}if(changing&&(!/^\d{6}$/.test(newPin.value)||newPin.value!==confirmPin.value)){message.textContent='PIN baru harus 6 digit dan kedua isian sama.';return;}result={pin:input.value,...(changing?{newPin:newPin.value}:{})};dialog.close();};document.getElementById('pin-cancel').onclick=()=>dialog.close();dialog.onclose=()=>{form.reset();input.value=newPin.value=confirmPin.value='';syncDots();input.oninput=null;form.onsubmit=null;dialog.onclose=null;resolve(result);};dialog.showModal();input.focus();});}
     async function changeTreasurerPIN(){await mutate('CHANGE_PIN',{});}
     async function mutate(action,payload,file){if(busy||!onlineReady||!REMOTE||!pinReady){showToast('Perubahan diblokir. Koneksi dan PIN backend harus siap.','error');return false;}busy=true;let sent=false,auth=null;const id=globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
       try{auth=await askTreasurerPIN(action,payload);if(!auth)return false;statusText('Menyimpan…');setSavingUI(true,file?'Menyiapkan lampiran bukti…':'Memproses perubahan…');await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));if(file)payload.receipt=await readReceipt(file);if(action==='CHANGE_PIN')payload.newPin=auth.newPin;
-        setSavingUI(true,'Mengirim data dan menunggu konfirmasi Google Sheets…');sent=true;const r=await apiCall(action,payload,id,auth.pin);if(r.security?.protocol!==PIN_PROTOCOL)throw new Error('Backend tidak mendukung otorisasi PIN.');appState=r.state;revisionToken=r.revision;pinReady=r.security.configured===true;refreshAllUI();statusText('Online • Google Sheets • tersimpan • PIN Protected');showToast(action==='CHANGE_PIN'?'PIN berhasil diganti.':'Data berhasil disimpan.');return true;
+        setSavingUI(true,'Mengirim data dan menunggu konfirmasi Google Sheets…');sent=true;const r=await apiCall(action,payload,id,auth.pin);if(r.security?.protocol!==PIN_PROTOCOL)throw new Error('Backend tidak mendukung otorisasi PIN.');appState=r.state;revisionToken=r.revision;pinReady=r.security.configured===true&&r.security.locations===true;refreshAllUI();statusText('Online • Google Sheets • tersimpan • PIN Protected');showToast(action==='CHANGE_PIN'?'PIN berhasil diganti.':'Data berhasil disimpan.');return true;
       }catch(e){if(sent&&!['ERROR','PIN_REQUIRED','PIN_INVALID','PIN_LOCKED','PIN_NOT_CONFIGURED'].includes(e.code)){onlineReady=false;statusText('Status belum terkonfirmasi / data berubah • muat ulang sebelum mengulangi.');}else{if(e.code==='PIN_NOT_CONFIGURED'){pinReady=false;document.getElementById('pin-change-btn').classList.add('hidden');}statusText('Online • perubahan ditolak');}showToast(e.message,'error');return false;}finally{if(auth){auth.pin='';auth.newPin='';}delete payload.newPin;busy=false;setSavingUI(false);}}
     window.addEventListener('DOMContentLoaded', () => {
       refreshAllUI();

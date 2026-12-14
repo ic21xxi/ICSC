@@ -20,10 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  <!-- SheetJS for .xlsx Export & jsPDF + AutoTable for .pdf Export -->
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <!-- Export libraries loaded only on demand; see loadExportLibrary. -->
   <script>
     tailwind.config = {
       theme: {
@@ -152,10 +149,19 @@
     .motion-toast[data-type="error"]{border-left-color:#be3150}.motion-toast .toast-symbol{color:#16805d;flex:none;margin-top:2px}.motion-toast[data-type="error"] .toast-symbol{color:#be3150}.motion-toast .toast-copy{flex:1;min-width:0;overflow-wrap:anywhere}.motion-toast .toast-close{min-width:34px;min-height:34px;display:grid;place-items:center;color:#53677b;border-radius:8px;margin:-3px -3px -3px 0}.motion-toast .toast-close:hover{background:#f3f7fc}.motion-toast strong{display:block;font-size:12px;margin-bottom:2px}
     @media(max-width:767px){#toast-container{top:auto;bottom:calc(86px + env(safe-area-inset-bottom));right:12px}.motion-toast .toast-close{min-width:44px;min-height:44px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}button:not(:disabled):active,summary:active,.pin-dots .filled,.mob-nav-btn[aria-current=page]>span:first-child:not(#unpaid-dot-badge){transform:none!important}}
+    /* V1.5.6: keyboard navigation and touch comfort */
+    .skip-link{position:fixed;left:12px;top:12px;z-index:120;background:#fff;color:#00376d;border:2px solid #005ca9;border-radius:10px;padding:12px;transform:translateY(-200%);font-weight:700}.skip-link:focus{transform:none}
+    #app-main{scroll-margin-top:150px}#app-main:focus-visible{outline:2px solid #005ca9;outline-offset:-2px}
+    .ledger-pagination{display:flex;justify-content:center;padding:12px;border-top:1px solid #dce6f0}.ledger-pagination button{min-height:44px;border:1px solid #b8d3eb;border-radius:12px;padding:8px 16px;color:#005ca9;font-size:13px;font-weight:700;background:white}.export-status:not(:empty){padding:8px 16px;color:#005ca9;font-size:13px}.export-status:empty{display:none}
+    .ss-options button{min-height:44px}.ss-options button:focus-visible{outline-offset:-3px}.ss-search{min-height:44px}button[aria-expanded][aria-controls^="ss-panel-"]{min-height:44px}
+    .ledger-mobile-row{min-height:60px}.ledger-mobile-row:focus-visible{outline-offset:-3px}
+    #view-home .text-slate-400,#view-iuran .text-slate-400,#view-kantong .text-slate-400,#view-opname .text-slate-400{color:#53677b}
+    @media(max-width:767px){input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select,.ss-search{font-size:16px!important} [id$="-modal"] button[onclick^="close"],#api-refresh,#settings-menu summary,.pwa-install{min-height:44px;min-width:44px}#app-main{scroll-margin-top:85px}}
 </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-sky-200 selection:text-blue-950">
 
+  <a class="skip-link" href="#app-main">Lewati navigasi ke konten utama</a>
   <!-- Shared Datalist for ICSC Members -->
   <datalist id="icsc-members-datalist"></datalist>
 
@@ -232,7 +238,7 @@
   <div class="app-status-wrap max-w-6xl w-full mx-auto px-4 sm:px-6"><div class="app-status"><div class="status-info"><span id="connection-dot" aria-hidden="true"></span><div><span id="api-status" role="status" class="text-xs font-semibold text-blue-800">Memuat...</span><span class="status-caption">Buku kas terbuka · perubahan dengan PIN</span></div></div><div class="status-actions"><button id="api-refresh" type="button" onclick="loadRemote()" class="hidden status-button" aria-label="Muat ulang data" title="Muat ulang data"><i data-lucide="refresh-cw"></i><span class="desktop-action-label">Muat ulang</span></button><details id="settings-menu" class="settings-menu"><summary class="status-button" aria-label="Pengaturan" title="Pengaturan"><i data-lucide="settings-2"></i><span class="desktop-action-label">Pengaturan</span></summary><div class="settings-panel"><p>Pengaturan kas</p><button id="locations-btn" type="button" onclick="document.getElementById('settings-menu').open=false;openLocations()"><i data-lucide="landmark"></i> Lokasi Dana</button><button id="pin-change-btn" type="button" onclick="document.getElementById('settings-menu').open=false;changeTreasurerPIN()" class="hidden"><i data-lucide="lock-keyhole"></i> Ganti PIN</button><button type="button" onclick="document.getElementById('settings-menu').open=false;openTeamModal()"><i data-lucide="users"></i> Kelola Tim</button><button type="button" onclick="document.getElementById('settings-menu').open=false;openMigrationModal()"><i data-lucide="database-backup"></i> Migrasi Awal</button></div></details></div></div></div>
   <div id="pwa-tools" class="pwa-tools" hidden><button type="button" id="pwa-install" class="pwa-install"><span aria-hidden="true">↓</span> Instal Aplikasi</button></div>
   <dialog id="pwa-dialog" aria-labelledby="pwa-dialog-title"><header id="pwa-dialog-title">Instal ICSC Pocket</header><div class="pwa-content"><img src="./icon-192.png?v=155" alt="" width="68" height="68"><p id="pwa-help"></p><ol id="pwa-steps"></ol><p>Data kas dan PIN tetap menggunakan server yang sama. Internet diperlukan.</p><button id="pwa-close" type="button">Tutup</button></div></dialog>
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 pb-safe">
+  <main id="app-main" tabindex="-1" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 pb-safe">
 
     <!-- ======================================================= -->
     <!-- TAB 1: BERANDA & MUTASI KAS                             -->
@@ -415,13 +421,14 @@
               </select>
               <div class="relative min-w-0 w-full">
                 <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                <input type="text" id="filter-search" oninput="renderTransactions()" aria-label="Cari transaksi" placeholder="Cari transaksi..." class="w-full pl-8 pr-3 py-1.5 rounded-xl border border-stone-200 bg-stone-50 text-xs font-medium text-slate-800 focus:outline-none focus:border-blue-600" />
+                <input type="text" id="filter-search" oninput="scheduleLedgerSearch()" aria-label="Cari transaksi" placeholder="Cari transaksi..." class="w-full pl-8 pr-3 py-1.5 rounded-xl border border-stone-200 bg-stone-50 text-xs font-medium text-slate-800 focus:outline-none focus:border-blue-600" />
               </div>
             </div>
           </div>
         </div>
 
-        <div class="ledger-result"><span id="ledger-count" aria-live="polite">0 transaksi</span><button type="button" onclick="clearLedgerFilters()">Reset filter</button></div>
+        <p id="export-status" role="status" class="export-status"></p>
+        <div class="ledger-result"><span id="ledger-count" tabindex="-1" aria-live="polite">0 transaksi</span><button type="button" onclick="clearLedgerFilters()">Reset filter</button></div>
         <!-- Desktop Table -->
         <div class="hidden md:block overflow-x-auto">
           <table class="w-full text-left border-collapse">
@@ -442,6 +449,7 @@
         <!-- Mobile List -->
         <div id="ledger-mobile-list" class="md:hidden divide-y divide-stone-100"></div>
 
+        <div id="ledger-pagination" hidden class="ledger-pagination"><button type="button" id="ledger-more" onclick="loadMoreTransactions()">Tampilkan 40 transaksi lagi</button></div>
         <!-- Empty State -->
         <div id="ledger-empty-state" class="hidden py-12 px-4 text-center">
           <div class="w-12 h-12 rounded-2xl bg-stone-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
@@ -1230,6 +1238,8 @@
 </dialog>
 <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbyM7hNuDe-vhLq_pqMK7z3UFX7MX87_40zX0ZKotMS74miCk8g1-xzO7GA_K3lENpg1/exec";
+    let iconsQueued=false;
+    function queueIcons(){if(iconsQueued)return;iconsQueued=true;requestAnimationFrame(()=>{iconsQueued=false;if(window.lucide?.createIcons)window.lucide.createIcons();});}
     const PIN_PROTOCOL = "TREASURER_PIN_V1";
     const STORAGE_KEY = 'ICSC_POCKET_STATE_V3';
     const DEFAULT_DUES_FEE = 50000;
@@ -1591,7 +1601,7 @@ function applyLedgerAction(source,action,p,id,today){
       const eyeIcon = document.getElementById('eye-icon');
       eyeIcon.setAttribute('data-lucide', hideBalance ? 'eye-off' : 'eye');
       updateKPIs();
-      lucide.createIcons();
+      queueIcons();
     }
 
     const motionBalanceIds=['hero-total-saldo','hero-kas-utama','hero-total-kantong','kpi-kas-masuk','kpi-kas-keluar','kpi-saldo-tunai','kpi-saldo-rekening'];
@@ -1649,14 +1659,14 @@ function applyLedgerAction(source,action,p,id,today){
       const b=ledgerTotals(appState);
       document.getElementById('pk-total-label').textContent='Total kas '+formatRupiah(b.totalSaldo);
       const w=document.getElementById('pk-overallocated');w.classList.toggle('hidden',b.kasUtama>=0);w.textContent=b.kasUtama<0?'Alokasi melebihi kas '+formatRupiah(-b.kasUtama)+'. Pengeluaran tetap mengikuti saldo fisik.':'';
-      renderPocketGrid();if(selectedPocketId)renderPocketDetail();lucide.createIcons();
+      renderPocketGrid();if(selectedPocketId)renderPocketDetail();queueIcons();
     }
     function renderPocketGrid(){
       const grid=document.getElementById('kantong-full-grid'),q=val('pk-search').trim().toLowerCase();grid.replaceChildren();
       const items=appState.pockets.filter(x=>x.name.toLowerCase().includes(q));
       document.getElementById('pk-count').textContent=items.length+' dari '+appState.pockets.length+' kantong';
       for(const x of items){const id=uiId(x.id),card=document.createElement('article');card.className='pk-card';card.innerHTML=`<div class="flex items-start gap-3"><span class="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center text-xl shrink-0">${escapeHTML(x.emoji)}</span><div class="min-w-0 flex-1"><h3 class="font-extrabold">${escapeHTML(x.name)}</h3><p class="pk-note">Kantong Dana</p></div></div><div><p class="pk-note">Alokasi saat ini</p><div class="pk-amount">${formatRupiah(x.current)}</div></div><button type="button" class="pk-btn primary w-full" onclick="openPocketDetail('${id}')">Detail & riwayat <i data-lucide="chevron-right" class="w-4 h-4"></i></button>`;grid.append(card);}
-      if(!items.length){const empty=document.createElement('div');empty.className='pk-empty';empty.innerHTML=appState.pockets.length?'Tidak ada kantong yang cocok.':'<p class="font-bold mb-2">Belum ada kantong</p><p class="pk-note mb-3">Buat kantong dana pertama untuk tim Anda.</p><button type="button" class="pk-btn primary" onclick="openCreateKantongModal()">Buat Kantong</button>';grid.append(empty);}lucide.createIcons();
+      if(!items.length){const empty=document.createElement('div');empty.className='pk-empty';empty.innerHTML=appState.pockets.length?'Tidak ada kantong yang cocok.':'<p class="font-bold mb-2">Belum ada kantong</p><p class="pk-note mb-3">Buat kantong dana pertama untuk tim Anda.</p><button type="button" class="pk-btn primary" onclick="openCreateKantongModal()">Buat Kantong</button>';grid.append(empty);}queueIcons();
     }
     function openPocketDetail(id){if(!appState.pockets.some(p=>p.id===id))return;selectedPocketId=id;pocketHistoryFilter='all';pocketHistoryLimit=15;switchTab('kantong');renderPocketDetail();document.getElementById('pk-back').focus({preventScroll:true});}
     function closePocketDetail(){selectedPocketId=null;document.getElementById('pk-detail').classList.add('hidden');document.getElementById('pk-list').classList.remove('hidden');document.getElementById('pk-detail-body').replaceChildren();document.getElementById('pk-history').replaceChildren();window.scrollTo(0,0);}
@@ -1664,7 +1674,7 @@ function applyLedgerAction(source,action,p,id,today){
       const x=appState.pockets.find(p=>p.id===selectedPocketId);if(!x){closePocketDetail();return;}const id=uiId(x.id),b=ledgerTotals(appState);
       document.getElementById('pk-list').classList.add('hidden');document.getElementById('pk-detail').classList.remove('hidden');
       document.getElementById('pk-detail-body').innerHTML=`<div class="space-y-3"><div class="pk-hero space-y-3"><div class="flex items-center gap-3"><span class="text-3xl">${escapeHTML(x.emoji)}</span><div class="min-w-0"><small>Kantong Dana</small><h2 class="font-extrabold text-xl">${escapeHTML(x.name)}</h2></div></div><div><small>Alokasi saat ini</small><div class="pk-amount">${formatRupiah(x.current)}</div></div></div><div class="pk-panel space-y-3"><h3 class="font-extrabold">Kelola alokasi</h3><p class="pk-note">Alokasikan / kembalikan dana tidak mengubah total kas. Uang masuk / pengeluaran mengubah kas fisik.</p><div class="pk-summary-line"><span>Kas Utama (Bebas)</span><strong>${formatRupiah(b.kasUtama)}</strong></div>${pocketActions(id)}</div><div class="pk-panel flex items-center justify-between flex-wrap gap-2"><div class="min-w-0"><p class="text-sm font-bold">Hapus kantong</p><p class="pk-note">Alokasi dikembalikan ke Kas Utama; histori tetap tercatat.</p></div><button type="button" class="pk-btn danger" onclick="openDeleteKantongModal('${id}')"><i data-lucide="trash-2" class="w-4 h-4"></i> Hapus</button></div></div>`;
-      renderPocketHistory();lucide.createIcons();
+      renderPocketHistory();queueIcons();
     }
     function setPocketHistoryFilter(f){pocketHistoryFilter=f;pocketHistoryLimit=15;renderPocketHistory();}
     function renderPocketHistory(){
@@ -1672,7 +1682,7 @@ function applyLedgerAction(source,action,p,id,today){
       document.querySelectorAll('[data-ph-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.phFilter===pocketHistoryFilter)));
       document.getElementById('pk-history-count').textContent=Math.min(all.length,pocketHistoryLimit)+' dari '+all.length+' catatan';document.getElementById('pk-more').classList.toggle('hidden',all.length<=pocketHistoryLimit);
       for(const t of all.slice(0,pocketHistoryLimit)){const allocation=t.category==='Alokasi Kantong',isIn=t.type==='Masuk',r=document.createElement('div');r.className='pk-history-row';r.innerHTML=`<div class="min-w-0"><p class="font-bold text-sm pk-row-title">${escapeHTML(t.description||t.category)}</p><p class="pk-note">${escapeHTML(formatDateID(t.date))} · ${allocation?'Alokasi internal':escapeHTML(locationLabel(t.method))}</p><p class="pk-note">PIC: ${escapeHTML(t.pic||'—')}</p><span class="text-xs font-bold ${allocation?'text-slate-600':isIn?'text-blue-700':'text-rose-700'}">${allocation?(isIn?'Alokasi masuk':'Pengembalian alokasi'):(isIn?'Uang masuk':'Pengeluaran')}</span></div><div class="text-right min-w-0"><strong class="block text-sm ${allocation?'text-slate-700':isIn?'text-blue-700':'text-rose-700'}">${isIn?'+':'−'}${formatRupiah(t.amount)}</strong></div>`;if(!allocation){const btn=document.createElement('button');btn.type='button';btn.className='pk-btn outline mt-2';btn.textContent='Detail / bukti';btn.onclick=()=>openReceiptModal(t.id);r.lastElementChild.append(btn);}list.append(r);}
-      if(!all.length){const d=document.createElement('p');d.className='pk-empty';d.textContent='Belum ada catatan untuk filter ini.';list.append(d);}lucide.createIcons();
+      if(!all.length){const d=document.createElement('p');d.className='pk-empty';d.textContent='Belum ada catatan untuk filter ini.';list.append(d);}queueIcons();
     }
     function updatePocketMovePreview(){
       const model=pocketMoveModel(appState,val('mk-id'),val('mk-mode'),amt('mk-amount')),el=document.getElementById('mk-preview'),button=document.getElementById('mk-submit');if(!model){el.textContent='Kantong atau nominal tidak valid.';button.disabled=true;return;}
@@ -1687,7 +1697,7 @@ function applyLedgerAction(source,action,p,id,today){
       const modal = document.getElementById('create-kantong-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      lucide.createIcons();
+      queueIcons();
     }
 
     function closeCreateKantongModal() {
@@ -1724,7 +1734,7 @@ function applyLedgerAction(source,action,p,id,today){
       const modal = document.getElementById('manage-kantong-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      lucide.createIcons();
+      queueIcons();
     }
 
     function closeManageKantongModal() {
@@ -1761,7 +1771,7 @@ function applyLedgerAction(source,action,p,id,today){
       const modal = document.getElementById('delete-kantong-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      lucide.createIcons();
+      queueIcons();
     }
 
     function closeDeleteKantongModal() {
@@ -1789,10 +1799,17 @@ function applyLedgerAction(source,action,p,id,today){
       renderTransactions();
     }
 
+    // Limit DOM work, not financial data or the exported ledger.
+    const LEDGER_PAGE_SIZE=40;
+    let ledgerLimit=LEDGER_PAGE_SIZE, ledgerFilterKey='', ledgerSearchTimer;
+    function scheduleLedgerSearch(){clearTimeout(ledgerSearchTimer);ledgerSearchTimer=setTimeout(renderTransactions,140);}
+    function loadMoreTransactions(){const restore=document.activeElement?.id==='ledger-more';ledgerLimit+=LEDGER_PAGE_SIZE;renderTransactions();if(restore&&document.getElementById('ledger-pagination').hidden)document.getElementById('ledger-count').focus({preventScroll:true});}
     function renderTransactions() {
+      clearTimeout(ledgerSearchTimer);
       const catFilter = document.getElementById('filter-category').value;
       const searchQuery = document.getElementById('filter-search').value.toLowerCase().trim();
 
+      const key=JSON.stringify([activeTypeFilter,catFilter,searchQuery]);if(key!==ledgerFilterKey){ledgerFilterKey=key;ledgerLimit=LEDGER_PAGE_SIZE;}
       const filtered = appState.transactions.filter(trx => {
         const matchType = activeTypeFilter === 'ALL' || trx.type === activeTypeFilter;
         const matchCat = catFilter === 'ALL' || trx.category === catFilter;
@@ -1808,7 +1825,10 @@ function applyLedgerAction(source,action,p,id,today){
       const tbody = document.getElementById('ledger-table-body');
       const mobileList = document.getElementById('ledger-mobile-list');
       const emptyState = document.getElementById('ledger-empty-state');
-      document.getElementById('ledger-count').textContent = filtered.length + ' transaksi ditemukan';
+      const shown=Math.min(ledgerLimit,filtered.length), more=document.getElementById('ledger-pagination');
+      document.getElementById('ledger-count').textContent = shown+' dari '+filtered.length+' transaksi';
+      more.hidden=shown>=filtered.length;
+      document.getElementById('ledger-more').textContent='Tampilkan '+Math.min(LEDGER_PAGE_SIZE,filtered.length-shown)+' transaksi lagi';
 
       tbody.innerHTML = '';
       mobileList.innerHTML = '';
@@ -1820,7 +1840,7 @@ function applyLedgerAction(source,action,p,id,today){
         emptyState.classList.add('hidden');
       }
 
-      filtered.forEach(trx => {
+      filtered.slice(0,ledgerLimit).forEach(trx => {
         const isMasuk = trx.type === 'Masuk';
         const amountClass = isMasuk ? 'text-blue-700' : 'text-rose-600';
         const amountPrefix = isMasuk ? '+' : '-';
@@ -1894,7 +1914,7 @@ function applyLedgerAction(source,action,p,id,today){
         mobileList.appendChild(mobRow);
       });
 
-      lucide.createIcons();
+      queueIcons();
     }
 
     function openReceiptModal(trxId) {
@@ -1920,7 +1940,7 @@ function applyLedgerAction(source,action,p,id,today){
       const modal = document.getElementById('receipt-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      lucide.createIcons();
+      queueIcons();
     }
 
     function closeReceiptModal() {
@@ -1992,7 +2012,7 @@ function applyLedgerAction(source,action,p,id,today){
       modal.classList.add('flex');
       document.getElementById('trx-scroll').scrollTop=0;
       modal.querySelector('button[aria-label="Tutup transaksi"]').focus({preventScroll:true});
-      lucide.createIcons();
+      queueIcons();
     }
 
     function closeTransactionModal() {
@@ -2031,7 +2051,7 @@ function applyLedgerAction(source,action,p,id,today){
       if(type==='Keluar'&&appState.pockets.length&&sel.value==='main')sel.value='';
       refreshAllSearchableSelects();
       updateTransactionAllocationPreview();
-      lucide.createIcons();
+      queueIcons();
     }
 
     function setIncomeKind(isDues){
@@ -2130,10 +2150,10 @@ function applyLedgerAction(source,action,p,id,today){
     // ADD NEW TEAM MEMBER MODAL HANDLERS
     // =========================================================
     function defaultEffectiveMonth(){return todayID().slice(0,4)==='2026'?Number(todayID().slice(5,7))-1:12;}
-    function openTeamModal(){if(busy||!onlineReady)return showToast('Data belum siap.','error');const sel=document.getElementById('team-effective');sel.replaceChildren(...MONTHS_FULL.map((m,i)=>new Option(m+' 2026',String(i))),new Option('Setelah 2026','12'));sel.value=String(defaultEffectiveMonth());document.getElementById('team-default-rate').value=String(DEFAULT_DUES_FEE);document.getElementById('team-pic').value='';document.getElementById('team-bulk').value='';document.getElementById('team-search').value='';const modal=document.getElementById('team-modal');modal.classList.remove('hidden');modal.classList.add('flex');renderTeamList();refreshAllSearchableSelects();lucide.createIcons();}
+    function openTeamModal(){if(busy||!onlineReady)return showToast('Data belum siap.','error');const sel=document.getElementById('team-effective');sel.replaceChildren(...MONTHS_FULL.map((m,i)=>new Option(m+' 2026',String(i))),new Option('Setelah 2026','12'));sel.value=String(defaultEffectiveMonth());document.getElementById('team-default-rate').value=String(DEFAULT_DUES_FEE);document.getElementById('team-pic').value='';document.getElementById('team-bulk').value='';document.getElementById('team-search').value='';const modal=document.getElementById('team-modal');modal.classList.remove('hidden');modal.classList.add('flex');renderTeamList();refreshAllSearchableSelects();queueIcons();}
     function closeTeamModal(){if(busy)return;const modal=document.getElementById('team-modal');modal.classList.add('hidden');modal.classList.remove('flex');}
     function editDialog(title,description,fields,read,submit='Lanjut ke PIN'){
-      return new Promise(resolve=>{const d=document.getElementById('edit-dialog'),f=document.getElementById('edit-form'),area=document.getElementById('edit-fields'),err=document.getElementById('edit-error');if(d.open){resolve(null);return;}let result=null;document.getElementById('edit-title').textContent=title;document.getElementById('edit-description').textContent=description;document.getElementById('edit-submit').textContent=submit;area.innerHTML=fields;err.textContent='';document.getElementById('edit-x').onclick=document.getElementById('edit-cancel').onclick=()=>d.close();f.onsubmit=e=>{e.preventDefault();try{result=read();d.close();}catch(error){err.textContent=error.message;}};d.onclose=()=>{for(const select of area.querySelectorAll('select'))searchableRegistry.delete(select);area.replaceChildren();d.onclose=null;f.onsubmit=null;resolve(result);};d.showModal();lucide.createIcons();});
+      return new Promise(resolve=>{const d=document.getElementById('edit-dialog'),f=document.getElementById('edit-form'),area=document.getElementById('edit-fields'),err=document.getElementById('edit-error');if(d.open){resolve(null);return;}let result=null;document.getElementById('edit-title').textContent=title;document.getElementById('edit-description').textContent=description;document.getElementById('edit-submit').textContent=submit;area.innerHTML=fields;err.textContent='';document.getElementById('edit-x').onclick=document.getElementById('edit-cancel').onclick=()=>d.close();f.onsubmit=e=>{e.preventDefault();try{result=read();d.close();}catch(error){err.textContent=error.message;}};d.onclose=()=>{for(const select of area.querySelectorAll('select'))searchableRegistry.delete(select);area.replaceChildren();d.onclose=null;f.onsubmit=null;resolve(result);};d.showModal();queueIcons();});
     }
     function askConfirm(title,description,submit='Lanjut'){return editDialog(title,description,'',()=>true,submit);}
     const editInputClass='mt-1 w-full border border-slate-200 rounded-xl p-3 text-sm font-bold focus:outline-none focus:border-blue-600';
@@ -2174,7 +2194,7 @@ function applyLedgerAction(source,action,p,id,today){
       const modal = document.getElementById('migration-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      lucide.createIcons();
+      queueIcons();
     }
 
     function closeMigrationModal() {
@@ -2385,7 +2405,7 @@ function applyLedgerAction(source,action,p,id,today){
       const items=appState.teamDues.map((m,i)=>({m,i})).filter(({m})=>m.name.toLowerCase().includes(q)&&(memberFilter==='all'||memberActive(m)===(memberFilter==='active')));
       document.getElementById('member-count').textContent=Math.min(memberLimit,items.length)+' dari '+items.length+' anggota';document.getElementById('member-more').classList.toggle('hidden',items.length<=memberLimit);
       for(const {m,i} of items.slice(0,memberLimit)){const v=memberProfileModel(m,duesCutoff(todayID())),b=document.createElement('button');b.type='button';b.className='pk-panel text-left flex items-center gap-3 w-full';b.onclick=()=>openMemberProfile(i);b.innerHTML=`<span class="w-10 h-10 rounded-full bg-blue-50 text-blue-700 flex items-center justify-center shrink-0"><i data-lucide="user-round" class="w-5 h-5"></i></span><span class="min-w-0 flex-1"><strong class="block break-words">${escapeHTML(m.name)}</strong><span class="pk-note block">${memberActive(m)?'Aktif':'Nonaktif'} · ${formatRupiah(m.rate)}/bln</span><span class="pk-note block">${v.unpaid} bulan belum ada setoran</span></span><i data-lucide="chevron-right" class="w-4 h-4 text-blue-700 shrink-0"></i>`;list.append(b);}
-      if(!items.length){const d=document.createElement('p');d.className='pk-empty';d.textContent='Tidak ada anggota yang cocok.';list.append(d);}lucide.createIcons();
+      if(!items.length){const d=document.createElement('p');d.className='pk-empty';d.textContent='Tidak ada anggota yang cocok.';list.append(d);}queueIcons();
       if(selectedMemberName!==null)renderMemberProfile();
     }
     function openMemberProfile(i){const m=appState.teamDues[i];if(!m)return;selectedMemberName=m.name;renderMemberProfile();document.getElementById('member-profile').scrollIntoView({block:'start'});document.getElementById('member-back').focus({preventScroll:true});}
@@ -2395,7 +2415,7 @@ function applyLedgerAction(source,action,p,id,today){
       document.getElementById('member-overview').classList.add('hidden');el.classList.remove('hidden');
       el.innerHTML=`<button id="member-back" type="button" class="pk-btn outline" onclick="closeMemberProfile()"><i data-lucide="chevron-left" class="w-4 h-4"></i> Semua anggota</button><div class="pk-hero space-y-3"><div class="flex items-center gap-3"><i data-lucide="user-round" class="w-8 h-8 shrink-0"></i><div class="min-w-0"><small>Profil anggota · ${memberActive(m)?'Aktif':'Nonaktif'}</small><h2 class="text-xl font-extrabold break-words">${escapeHTML(m.name)}</h2></div></div><div><small>Total setoran tercatat 2026</small><div class="pk-amount">${formatRupiah(v.total)}</div></div><div class="grid grid-cols-2 gap-3"><div><small>Tarif saat ini / bulan</small><p class="font-bold">${formatRupiah(m.rate)}</p></div><div><small>Bulan belum ada setoran</small><p class="font-bold">${v.unpaid}</p></div></div></div><div class="pk-panel space-y-2"><h3 class="font-extrabold">Riwayat iuran 2026</h3><p class="pk-note">Nominal aktual, bukan target. Setoran fleksibel. Bulan tidak wajib dan bulan mendatang tidak dihitung sebagai belum bayar. Tarif sekarang bukan tarif historis.</p><div id="member-months" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div></div><div class="pk-panel flex flex-wrap items-center justify-between gap-2"><p class="pk-note">Koreksi pembayaran atau tarif memerlukan PIN bendahara.</p><button type="button" class="pk-btn outline" onclick="editTeamRate(${i})">Ubah tarif</button></div>`;
       const list=document.getElementById('member-months'),labels={recorded:'Ada setoran',exempt:'Tidak wajib',future:'Belum waktunya',unpaid:'Belum ada setoran'};
-      for(const x of v.months){const b=document.createElement('button');b.type='button';b.className='pk-panel flex items-center justify-between text-left gap-2 w-full';b.onclick=()=>toggleDuesStatus(i,x.month);b.innerHTML=`<span class="min-w-0"><strong class="block">${MONTHS_FULL[x.month]}</strong><span class="text-xs ${x.state==='unpaid'?'text-rose-700':x.state==='recorded'?'text-blue-700':'text-slate-500'}">${labels[x.state]}</span></span><span class="flex items-center gap-2"><strong class="text-sm">${formatRupiah(x.amount)}</strong><i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i></span>`;list.append(b);}lucide.createIcons();
+      for(const x of v.months){const b=document.createElement('button');b.type='button';b.className='pk-panel flex items-center justify-between text-left gap-2 w-full';b.onclick=()=>toggleDuesStatus(i,x.month);b.innerHTML=`<span class="min-w-0"><strong class="block">${MONTHS_FULL[x.month]}</strong><span class="text-xs ${x.state==='unpaid'?'text-rose-700':x.state==='recorded'?'text-blue-700':'text-slate-500'}">${labels[x.state]}</span></span><span class="flex items-center gap-2"><strong class="text-sm">${formatRupiah(x.amount)}</strong><i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i></span>`;list.append(b);}queueIcons();
     }
 
     // View controls only: do not alter dues, member indices, or aggregate totals.
@@ -2431,7 +2451,7 @@ function applyLedgerAction(source,action,p,id,today){
       const modal = document.getElementById('blast-wa-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      lucide.createIcons();
+      queueIcons();
     }
 
     function closeBlastWAModal() {
@@ -2551,7 +2571,7 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
         diffAmountEl.className = 'text-lg font-extrabold text-amber-700 tabular-nums';
         diffAmountEl.textContent = (diff > 0 ? '+' : '') + formatRupiah(diff);
       }
-      lucide.createIcons();
+      queueIcons();
     }
 
     async function saveOpnameLog(e) {
@@ -2616,6 +2636,9 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
 
         const trigger = document.createElement('button');
         trigger.type = 'button';
+        trigger.id='ss-trigger-'+selectEl.id;
+        trigger.setAttribute('aria-expanded','false');
+        trigger.setAttribute('aria-controls','ss-panel-'+selectEl.id);
         trigger.className = selectEl.className.replace('hidden', '') + ' flex items-center justify-between gap-2 text-left cursor-pointer';
         trigger.innerHTML = `
           <span class="ss-label truncate"></span>
@@ -2625,6 +2648,9 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
 
         const dropdown = document.createElement('div');
         dropdown.className = 'hidden absolute left-0 right-0 mt-1.5 bg-white rounded-2xl border border-stone-200 shadow-xl z-50 overflow-hidden min-w-[200px]';
+        dropdown.id='ss-panel-'+selectEl.id;
+        dropdown.setAttribute('role','group');
+        dropdown.setAttribute('aria-label','Pilihan '+selectEl.id);
         const placeholder = selectEl.getAttribute('data-search-placeholder') || 'Cari opsi...';
         dropdown.innerHTML = `
           <div class="p-2 border-b border-stone-100 bg-stone-50/80">
@@ -2640,6 +2666,12 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
         const labelEl = trigger.querySelector('.ss-label');
         const searchInput = dropdown.querySelector('.ss-search');
         const optionsList = dropdown.querySelector('.ss-options');
+        const sourceLabel=selectEl.labels?.[0];
+        const accessibleLabel=sourceLabel?.textContent.trim()||selectEl.getAttribute('aria-label')||placeholder;
+        if(sourceLabel?.htmlFor===selectEl.id)sourceLabel.htmlFor=trigger.id;
+        searchInput.setAttribute('aria-label',placeholder);
+        dropdown.setAttribute('aria-label',accessibleLabel);
+        dropdown.addEventListener('click',e=>e.stopPropagation());
 
         function renderOptions(query = '') {
           const q = query.toLowerCase().trim();
@@ -2652,6 +2684,7 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
             const isSelected = opt.value === selectEl.value;
             const item = document.createElement('button');
             item.type = 'button';
+            item.disabled=opt.disabled;item.setAttribute('aria-pressed',String(isSelected));
             item.className = `w-full px-3 py-2 text-left text-xs flex items-center justify-between gap-2 transition cursor-pointer ${
               isSelected
                 ? 'bg-blue-50 text-blue-800 font-extrabold'
@@ -2665,42 +2698,51 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
               ev.stopPropagation();
               selectEl.value = opt.value;
               syncLabel();
-              closeDropdown();
+              closeDropdown(true);
               selectEl.dispatchEvent(new Event('change', { bubbles: true }));
             };
             optionsList.appendChild(item);
           });
 
-          if(selectEl.id==='trx-category'&&q&&!Array.from(selectEl.options).some(o=>o.value.toLowerCase()===q)){const create=document.createElement('button');create.type='button';create.className='w-full p-3 text-left text-sm font-bold text-blue-700 border-t';create.textContent='+ Buat kategori: '+query.trim();create.onclick=ev=>{ev.stopPropagation();try{const name=cleanCategory(appState,query);if(!Array.from(selectEl.options).some(o=>o.value===name))selectEl.add(new Option(name,name));selectEl.value=name;syncLabel();closeDropdown();selectEl.dispatchEvent(new Event('change',{bubbles:true}));}catch(err){showToast(err.message,'error');}};optionsList.append(create);matchCount++;}
+          if(selectEl.id==='trx-category'&&q&&!Array.from(selectEl.options).some(o=>o.value.toLowerCase()===q)){const create=document.createElement('button');create.type='button';create.className='w-full p-3 text-left text-sm font-bold text-blue-700 border-t';create.textContent='+ Buat kategori: '+query.trim();create.onclick=ev=>{ev.stopPropagation();try{const name=cleanCategory(appState,query);if(!Array.from(selectEl.options).some(o=>o.value===name))selectEl.add(new Option(name,name));selectEl.value=name;syncLabel();closeDropdown(true);selectEl.dispatchEvent(new Event('change',{bubbles:true}));}catch(err){showToast(err.message,'error');}};optionsList.append(create);matchCount++;}
           if (matchCount === 0) {
             optionsList.innerHTML = `<div class="px-3 py-3 text-center text-[11px] text-slate-400">Tidak ditemukan</div>`;
           }
-          lucide.createIcons();
+          queueIcons();
         }
 
         function syncLabel() {
           const selectedOpt = selectEl.options[selectEl.selectedIndex];
           labelEl.textContent = selectedOpt ? selectedOpt.text : 'Pilih...';
+          trigger.setAttribute('aria-label',accessibleLabel+': '+labelEl.textContent);
+          trigger.disabled=selectEl.disabled;
         }
 
         function openDropdown() {
-          document.querySelectorAll('.ss-open-panel').forEach(p => {
-            if (p !== dropdown) {
-              p.classList.add('hidden');
-              p.classList.remove('ss-open-panel');
-            }
-          });
+          searchableRegistry.forEach(ctrl=>ctrl.closeDropdown());
           dropdown.classList.remove('hidden');
           dropdown.classList.add('ss-open-panel');
+          trigger.setAttribute('aria-expanded','true');
           searchInput.value = '';
           renderOptions('');
-          setTimeout(() => searchInput.focus(), 20);
+          searchInput.focus({preventScroll:true});
         }
 
-        function closeDropdown() {
+        function closeDropdown(restore=false) {
           dropdown.classList.add('hidden');
           dropdown.classList.remove('ss-open-panel');
+          trigger.setAttribute('aria-expanded','false');
+          if(restore)trigger.focus({preventScroll:true});
         }
+        wrapper.addEventListener('keydown',e=>{
+          if(dropdown.classList.contains('hidden')){if(e.target===trigger&&e.key==='ArrowDown'){e.preventDefault();openDropdown();}return;}
+          if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeDropdown(true);return;}
+          if(!['ArrowDown','ArrowUp'].includes(e.key))return;
+          const items=[searchInput,...optionsList.querySelectorAll('button:not(:disabled)')];
+          const current=items.indexOf(document.activeElement);if(current<0)return;
+          e.preventDefault();items[(current+(e.key==='ArrowDown'?1:items.length-1))%items.length].focus();
+        });
+        wrapper.addEventListener('focusout',e=>{if(e.relatedTarget&&!wrapper.contains(e.relatedTarget))closeDropdown();});
 
         trigger.onclick = (e) => {
           e.stopPropagation();
@@ -2714,7 +2756,7 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
         searchInput.onclick = (e) => e.stopPropagation();
         searchInput.oninput = () => renderOptions(searchInput.value);
 
-        searchableRegistry.set(selectEl, { syncLabel, renderOptions });
+        searchableRegistry.set(selectEl, { syncLabel, renderOptions, closeDropdown });
         syncLabel();
       });
     }
@@ -2724,12 +2766,7 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
       searchableRegistry.forEach(ctrl => ctrl.syncLabel());
     }
 
-    document.addEventListener('click', () => {
-      document.querySelectorAll('.ss-open-panel').forEach(p => {
-        p.classList.add('hidden');
-        p.classList.remove('ss-open-panel');
-      });
-    });
+    document.addEventListener('click', () => searchableRegistry.forEach(ctrl=>ctrl.closeDropdown()));
 
     // =========================================================
     // NAVIGATION & .XLSX / .PDF EXPORT
@@ -2768,10 +2805,40 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
       const activeView=document.getElementById('view-'+tabName);if(activeView){activeView.classList.remove('motion-view-in');if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){void activeView.offsetWidth;activeView.classList.add('motion-view-in');}}
       if (tabName === 'opname') initOpnameDefaults();
       window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth' });
-      lucide.createIcons();
+      queueIcons();
     }
 
-    function exportToXLSX() {
+    const exportLibraries={xlsx:'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',pdf:'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',table:'https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js'};
+    const exportLoads=new Map();let exportBusy=false;
+    function loadExportLibrary(key,ready){
+      if(ready())return Promise.resolve();
+      if(exportLoads.has(key))return exportLoads.get(key);
+      const pending=new Promise((resolve,reject)=>{
+        const script=document.createElement('script');script.src=exportLibraries[key];script.async=true;
+        const finish=err=>{clearTimeout(timeout);script.onload=script.onerror=null;if(err){script.remove();reject(err);}else resolve();};
+        const timeout=setTimeout(()=>finish(new Error('Pemuatan library laporan terlalu lama.')),25000);
+        script.onload=()=>finish(ready()?null:new Error('Library laporan tidak tersedia.'));
+        script.onerror=()=>finish(new Error('Library laporan gagal dimuat. Periksa koneksi.'));
+        document.head.append(script);
+      });
+      exportLoads.set(key,pending);pending.catch(()=>exportLoads.delete(key));return pending;
+    }
+    async function prepareExport(kind){
+      if(busy||!onlineReady||exportBusy)return showToast('Data belum siap atau laporan sedang diproses.','error');
+      exportBusy=true;const buttons=[...document.querySelectorAll('[onclick="exportToXLSX()"],[onclick="exportToPDF()"]')];
+      const status=document.getElementById('export-status');status.textContent='Menyiapkan laporan '+(kind==='xlsx'?'Excel':'PDF')+'…';
+      buttons.forEach(b=>{b.disabled=true;b.setAttribute('aria-busy','true');});
+      try{
+        if(kind==='xlsx')await loadExportLibrary('xlsx',()=>!!window.XLSX?.utils);
+        else{await loadExportLibrary('pdf',()=>!!window.jspdf?.jsPDF);await loadExportLibrary('table',()=>typeof window.jspdf?.jsPDF?.API?.autoTable==='function');}
+        if(busy||!onlineReady)throw new Error('Data sedang berubah atau koneksi belum siap. Coba ekspor kembali.');
+        if(kind==='xlsx')writeXLSX();else writePDF();
+      }catch(e){showToast(e.message||'Gagal membuat laporan.','error');}
+      finally{exportBusy=false;status.textContent='';buttons.forEach(b=>{b.disabled=false;b.removeAttribute('aria-busy');});}
+    }
+    function exportToXLSX(){return prepareExport('xlsx');}
+    function exportToPDF(){return prepareExport('pdf');}
+    function writeXLSX() {
       if(busy || !onlineReady)return showToast('Data belum siap.','error');
       if (typeof XLSX === 'undefined') {
         showToast('Library Excel sedang dimuat, coba sesaat lagi.', 'error');
@@ -2836,7 +2903,7 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
       showToast('File Excel (.xlsx) lengkap 4 sheet berhasil diunduh!', 'success');
     }
 
-    function exportToPDF() {
+    function writePDF() {
       if(busy || !onlineReady)return showToast('Data belum siap.','error');
       if (!window.jspdf || !window.jspdf.jsPDF) {
         showToast('Library PDF sedang dimuat, coba sesaat lagi.', 'error');
@@ -2921,7 +2988,7 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
       const error=type==='error';toast.className='motion-toast';toast.dataset.type=error?'error':'success';
       toast.innerHTML=`<i data-lucide="${error?'alert-circle':'check-circle-2'}" class="toast-symbol w-5 h-5" aria-hidden="true"></i><div class="toast-copy" role="${error?'alert':'status'}"><strong>${error?'Perhatian':'Informasi'}</strong><span></span></div><button type="button" class="toast-close" aria-label="Tutup notifikasi"><i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i></button>`;
       toast.querySelector('.toast-copy span').textContent=String(message);
-      toast.querySelector('button').onclick=()=>toast.remove();container.appendChild(toast);lucide.createIcons();
+      toast.querySelector('button').onclick=()=>toast.remove();container.appendChild(toast);queueIcons();
       // Errors stay visible until dismissed; success does not steal focus.
       if(!error)setTimeout(()=>{if(!toast.matches(':focus-within'))toast.remove();},6000);
       while(container.children.length>4)container.firstElementChild.remove();
@@ -2929,7 +2996,7 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
 
     function locationLabel(method){return locationNames(appState)[method]||method;}
     function syncLocationLabels(){const n=locationNames(appState);for(const [id,value] of [['loc-kpi-cash',n.Tunai],['loc-kpi-bank',n.Transfer]])document.getElementById(id).textContent=value;for(const [id,value] of [['opname-input-tunai',n.Tunai],['opname-input-rekening',n.Transfer],['mig-tunai',n.Tunai],['mig-rekening',n.Transfer]])document.querySelector('label[for="'+id+'"]').textContent=value+' (Rp)';for(const o of document.getElementById('trx-method').options)o.text=locationLabel(o.value);refreshAllSearchableSelects();}
-    function openLocations(){if(busy||!onlineReady)return showToast('Data belum siap.','error');const n=locationNames(appState);document.getElementById('loc-cash').value=n.Tunai;document.getElementById('loc-bank').value=n.Transfer;document.getElementById('loc-pic').value='';const d=document.getElementById('locations-modal');d.classList.remove('hidden');d.classList.add('flex');lucide.createIcons();}
+    function openLocations(){if(busy||!onlineReady)return showToast('Data belum siap.','error');const n=locationNames(appState);document.getElementById('loc-cash').value=n.Tunai;document.getElementById('loc-bank').value=n.Transfer;document.getElementById('loc-pic').value='';const d=document.getElementById('locations-modal');d.classList.remove('hidden');d.classList.add('flex');queueIcons();}
     function closeLocations(){const d=document.getElementById('locations-modal');d.classList.add('hidden');d.classList.remove('flex');}
     async function saveLocations(e){e.preventDefault();const p={cash:val('loc-cash'),bank:val('loc-bank'),pic:val('loc-pic')};try{applyLedgerAction(appState,'SAVE_LOCATIONS',p,'preview-'+Date.now(),todayID());}catch(err){return showToast(err.message,'error');}if(await mutate('SAVE_LOCATIONS',p))closeLocations();}
     const BASE_CATEGORIES=['Iuran Rutin','Dana Perusahaan','Konsumsi Rapat','Perlengkapan ATK','Dana Sosial','Operasional Lainnya'];
@@ -2945,7 +3012,7 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
       renderTeamList();
       renderOpnameLogs();
       initOpnameDefaults();
-      lucide.createIcons();
+      queueIcons();
     }
 
     function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -2967,13 +3034,36 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
     function setSavingUI(active,message){const layer=document.getElementById('saving-overlay');if(active){if(layer.classList.contains('hidden')){savingFocus=document.activeElement;savingInert=Array.from(document.body.children).filter(el=>el!==layer&&el.id!=='toast-container'&&el.tagName!=='SCRIPT'&&el.tagName!=='DATALIST').map(el=>[el,el.inert]);savingInert.forEach(([el])=>el.inert=true);layer.classList.remove('hidden');layer.classList.add('flex');layer.focus();}document.getElementById('saving-message').textContent=message||'Sedang mengirim perubahan ke database. Jangan tutup halaman.';}else{layer.classList.add('hidden');layer.classList.remove('flex');savingInert.forEach(([el,prior])=>el.inert=prior);savingInert=[];if(savingFocus&&savingFocus.isConnected)savingFocus.focus();savingFocus=null;}}
     window.addEventListener('beforeunload',e=>{if(busy&& !document.getElementById('saving-overlay').classList.contains('hidden')){e.preventDefault();e.returnValue='';}});
     function pinSummary(action,p){const labels={ADD_TRANSACTION:p.type==='Masuk'?'Uang masuk':'Pengeluaran',SAVE_POCKET:'Perubahan kantong',DELETE_POCKET:'Hapus kantong',UPDATE_DUES:'Perubahan anggota / iuran',SAVE_MIGRATION:'Migrasi saldo / iuran',SAVE_OPNAME:'Simpan cash opname',SAVE_LOCATIONS:'Ubah nama lokasi dana',CHANGE_PIN:'Ganti PIN bendahara'};const lines=[labels[action]||action];if(p.amount!==undefined)lines.push('Rp '+Number(p.amount).toLocaleString('id-ID'));if(p.description)lines.push(p.description);if(action==='ADD_TRANSACTION'){lines.push('Tanggal: '+formatDateID(p.date));lines.push('Kategori: '+p.category);if(p.duesMember)lines.push('Iuran: '+p.duesMember+' • '+MONTHS_FULL[p.duesMonth]+' 2026');}if(p.method)lines.push(locationLabel(p.method));if(action==='SAVE_LOCATIONS')lines.push(p.cash+' / '+p.bank);if(p.pocketId){const k=appState.pockets.find(x=>x.id===p.pocketId);lines.push((action==='ADD_TRANSACTION'?(p.type==='Keluar'?'Sumber alokasi: ':'Tujuan alokasi: '):'Kantong: ')+(k?k.name:'Umum / Operasional'));if(action==='ADD_TRANSACTION'&&p.type==='Keluar'&&k){const used=Math.min(k.current,p.amount);lines.push('Alokasi terpakai: '+formatRupiah(used));if(p.amount>used)lines.push('Dari kas umum: '+formatRupiah(p.amount-used));}}if(p.name)lines.push(p.name);if(p.pic)lines.push('PIC: '+p.pic);if(action==='UPDATE_DUES'&&p.mode==='setMonthReconcile'){lines.push('Iuran: '+formatRupiah(p.previous)+' → '+formatRupiah(p.amount));lines.push('Perubahan kas: '+formatRupiah(p.correction==='cash'?p.amount-p.previous:0));lines.push(p.reason);}if(action==='SAVE_MIGRATION')lines.push(p.applyBalance?(p.applyDues?'Saldo dan iuran':'Saldo saja'):'Iuran saja — kas tidak berubah');return lines.join('\n');}
-    function askTreasurerPIN(action,payload){return new Promise(resolve=>{const dialog=document.getElementById('pin-dialog'),form=document.getElementById('pin-form'),input=document.getElementById('pin-input'),newPin=document.getElementById('pin-new'),confirmPin=document.getElementById('pin-confirm'),message=document.getElementById('pin-message'),changing=action==='CHANGE_PIN';form.reset();message.textContent='';document.getElementById('pin-summary').textContent=pinSummary(action,payload);document.getElementById('pin-new-fields').classList.toggle('hidden',!changing);newPin.required=confirmPin.required=changing;newPin.disabled=confirmPin.disabled=!changing;let result=null;const syncDots=()=>{input.value=input.value.replace(/[^0-9]/g,'').slice(0,6);document.querySelectorAll('#pin-dots span').forEach((d,i)=>d.classList.toggle('filled',i<input.value.length));document.getElementById('pin-count').textContent=input.value.length+' / 6 digit';};input.oninput=syncDots;syncDots();const keypad=document.getElementById('pin-keypad');keypad.replaceChildren();for(const n of ['1','2','3','4','5','6','7','8','9','Clear','0','⌫']){const b=document.createElement('button');b.type='button';b.className='pin-key bg-slate-50 hover:bg-blue-50 rounded-xl font-bold';b.textContent=n;b.onclick=()=>{input.value=n==='Clear'?'':n==='⌫'?input.value.slice(0,-1):(input.value+n).slice(0,6);syncDots();};keypad.append(b);}form.onsubmit=e=>{e.preventDefault();if(!/^\d{6}$/.test(input.value)){message.textContent='Masukkan 6 digit PIN.';return;}if(changing&&(!/^\d{6}$/.test(newPin.value)||newPin.value!==confirmPin.value)){message.textContent='PIN baru harus 6 digit dan kedua isian sama.';return;}result={pin:input.value,...(changing?{newPin:newPin.value}:{})};dialog.close();};document.getElementById('pin-cancel').onclick=()=>dialog.close();dialog.onclose=()=>{form.reset();input.value=newPin.value=confirmPin.value='';syncDots();input.oninput=null;form.onsubmit=null;dialog.onclose=null;resolve(result);};dialog.showModal();input.focus();});}
+    function askTreasurerPIN(action,payload){return new Promise(resolve=>{const dialog=document.getElementById('pin-dialog'),form=document.getElementById('pin-form'),input=document.getElementById('pin-input'),newPin=document.getElementById('pin-new'),confirmPin=document.getElementById('pin-confirm'),message=document.getElementById('pin-message'),changing=action==='CHANGE_PIN';form.reset();message.textContent='';document.getElementById('pin-summary').textContent=pinSummary(action,payload);document.getElementById('pin-new-fields').classList.toggle('hidden',!changing);newPin.required=confirmPin.required=changing;newPin.disabled=confirmPin.disabled=!changing;let result=null;const syncDots=()=>{input.value=input.value.replace(/[^0-9]/g,'').slice(0,6);document.querySelectorAll('#pin-dots span').forEach((d,i)=>d.classList.toggle('filled',i<input.value.length));document.getElementById('pin-count').textContent=input.value.length+' / 6 digit';};input.oninput=syncDots;syncDots();const keypad=document.getElementById('pin-keypad');keypad.replaceChildren();for(const n of ['1','2','3','4','5','6','7','8','9','Clear','0','⌫']){const b=document.createElement('button');b.type='button';b.className='pin-key bg-slate-50 hover:bg-blue-50 rounded-xl font-bold';b.textContent=n;b.setAttribute('aria-label',n==='Clear'?'Hapus semua digit':n==='⌫'?'Hapus digit terakhir':'Digit '+n);b.onclick=()=>{input.value=n==='Clear'?'':n==='⌫'?input.value.slice(0,-1):(input.value+n).slice(0,6);syncDots();};keypad.append(b);}form.onsubmit=e=>{e.preventDefault();if(!/^\d{6}$/.test(input.value)){message.textContent='Masukkan 6 digit PIN.';return;}if(changing&&(!/^\d{6}$/.test(newPin.value)||newPin.value!==confirmPin.value)){message.textContent='PIN baru harus 6 digit dan kedua isian sama.';return;}result={pin:input.value,...(changing?{newPin:newPin.value}:{})};dialog.close();};document.getElementById('pin-cancel').onclick=()=>dialog.close();dialog.onclose=()=>{form.reset();input.value=newPin.value=confirmPin.value='';syncDots();input.oninput=null;form.onsubmit=null;dialog.onclose=null;resolve(result);};dialog.showModal();input.focus();});}
     async function changeTreasurerPIN(){await mutate('CHANGE_PIN',{});}
     async function mutate(action,payload,file){if(busy||!onlineReady||!REMOTE||!pinReady){showToast('Perubahan diblokir. Koneksi dan PIN backend harus siap.','error');return false;}busy=true;let sent=false,auth=null;const id=globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
       try{auth=await askTreasurerPIN(action,payload);if(!auth)return false;statusText('Menyimpan…');setSavingUI(true,file?'Menyiapkan lampiran bukti…':'Memproses perubahan…');await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));if(file)payload.receipt=await readReceipt(file);if(action==='CHANGE_PIN')payload.newPin=auth.newPin;
         setSavingUI(true,'Mengirim data dan menunggu konfirmasi Google Sheets…');sent=true;const r=await apiCall(action,payload,id,auth.pin);if(r.security?.protocol!==PIN_PROTOCOL)throw new Error('Backend tidak mendukung otorisasi PIN.');appState=r.state;revisionToken=r.revision;pinReady=r.security.configured===true&&r.security.locations===true&&r.security.duesReconciliation===true;refreshAllUI();statusText('Online • Google Sheets • tersimpan • PIN Protected');showToast(action==='CHANGE_PIN'?'PIN berhasil diganti.':'Data berhasil disimpan.');return true;
       }catch(e){if(sent&&!['ERROR','PIN_REQUIRED','PIN_INVALID','PIN_LOCKED','PIN_NOT_CONFIGURED'].includes(e.code)){onlineReady=false;statusText('Status belum terkonfirmasi / data berubah • muat ulang sebelum mengulangi.');}else{if(e.code==='PIN_NOT_CONFIGURED'){pinReady=false;document.getElementById('pin-change-btn').classList.add('hidden');}statusText('Online • perubahan ditolak');}showToast(e.message,'error');return false;}finally{if(auth){auth.pin='';auth.newPin='';}delete payload.newPin;busy=false;setSavingUI(false);}}
+    function setupAccessibleModals(){
+      const modals=[...document.querySelectorAll('[id$="-modal"]')].filter(m=>m.id!=='transaction-modal');
+      let active=null;const returnFocus=new Map();
+      const visible=m=>!m.classList.contains('hidden');
+      const controls=m=>[...m.querySelectorAll('button,input,select,textarea,a[href],summary,[tabindex]')].filter(x=>!x.disabled&&x.tabIndex>=0&&x.getClientRects().length&&!x.closest('[inert]'));
+      const sync=()=>{const next=modals.filter(visible).at(-1)||null;if(next===active)return;
+        const old=active;active=next;
+        if(next){if(!returnFocus.has(next))returnFocus.set(next,document.activeElement);if(!next.contains(document.activeElement)&&!document.querySelector('dialog[open]')&&!busy)(controls(next)[0]||next).focus({preventScroll:true});}
+        if(old&&!next){const prior=returnFocus.get(old);if(!busy&&!document.querySelector('dialog[open]')&&prior?.isConnected&&prior.getClientRects().length&&!prior.closest('[inert]'))prior.focus({preventScroll:true});}
+        if(old&&!visible(old))returnFocus.delete(old);
+      };
+      for(const modal of modals){modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.tabIndex=-1;
+        const heading=modal.querySelector('h2,h3');if(heading){if(!heading.id)heading.id=modal.id+'-title';modal.setAttribute('aria-labelledby',heading.id);}
+        const close=modal.querySelector('button[onclick^="close"]');if(close&&!close.getAttribute('aria-label'))close.setAttribute('aria-label','Tutup dialog');
+        new MutationObserver(sync).observe(modal,{attributes:true,attributeFilter:['class']});}
+      document.addEventListener('keydown',e=>{if(!active||!visible(active)||busy||document.querySelector('dialog[open]')||e.defaultPrevented)return;
+        if(e.key==='Escape'){e.preventDefault();active.querySelector('button[onclick^="close"]')?.click();return;}
+        if(e.key!=='Tab')return;const items=controls(active);if(!items.length){e.preventDefault();active.focus();return;}
+        const first=items[0],last=items.at(-1);if(!active.contains(document.activeElement)||(!e.shiftKey&&document.activeElement===last)||(e.shiftKey&&document.activeElement===first)){e.preventDefault();(e.shiftKey?last:first).focus();}
+      });
+    }
     window.addEventListener('DOMContentLoaded', () => {
+      setupAccessibleModals();
+      for(const id of ['desk-nav-home','mob-nav-home'])document.getElementById(id)?.setAttribute('aria-current','page');
       const settings=document.getElementById('settings-menu');document.addEventListener('click',e=>{if(settings.open&&!settings.contains(e.target))settings.open=false;});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&settings.open){settings.open=false;settings.querySelector('summary').focus();}});
       refreshAllUI();
       if(REMOTE){document.getElementById('reset-demo-btn').classList.add('hidden');document.getElementById('api-refresh').classList.remove('hidden');loadRemote();}

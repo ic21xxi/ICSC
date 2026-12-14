@@ -60,6 +60,15 @@
     .pb-safe {
       padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
     }
+    /* Responsive header: brand/actions in row one, navigation in row two. */
+    .icsc-header-layout{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;padding-top:10px;padding-bottom:10px;min-height:64px}
+    .icsc-brand{min-width:0}.icsc-brand>div:nth-child(2){min-width:0}.icsc-brand>div:nth-child(2)>div{flex-wrap:wrap;gap:4px 8px}.icsc-brand>div:nth-child(2)>div>span:first-child{white-space:nowrap}.icsc-brand p{white-space:normal;line-height:1.35}
+    .icsc-header-actions{grid-column:2;grid-row:1;justify-content:flex-end}.icsc-header-actions button{white-space:nowrap;flex-shrink:0}
+    @media(min-width:768px){.icsc-desktop-nav{grid-column:1/-1;grid-row:2;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}.icsc-desktop-nav button{justify-content:center;white-space:nowrap;min-width:0}.icsc-brand p{white-space:nowrap}}
+    @media(max-width:639px){.icsc-brand>div:nth-child(2)>div>span:nth-child(2){display:none}.icsc-brand>div:nth-child(2)>div>span:first-child{font-size:13px}.icsc-header-layout{gap:6px;padding-left:10px;padding-right:10px}.icsc-header-actions{gap:5px}.icsc-header-actions button{padding-left:9px;padding-right:9px}.icsc-brand{gap:6px}.icsc-brand>div:first-child{width:34px;height:34px}}
+    .icsc-spinner{width:38px;height:38px;border:4px solid #D1FAE5;border-top-color:#047857;border-radius:50%;animation:icsc-spin .8s linear infinite}@keyframes icsc-spin{to{transform:rotate(360deg)}}
+    @media(prefers-reduced-motion:reduce){.icsc-spinner{animation-duration:2s}}
+    #team-modal .team-row{overflow-wrap:anywhere}
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-lime-200 selection:text-emerald-950">
@@ -71,10 +80,10 @@
   <!-- TOP HEADER BAR (DESKTOP & MOBILE)                         -->
   <!-- ========================================================= -->
   <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-stone-200/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 icsc-header-layout">
       <!-- Brand Identity -->
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-2xl bg-emerald-800 text-lime-200 flex items-center justify-center font-extrabold text-sm tracking-tight shadow-xs">
+      <div class="flex items-center gap-3 icsc-brand">
+        <div class="w-10 h-10 shrink-0 rounded-2xl bg-emerald-800 text-lime-200 flex items-center justify-center font-extrabold text-sm tracking-tight shadow-xs">
           ICSC
         </div>
         <div>
@@ -90,7 +99,7 @@
       </div>
 
       <!-- Desktop Navigation Tabs with Distinct Color-Coded Module Icons -->
-      <nav class="hidden md:flex items-center gap-1.5 bg-stone-100 p-1 rounded-2xl border border-stone-200/80">
+      <nav class="hidden md:flex icsc-desktop-nav items-center gap-1.5 bg-stone-100 p-1 rounded-2xl border border-stone-200/80">
         <button id="desk-nav-home" onclick="switchTab('home')" class="desk-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white transition cursor-pointer">
           <span class="w-5 h-5 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
             <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
@@ -119,7 +128,7 @@
       </nav>
 
       <!-- Top Right Actions -->
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 icsc-header-actions">
         <button onclick="openMigrationModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-slate-700 text-xs font-bold transition cursor-pointer" title="Setup Saldo Awal & Centang Iuran Lalu">
           <i data-lucide="database-backup" class="w-3.5 h-3.5 text-emerald-700"></i>
           <span>Migrasi Awal</span>
@@ -181,6 +190,7 @@
             </div>
           </div>
 
+          <p id="allocation-warning" class="hidden mt-3 text-xs font-bold text-amber-100" role="status"></p>
           <!-- Native M-Banking Quick Action Dock -->
           <div class="grid grid-cols-4 gap-2 mt-5">
             <button onclick="openTransactionModal('Masuk')" class="flex flex-col items-center gap-1.5 py-2 rounded-2xl bg-white/10 hover:bg-white/20 transition cursor-pointer">
@@ -307,7 +317,7 @@
               <button id="filter-type-Keluar" onclick="setTypeFilter('Keluar')" class="type-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-stone-100 text-slate-600 hover:bg-stone-200/70 transition cursor-pointer shrink-0">Pengeluaran</button>
             </div>
 
-            <div class="flex items-center gap-2">
+            <div class="grid grid-cols-2 gap-2 w-full sm:w-auto sm:grid-cols-[180px_208px]">
               <select id="filter-category" data-searchable="true" data-search-placeholder="Cari kategori..." onchange="renderTransactions()" class="px-3 py-1.5 rounded-xl border border-stone-200 bg-stone-50 text-xs font-semibold text-slate-700 focus:outline-none focus:border-emerald-600">
                 <option value="ALL">Semua Kategori</option>
                 <option value="Iuran Rutin">Iuran Rutin</option>
@@ -319,7 +329,7 @@
                 <option value="Operasional Lainnya">Operasional Lainnya</option>
                 <option value="Alokasi Kantong">Alokasi Kantong</option>
               </select>
-              <div class="relative flex-1 sm:w-52">
+              <div class="relative min-w-0 w-full">
                 <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
                 <input type="text" id="filter-search" oninput="renderTransactions()" placeholder="Cari PIC / ket..." class="w-full pl-8 pr-3 py-1.5 rounded-xl border border-stone-200 bg-stone-50 text-xs font-medium text-slate-800 focus:outline-none focus:border-emerald-600" />
               </div>
@@ -366,7 +376,7 @@
         <div>
           <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Goal-Based Pockets</span>
           <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">Kantong Tabungan &amp; Tujuan Tim ICSC</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Pisahkan anggaran outing, pensiun bos, atau dana sosial tanpa tercampur kas harian.</p>
+          <p class="text-xs text-slate-500 mt-0.5">Kantong adalah alokasi tujuan, bukan rekening terpisah. Seluruh uang tetap satu kas.</p>
         </div>
         <button onclick="openCreateKantongModal()" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold shadow-xs transition cursor-pointer shrink-0">
           <i data-lucide="plus-circle" class="w-4 h-4 text-lime-200"></i>
@@ -417,9 +427,9 @@
               <i data-lucide="check-square" class="w-3.5 h-3.5 text-emerald-700"></i>
               <span>Centang Massal / Migrasi</span>
             </button>
-            <button onclick="openAddMemberModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-slate-800 text-xs font-bold transition cursor-pointer">
+            <button onclick="openTeamModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-slate-800 text-xs font-bold transition cursor-pointer">
               <i data-lucide="user-plus" class="w-3.5 h-3.5 text-emerald-700"></i>
-              <span>+ Anggota</span>
+              <span>Kelola Tim</span>
             </button>
             <button onclick="openBlastWAModal()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1fb858] text-white text-xs font-extrabold shadow-xs transition cursor-pointer">
               <i data-lucide="message-circle" class="w-4 h-4"></i>
@@ -663,7 +673,7 @@
         <!-- Kantong & Kategori -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="trx-pocket" class="block text-xs font-bold text-slate-700 mb-1">Sumber / Tujuan Kantong</label>
+            <label for="trx-pocket" class="block text-xs font-bold text-slate-700 mb-1">Keperluan / Alokasi Kantong</label>
             <select id="trx-pocket" data-searchable="true" data-search-placeholder="Cari kantong..." class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:border-emerald-600"></select>
           </div>
           <div>
@@ -975,34 +985,6 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- MODAL 7: ADD TEAM MEMBER MODAL                            -->
-  <!-- ========================================================= -->
-  <div id="add-member-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/60 backdrop-blur-xs">
-    <div class="bg-white rounded-t-3xl sm:rounded-3xl border border-stone-200 shadow-2xl w-full max-w-sm overflow-hidden animate-pop-up">
-      <div class="px-5 py-4 border-b border-stone-100 flex items-center justify-between">
-        <div>
-          <h3 class="text-base font-extrabold text-slate-900">Tambah Anggota Tim ICSC</h3>
-          <p class="text-xs text-slate-500">Otomatis muncul di Matriks Iuran &amp; Form Kas</p>
-        </div>
-        <button onclick="closeAddMemberModal()" class="p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-stone-100 cursor-pointer">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <form onsubmit="submitAddMember(event)" class="p-5 space-y-4">
-        <div>
-          <label for="new-member-name" class="block text-xs font-bold text-slate-700 mb-1.5">Nama Lengkap Anggota <span class="text-rose-500">*</span></label>
-          <input type="text" id="new-member-name" placeholder="Contoh: Raka Pratama" required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-sm font-semibold text-slate-900 focus:outline-none focus:border-emerald-600" />
-        </div>
-        <label class="block text-xs font-bold text-slate-700">PIC / Pelapor *<input id="new-member-pic" required list="icsc-members-datalist" class="mt-1 w-full px-3 py-2 rounded-xl border border-stone-200" placeholder="Nama pelapor" /></label>
-        <div class="flex gap-2.5 pt-1">
-          <button type="button" onclick="closeAddMemberModal()" class="flex-1 py-2.5 rounded-2xl border border-stone-200 text-xs font-bold text-slate-600 cursor-pointer">Batal</button>
-          <button type="submit" class="flex-1 py-2.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold cursor-pointer">Simpan Anggota</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
   <!-- MODAL 8: OPENING BALANCE & HISTORICAL DUES MIGRATION      -->
   <!-- ========================================================= -->
   <div id="migration-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/60 backdrop-blur-xs">
@@ -1019,6 +1001,7 @@
 
       <div class="p-5 space-y-5 overflow-y-auto">
         <label class="block text-xs font-bold text-slate-700">PIC / Pelapor *<input id="migration-pic" list="icsc-members-datalist" class="mt-1 w-full px-3 py-2 rounded-xl border border-stone-200" placeholder="Nama pelapor" /></label>
+        <div class="flex flex-wrap gap-2 items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 p-3"><p class="text-xs text-emerald-900">Belum ada daftar anggota? Kelola Tim dahulu, lalu migrasi iuran.</p><button type="button" onclick="openTeamFromMigration()" class="text-xs font-bold text-emerald-800 underline">Kelola Tim</button></div>
         <!-- Step 1: Set Opening Balance & Multi-Pocket Allocation -->
         <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-3.5">
           <div class="flex items-center justify-between">
@@ -1101,8 +1084,26 @@
     </div>
   </div>
 
+  <div id="team-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/60">
+    <div class="bg-white rounded-t-3xl sm:rounded-3xl border border-stone-200 shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="p-4 border-b border-stone-200 flex justify-between items-center"><div><h3 class="font-extrabold text-slate-900">Kelola Tim ICSC</h3><p class="text-xs text-slate-500">Anggota baru, tarif iuran dan status keanggotaan • histori tetap tersimpan</p></div><button type="button" onclick="closeTeamModal()" class="p-2" aria-label="Tutup"><i data-lucide="x"></i></button></div>
+      <div class="p-4 space-y-4 overflow-y-auto">
+        <div class="grid grid-cols-2 gap-2"><div class="rounded-xl bg-emerald-50 p-3"><p class="text-xs text-emerald-800">Aktif</p><strong id="team-active-count" class="text-lg text-emerald-900">0</strong></div><div class="rounded-xl bg-stone-100 p-3"><p class="text-xs text-slate-600">Nonaktif</p><strong id="team-inactive-count" class="text-lg">0</strong></div></div>
+        <label class="block text-xs font-bold">PIC / Pelapor *<input id="team-pic" list="icsc-members-datalist" class="mt-1 w-full px-3 py-2 rounded-xl border border-stone-200" placeholder="Nama pelapor" /></label>
+        <label class="block text-xs font-bold">Bulan efektif (matriks 2026)<select id="team-effective" data-searchable="true" class="mt-1 w-full px-3 py-2 rounded-xl border border-stone-200 bg-white text-xs font-bold"></select></label>
+        <p class="text-xs text-slate-500">Anggota keluar tidak ditagih sejak bulan efektif; pembayaran sebelumnya tetap ada. Pilih Januari untuk anggota lama saat migrasi awal. Pilih Setelah 2026 untuk perubahan yang tidak memengaruhi matriks 2026.</p>
+        <div class="border rounded-2xl border-stone-200 p-3 space-y-2"><h4 class="text-sm font-extrabold">Tambah anggota / impor daftar</h4><p class="text-xs text-slate-500">Satu nama per baris. Opsional: nama;nominal iuran. Contoh: Budi;50000. Nama tanpa tarif menggunakan tarif default di bawah.</p><label class="block text-xs font-bold">Tarif default (Rp)<input id="team-default-rate" inputmode="numeric" oninput="handleCurrencyInput(this)" class="mt-1 w-full px-3 py-2 border border-stone-200 rounded-xl" /></label><textarea id="team-bulk" rows="4" class="w-full border border-stone-200 rounded-xl p-3 text-sm" placeholder="Budi;50000&#10;Siti;75000&#10;Andi"></textarea><button onclick="saveTeamBulk()" class="w-full rounded-xl bg-emerald-700 text-white p-2.5 text-xs font-bold">Simpan Anggota</button></div>
+        <div><h4 class="text-sm font-extrabold mb-2">Daftar anggota</h4><input id="team-search" oninput="renderTeamList()" class="w-full border border-stone-200 rounded-xl p-2.5 text-sm mb-2" placeholder="Cari nama anggota..." /><div id="team-list" class="space-y-2"></div></div>
+        <button onclick="openMigrationFromTeam()" class="w-full p-3 rounded-xl border border-emerald-200 text-emerald-800 text-xs font-bold">Lanjut ke Migrasi Awal</button>
+      </div>
+    </div>
+  </div>
+  <div id="saving-overlay" class="hidden fixed inset-0 z-[100] items-center justify-center bg-slate-900/50 p-4" role="dialog" aria-modal="true" aria-labelledby="saving-title" tabindex="-1">
+    <div class="w-full max-w-xs rounded-3xl bg-white p-6 shadow-xl text-center space-y-3"><div class="icsc-spinner mx-auto" aria-hidden="true"></div><h3 id="saving-title" class="font-extrabold text-slate-900">Menyimpan data</h3><p id="saving-message" class="text-xs text-slate-600" role="status" aria-live="polite">Sedang mengirim perubahan ke database. Jangan tutup halaman.</p></div>
+  </div>
+
   <!-- TOAST CONTAINER -->
-  <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toast-container" class="fixed top-20 right-4 z-[110] flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- ========================================================= -->
   <!-- JAVASCRIPT APPLICATION STATE & LOGIC                      -->
@@ -1285,6 +1286,9 @@
 
 // Shared financial rules: identical in browser and Apps Script.
 function emptyLedger(){return {transactions:[],pockets:[],teamDues:[],opnameLogs:[]};}
+function validEligibility(v){return typeof v==='string'&&/^[YN]{12}$/.test(v)?v:'YYYYYYYYYYYY';}
+function memberEligible(m,month){return validEligibility(m.eligibleMonths)[month]==='Y';}
+function memberActive(m){return m.memberStatus!=='Inactive';}
 function requireRule(ok,msg){if(!ok) throw new Error(msg);}
 function money(v,positive=false){requireRule(Number.isSafeInteger(v)&&v>= (positive?1:0)&&v<=1000000000000,'Nominal rupiah tidak valid.');return v;}
 function textValue(v,label,max=300){requireRule(typeof v==='string'&&v.trim().length>0&&v.trim().length<=max,label+' wajib diisi / terlalu panjang.');return v.trim();}
@@ -1292,13 +1296,13 @@ function safeId(v){requireRule(typeof v==='string'&&/^[A-Za-z0-9_-]{1,100}$/.tes
 function validDate(v){requireRule(typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v,'Tanggal tidak valid.');return v;}
 function ledgerTotals(s){let tunai=0,rekening=0;for(const t of s.transactions){if(t.category==='Alokasi Kantong')continue;const a=t.type==='Masuk'?t.amount:-t.amount;if(t.method==='Tunai')tunai+=a;else rekening+=a;}const totalSaldo=tunai+rekening,totalKantong=s.pockets.reduce((a,p)=>a+p.current,0);return {tunai,rekening,totalSaldo,totalKantong,kasUtama:totalSaldo-totalKantong};}
 function applyLedgerAction(source,action,p,id,today){
- const s=JSON.parse(JSON.stringify(source));safeId(id);validDate(today);p=p||{};
+ const s=JSON.parse(JSON.stringify(source));s.teamDues.forEach(m=>{m.memberStatus=memberActive(m)?'Active':'Inactive';m.eligibleMonths=validEligibility(m.eligibleMonths);});safeId(id);validDate(today);p=p||{};
  const pic=textValue(p.pic,'PIC / Pelapor',100);
  const pocket=k=>{const a=s.pockets.find(x=>x.id===k);requireRule(a,'Kantong tidak ditemukan.');return a;};
  const member=n=>{const a=s.teamDues.find(x=>x.name===n);requireRule(a,'Anggota tidak ditemukan.');return a;};
  const add=(t,suffix='')=>{const tid='TRX-'+id+suffix;requireRule(!s.transactions.some(x=>x.id===tid),'ID transaksi sudah ada.');s.transactions.unshift({id:tid,date:today,type:'Masuk',pocketId:'main',pocketName:'Kas Utama',category:'Alokasi Kantong',description:'',method:'Transfer',pic,amount:0,receiptFile:'',receiptUrl:'',merchant:'ICSC',duesMember:'',duesMonth:-1,...t});};
  const allocation=(a,delta,suffix='')=>{if(delta)add({type:delta>0?'Masuk':'Keluar',pocketId:a.id,pocketName:a.name,description:delta>0?'Alokasi ke '+a.name:'Pengembalian dari '+a.name,amount:Math.abs(delta)},suffix);};
- const balanceCheck=()=>{const b=ledgerTotals(s);requireRule(b.tunai>=0&&b.rekening>=0,'Saldo metode pembayaran tidak mencukupi.');requireRule(b.kasUtama>=0,'Kas Utama tidak mencukupi.');requireRule(s.pockets.every(x=>x.current>=0),'Saldo kantong tidak mencukupi.');};
+ const balanceCheck=()=>{const b=ledgerTotals(s);requireRule(b.tunai>=0&&b.rekening>=0,'Saldo metode pembayaran tidak mencukupi.');requireRule(s.pockets.every(x=>x.current>=0),'Saldo kantong tidak mencukupi.');};
  const monthIndex=v=>{requireRule(Number.isInteger(v)&&v>=0&&v<12,'Bulan iuran tidak valid.');return v;};
  switch(action){
  case 'ADD_TRANSACTION': {
@@ -1306,16 +1310,22 @@ function applyLedgerAction(source,action,p,id,today){
   requireRule(['Masuk','Keluar'].includes(type)&&['Tunai','Transfer'].includes(method),'Jenis / metode transaksi tidak valid.');
   const category=textValue(p.category,'Kategori',80);requireRule(['Iuran Rutin','Dana Perusahaan','Konsumsi Rapat','Perlengkapan ATK','Dana Sosial','Operasional Lainnya'].includes(category),'Kategori tidak valid.');
   const description=textValue(p.description,'Keterangan',500);let pocketName='Kas Utama';
-  if(p.pocketId!=='main'){const a=pocket(p.pocketId);pocketName=a.name;a.current+=type==='Masuk'?amount:-amount;}
+  if(p.pocketId!=='main'){const a=pocket(p.pocketId);pocketName=a.name;a.current=type==='Masuk'?a.current+amount:Math.max(0,a.current-amount);}
   let duesMember='',duesMonth=-1;if(p.duesMember){requireRule(type==='Masuk'&&category==='Iuran Rutin','Iuran harus pemasukan.');const m=member(p.duesMember);duesMonth=monthIndex(p.duesMonth);duesMember=m.name;m.status[duesMonth]=money(m.status[duesMonth]+amount);m.lastPic=pic;}
   add({date,type,pocketId:p.pocketId,pocketName,category,description,method,amount,receiptFile:p.receiptFile||'',receiptUrl:p.receiptUrl||'',merchant:type==='Masuk'?'PENERIMAAN KAS ICSC':'PENGELUARAN KAS ICSC',duesMember,duesMonth});balanceCheck();break;}
  case 'SAVE_POCKET': {
+  const prior=ledgerTotals(s);
   if(p.mode==='create'){const a={id:'pkt-'+id,name:textValue(p.name,'Nama kantong',100),emoji:p.emoji,target:money(p.target,true),current:money(p.initial)};requireRule(['🏖️','🎁','🛡️','🍽️','💻','🎯'].includes(a.emoji),'Ikon tidak valid.');requireRule(!s.pockets.some(x=>x.name.toLowerCase()===a.name.toLowerCase()),'Nama kantong sudah digunakan.');s.pockets.push(a);allocation(a,a.current);}
   else {const a=pocket(p.pocketId),amount=money(p.amount,true);requireRule(['add','withdraw'].includes(p.mode),'Mode kantong tidak valid.');const delta=p.mode==='add'?amount:-amount;a.current+=delta;allocation(a,delta);}
-  balanceCheck();break;}
+  const next=ledgerTotals(s);requireRule(next.totalKantong<=prior.totalKantong||next.kasUtama>=0,'Alokasi baru melebihi kas tersedia.');balanceCheck();break;}
  case 'DELETE_POCKET':{const a=pocket(p.pocketId);allocation(a,-a.current);s.pockets=s.pockets.filter(x=>x.id!==a.id);break;}
  case 'UPDATE_DUES':{
-  if(p.mode==='addMember'){const name=textValue(p.name,'Nama anggota',100);requireRule(!s.teamDues.some(x=>x.name.toLowerCase()===name.toLowerCase()),'Nama anggota sudah ada.');s.teamDues.push({name,rate:money(p.rate,true),status:Array(12).fill(0),lastPic:pic});}
+  const startMonth=v=>{requireRule(Number.isInteger(v)&&v>=0&&v<=12,'Bulan efektif tidak valid.');return v;};
+  const createMember=d=>{const name=textValue(d.name,'Nama anggota',100);requireRule(!s.teamDues.some(x=>x.name.toLowerCase()===name.toLowerCase()),'Nama anggota sudah ada: '+name);const start=startMonth(d.startMonth===undefined?0:d.startMonth);s.teamDues.push({name,rate:money(d.rate,true),status:Array(12).fill(0),lastPic:pic,memberStatus:'Active',eligibleMonths:'N'.repeat(start)+'Y'.repeat(12-start)});};
+  if(p.mode==='addMember')createMember(p);
+  else if(p.mode==='bulkAdd'){requireRule(Array.isArray(p.members)&&p.members.length>0&&p.members.length<=200,'Maksimal 200 anggota per impor.');p.members.forEach(createMember);}
+  else if(p.mode==='setMemberStatus'){const m=member(p.name),start=startMonth(p.effectiveMonth);requireRule(['Active','Inactive'].includes(p.memberStatus),'Status anggota tidak valid.');requireRule(m.memberStatus!==p.memberStatus,'Status anggota sudah sama.');m.memberStatus=p.memberStatus;m.eligibleMonths=validEligibility(m.eligibleMonths).slice(0,start)+(memberActive(m)?'Y':'N').repeat(12-start);m.lastPic=pic;}
+  else if(p.mode==='setRate'){const m=member(p.name);m.rate=money(p.rate,true);m.lastPic=pic;}
   else {requireRule(p.mode==='setMonth','Mode iuran tidak valid.');const m=member(p.name);m.status[monthIndex(p.month)]=money(p.amount);m.lastPic=pic;}break;}
  case 'SAVE_MIGRATION':{
   requireRule(Array.isArray(p.dues)&&p.dues.length===s.teamDues.length,'Daftar anggota berubah.');const seen=new Set();for(const d of p.dues){const m=member(d.name);requireRule(!seen.has(d.name)&&Array.isArray(d.status)&&d.status.length===12,'Matriks iuran tidak valid.');seen.add(d.name);m.rate=money(d.rate,true);m.status=d.status.map(x=>money(x));m.lastPic=pic;}
@@ -1334,6 +1344,7 @@ function applyLedgerAction(source,action,p,id,today){
           if (parsed.teamDues) {
             parsed.teamDues.forEach(m => {
               m.status = m.status.map(v => Number(v) || 0);
+              m.memberStatus=memberActive(m)?'Active':'Inactive';m.eligibleMonths=validEligibility(m.eligibleMonths);
               m.rate = Number(m.rate) || [...m.status].reverse().find(v => v > 0) || DEFAULT_DUES_FEE;
             });
           }
@@ -1343,7 +1354,7 @@ function applyLedgerAction(source,action,p,id,today){
         console.warn('Failed to parse localStorage state', e);
       }
       const demo = JSON.parse(JSON.stringify(DEFAULT_STATE));
-      demo.teamDues.forEach(m=>m.rate=[...m.status].reverse().find(v=>v>0)||DEFAULT_DUES_FEE);
+      demo.teamDues.forEach(m=>{m.rate=[...m.status].reverse().find(v=>v>0)||DEFAULT_DUES_FEE;m.memberStatus='Active';m.eligibleMonths='YYYYYYYYYYYY';});
       return demo;
     }
 
@@ -1461,6 +1472,7 @@ function applyLedgerAction(source,action,p,id,today){
       document.getElementById('hero-total-saldo').textContent = mask(stats.totalSaldo);
       document.getElementById('hero-kas-utama').textContent = mask(stats.kasUtama);
       document.getElementById('hero-total-kantong').textContent = mask(stats.totalKantong);
+      const warning=document.getElementById('allocation-warning');warning.classList.toggle('hidden',stats.kasUtama>=0);warning.textContent=stats.kasUtama<0?(hideBalance?'Alokasi melebihi saldo kas.':'Alokasi melebihi kas sebesar '+formatRupiah(-stats.kasUtama)+'.')+' Pengeluaran tetap mengikuti saldo fisik.':'';
 
       document.getElementById('kpi-kas-masuk').textContent = formatRupiah(stats.masukBulanIni);
       document.getElementById('kpi-kas-keluar').textContent = formatRupiah(stats.keluarBulanIni);
@@ -1831,19 +1843,19 @@ function applyLedgerAction(source,action,p,id,today){
       if (duesMemberSelect) {
         duesMemberSelect.innerHTML = `<option value="NONE">Non-Iuran / Dana Eksternal</option>`;
         appState.teamDues.forEach((m, idx) => {
-          duesMemberSelect.innerHTML += `<option value="${idx}">${escapeHTML(m.name)}</option>`;
+          duesMemberSelect.innerHTML += `<option value="${idx}">${escapeHTML(m.name)}${memberActive(m)?'':' (Nonaktif / histori)'}</option>`;
         });
       }
 
       if (datalist) {
         datalist.innerHTML = appState.teamDues
-          .map(m => `<option value="${escapeHTML(m.name)}"></option>`)
+          .filter(memberActive).map(m => `<option value="${escapeHTML(m.name)}"></option>`)
           .join('');
       }
 
 
 
-      if(opnamePic){const old=opnamePic.value;opnamePic.replaceChildren(new Option('PIC lainnya / isi nama','OTHER'));appState.teamDues.forEach((m,i)=>opnamePic.add(new Option(m.name,String(i))));opnamePic.value=Array.from(opnamePic.options).some(o=>o.value===old)?old:'OTHER';updateOpnamePic();}
+      if(opnamePic){const old=opnamePic.value;opnamePic.replaceChildren(new Option('PIC lainnya / isi nama','OTHER'));appState.teamDues.forEach((m,i)=>{if(memberActive(m))opnamePic.add(new Option(m.name,String(i)));});opnamePic.value=Array.from(opnamePic.options).some(o=>o.value===old)?old:'OTHER';updateOpnamePic();}
       refreshAllSearchableSelects();
     }
     function updateOpnamePic(){const sel=document.getElementById('opname-pic'),input=document.getElementById('opname-pic-manual'),manual=sel.value==='OTHER';input.classList.toggle('hidden',!manual);input.required=manual;if(!manual)input.value=sel.options[sel.selectedIndex]?.text||'';}
@@ -1852,7 +1864,7 @@ function applyLedgerAction(source,action,p,id,today){
       syncMemberDropdowns();
 
       const pocketSelect = document.getElementById('trx-pocket');
-      pocketSelect.innerHTML = `<option value="main">💳 Kas Utama (Operasional)</option>`;
+      pocketSelect.innerHTML = `<option value="main">💳 Umum / Operasional</option>`;
       appState.pockets.forEach(p => {
         pocketSelect.innerHTML += `<option value="${escapeHTML(p.id)}">${escapeHTML(p.emoji)} ${escapeHTML(p.name)}</option>`;
       });
@@ -1961,24 +1973,15 @@ function applyLedgerAction(source,action,p,id,today){
     // =========================================================
     // ADD NEW TEAM MEMBER MODAL HANDLERS
     // =========================================================
-    function openAddMemberModal() {
-      document.getElementById("new-member-pic").value="";
-      document.getElementById('new-member-name').value = '';
-      const modal = document.getElementById('add-member-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      lucide.createIcons();
-    }
-
-    function closeAddMemberModal() {
-      const modal = document.getElementById('add-member-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    async function submitAddMember(e) {
-      e.preventDefault(); if(await mutate('UPDATE_DUES',{mode:'addMember',name:val('new-member-name'),rate:DEFAULT_DUES_FEE,pic:val('new-member-pic')})) closeAddMemberModal();
-    }
+    function defaultEffectiveMonth(){return todayID().slice(0,4)==='2026'?Number(todayID().slice(5,7))-1:12;}
+    function openTeamModal(){if(busy||!onlineReady)return showToast('Data belum siap.','error');const sel=document.getElementById('team-effective');sel.replaceChildren(...MONTHS_FULL.map((m,i)=>new Option(m+' 2026',String(i))),new Option('Setelah 2026','12'));sel.value=String(defaultEffectiveMonth());document.getElementById('team-default-rate').value=String(DEFAULT_DUES_FEE);document.getElementById('team-pic').value='';document.getElementById('team-bulk').value='';document.getElementById('team-search').value='';const modal=document.getElementById('team-modal');modal.classList.remove('hidden');modal.classList.add('flex');renderTeamList();refreshAllSearchableSelects();lucide.createIcons();}
+    function closeTeamModal(){if(busy)return;const modal=document.getElementById('team-modal');modal.classList.add('hidden');modal.classList.remove('flex');}
+    function openTeamFromMigration(){if(!confirm('Tutup draft migrasi yang belum disimpan dan kelola daftar anggota?'))return;closeMigrationModal();openTeamModal();}
+    function openMigrationFromTeam(){closeTeamModal();openMigrationModal();}
+    function renderTeamList(){const q=val('team-search').toLowerCase(),list=document.getElementById('team-list');document.getElementById('team-active-count').textContent=appState.teamDues.filter(memberActive).length;document.getElementById('team-inactive-count').textContent=appState.teamDues.filter(m=>!memberActive(m)).length;list.replaceChildren();appState.teamDues.forEach((m,i)=>{if(!m.name.toLowerCase().includes(q))return;const active=memberActive(m),r=document.createElement('div');r.className='team-row flex flex-wrap justify-between gap-2 items-center border border-stone-200 rounded-xl p-3';r.innerHTML=`<div class="min-w-0 flex-1"><p class="font-bold text-sm">${escapeHTML(m.name)}</p><p class="text-xs text-slate-600">${formatRupiah(m.rate)} / bulan · ${active?'Aktif':'Nonaktif'}</p></div><div class="flex gap-1 flex-wrap"><button onclick="editTeamRate(${i})" class="border border-stone-200 rounded-lg p-2 text-xs font-bold">Ubah tarif</button><button onclick="changeTeamStatus(${i})" class="rounded-lg p-2 text-xs font-bold ${active?'bg-rose-50 text-rose-700':'bg-emerald-50 text-emerald-700'}">${active?'Nonaktifkan':'Aktifkan'}</button></div>`;list.append(r);});if(!list.children.length)list.textContent='Belum ada anggota yang cocok.';}
+    async function saveTeamBulk(){if(busy)return;try{const startMonth=Number(val('team-effective')),rate=amt('team-default-rate');const members=val('team-bulk').split(/\r?\n/).filter(x=>x.trim()).map(line=>{const parts=line.split(';');requireRule(parts.length<=2,'Format harus nama;nominal.');const name=textValue(parts[0],'Nama anggota',100);const raw=parts[1]?.trim();requireRule(!raw||/^\d[\d.]*$/.test(raw),'Tarif tidak valid: '+name);return {name,rate:raw?parseRupiahInput(raw):rate,startMonth};});if(await mutate('UPDATE_DUES',{mode:'bulkAdd',members,pic:val('team-pic')})){document.getElementById('team-bulk').value='';renderTeamList();}}catch(e){showToast(e.message,'error');}}
+    async function changeTeamStatus(i){if(busy)return;const m=appState.teamDues[i];if(!m)return;const memberStatus=memberActive(m)?'Inactive':'Active',effectiveMonth=Number(val('team-effective'));if(!confirm((memberStatus==='Inactive'?'Nonaktifkan ':'Aktifkan ')+m.name+' mulai '+(effectiveMonth===12?'setelah 2026':MONTHS_FULL[effectiveMonth]+' 2026')+'? Histori pembayaran tetap disimpan.'))return;await mutate('UPDATE_DUES',{mode:'setMemberStatus',name:m.name,memberStatus,effectiveMonth,pic:val('team-pic')});}
+    async function editTeamRate(i){if(busy)return;const m=appState.teamDues[i];if(!m)return;const raw=prompt('Tarif baru '+m.name+' (Rp). Setoran lama tidak berubah.',String(m.rate));if(raw===null)return;if(!/^\d[\d.]*$/.test(raw.trim()))return showToast('Tarif tidak valid.','error');await mutate('UPDATE_DUES',{mode:'setRate',name:m.name,rate:parseRupiahInput(raw),pic:val('team-pic')});}
 
     // =========================================================
     // HISTORICAL MIGRATION & BULK CHECK MODAL
@@ -1997,6 +2000,7 @@ function applyLedgerAction(source,action,p,id,today){
         const lastNonZero = [...m.status].reverse().find(v => v > 0);
         return {
           name: m.name,
+          eligibleMonths: validEligibility(m.eligibleMonths),
           rate: m.rate || lastNonZero || DEFAULT_DUES_FEE,
           status: [...m.status]
         };
@@ -2059,7 +2063,7 @@ function applyLedgerAction(source,action,p,id,today){
 
       if (sisaKasUtama < 0) {
         previewEl.className = 'text-[11px] font-extrabold text-rose-600 tabular-nums';
-        previewEl.textContent = `Melebihi Total Kas (${formatRupiah(sisaKasUtama)})`;
+        previewEl.textContent = `Peringatan: alokasi melebihi kas (${formatRupiah(sisaKasUtama)})`;
       } else {
         previewEl.className = 'text-[11px] font-extrabold text-emerald-700 tabular-nums';
         previewEl.textContent = `Sisa Kas Utama (Operasional): ${formatRupiah(sisaKasUtama)}`;
@@ -2073,7 +2077,7 @@ function applyLedgerAction(source,action,p,id,today){
         const formattedRate = (m.rate || DEFAULT_DUES_FEE).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
         const tr = document.createElement('tr');
         let html = `
-          <td class="py-2 px-3 sticky left-0 bg-white z-10 font-bold text-slate-800 border-r border-stone-200 whitespace-nowrap">${escapeHTML(m.name)}</td>
+          <td class="py-2 px-3 sticky left-0 bg-white z-10 font-bold text-slate-800 border-r border-stone-200 whitespace-nowrap">${escapeHTML(m.name)}${memberActive(appState.teamDues[mIdx])?'':' (Nonaktif)'}</td>
           <td class="py-1.5 px-2 bg-emerald-50/30 border-r border-stone-200">
             <input
               type="text"
@@ -2122,11 +2126,8 @@ function applyLedgerAction(source,action,p,id,today){
     }
 
     function bulkToggleMonthColumn(colIdx) {
-      const allPaid = migrationDraftDues.every(m => m.status[colIdx] > 0);
-      migrationDraftDues.forEach(m => {
-        const memberRate = m.rate || DEFAULT_DUES_FEE;
-        m.status[colIdx] = allPaid ? 0 : memberRate;
-      });
+      const eligible=migrationDraftDues.filter(m=>memberEligible(m,colIdx));const allPaid=eligible.length>0&&eligible.every(m=>m.status[colIdx]>0);
+      eligible.forEach(m=>{if(allPaid)m.status[colIdx]=0;else if(!m.status[colIdx])m.status[colIdx]=m.rate||DEFAULT_DUES_FEE;});
       renderMigrationTable();
     }
 
@@ -2150,34 +2151,34 @@ function applyLedgerAction(source,action,p,id,today){
 
       appState.teamDues.forEach((member, mIdx) => {
         let memberPaidTotal = 0;
-        if (!member.status[11] || member.status[11] <= 0) decUnpaidCount++;
+        if (memberEligible(member,11) && !(member.status[11]>0)) decUnpaidCount++;
 
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-stone-50/80 transition';
 
         let cellsHtml = `
           <td class="py-3 px-4 sticky left-0 bg-white z-10 font-bold text-slate-900 border-r border-stone-200 whitespace-nowrap">
-            ${escapeHTML(member.name)}
+            ${escapeHTML(member.name)}<div class="text-[10px] font-medium ${memberActive(member)?'text-emerald-700':'text-slate-500'}">${memberActive(member)?'Aktif':'Nonaktif'} · ${formatRupiah(member.rate)}/bln</div>
           </td>
         `;
 
         member.status.forEach((paidAmt, monthIdx) => {
-          totalSlots++;
+          const eligible=memberEligible(member,monthIdx);if(eligible)totalSlots++;
           const isPaid = paidAmt > 0;
           if (isPaid) {
-            paidSlots++;
+            if(eligible)paidSlots++;
             memberPaidTotal += paidAmt;
             totalCollectedRupiah += paidAmt;
           }
 
           const pillClass = isPaid
             ? 'bg-emerald-100 text-emerald-900 border-emerald-200 hover:bg-emerald-200/80'
-            : 'bg-rose-50 text-rose-600 border-rose-200 hover:bg-rose-100';
+            : eligible?'bg-rose-50 text-rose-600 border-rose-200 hover:bg-rose-100':'bg-stone-100 text-slate-500 border-stone-200';
 
           cellsHtml += `
             <td class="py-2.5 px-1.5 text-center ${monthIdx === 11 ? 'bg-emerald-50/40' : ''}">
-              <button onclick="toggleDuesStatus(${mIdx}, ${monthIdx})" title="${isPaid ? formatRupiah(paidAmt) : 'Belum Bayar'}" class="w-full py-1 px-2 rounded-lg text-[11px] font-bold border transition cursor-pointer tabular-nums ${pillClass}">
-                ${isPaid ? formatShortK(paidAmt) : 'Belum'}
+              <button onclick="toggleDuesStatus(${mIdx}, ${monthIdx})" title="${isPaid ? formatRupiah(paidAmt) : eligible?'Belum Bayar':'Tidak wajib bulan ini'}" class="w-full py-1 px-2 rounded-lg text-[11px] font-bold border transition cursor-pointer tabular-nums ${pillClass}">
+                ${isPaid ? formatShortK(paidAmt) : eligible?'Belum':'—'}
               </button>
             </td>
           `;
@@ -2235,7 +2236,7 @@ function applyLedgerAction(source,action,p,id,today){
       const unpaidMembers = [];
       const paidMembers = [];
 
-      appState.teamDues.forEach(m => {
+      appState.teamDues.filter(m=>memberEligible(m,monthIdx)).forEach(m => {
         if ((m.status[monthIdx] || 0) > 0) {
           paidMembers.push(`${m.name} (${formatShortK(m.status[monthIdx])})`);
         } else {
@@ -2272,7 +2273,7 @@ ${pocketLines}
 
 ━━━━━━━━━━━━━━━━━━━━
 🔔 *REMINDER IURAN ${monthName.toUpperCase()} 2026*
-Status: *${paidMembers.length}/${appState.teamDues.length} Anggota Lunas*
+Status: *${paidMembers.length}/${paidMembers.length+unpaidMembers.length} Anggota Terbayar*
 
 *Daftar Belum Bayar (${unpaidMembers.length} orang):*
 ${unpaidSection}
@@ -2602,14 +2603,14 @@ Mohon transfer ke *BCA Kas ICSC* atau setor tunai ke bendahara ya tim, lalu lang
       wsKantong['!cols'] = [{ wch: 28 }, { wch: 20 }, { wch: 20 }, { wch: 15 }];
       XLSX.utils.book_append_sheet(wb, wsKantong, 'Kantong Goals');
 
-      const iuranHeaders = ['Nama Anggota', ...MONTHS_SHORT, 'Total Setor (Rp)'];
+      const iuranHeaders = ['Nama Anggota','Status','Tarif (Rp)', ...MONTHS_SHORT, 'Total Setor (Rp)'];
       const iuranRows = [iuranHeaders];
       appState.teamDues.forEach(m => {
         const totalMember = m.status.reduce((acc, v) => acc + (Number(v) || 0), 0);
-        iuranRows.push([m.name, ...m.status.map(v => Number(v) || 0), totalMember]);
+        iuranRows.push([m.name,memberActive(m)?'Aktif':'Nonaktif',m.rate,...m.status.map(v => Number(v) || 0), totalMember]);
       });
       const wsIuran = XLSX.utils.aoa_to_sheet(iuranRows);
-      wsIuran['!cols'] = [{ wch: 22 }, ...MONTHS_SHORT.map(() => ({ wch: 10 })), { wch: 18 }];
+      wsIuran['!cols'] = [{ wch: 22 },{wch:12},{wch:16}, ...MONTHS_SHORT.map(() => ({ wch: 10 })), { wch: 18 }];
       XLSX.utils.book_append_sheet(wb, wsIuran, 'Iuran Anggota 2026');
 
       const opRows=[['ID','Tanggal','Saldo Sistem','Tunai Fisik','BCA','Selisih','PIC','Catatan'],...appState.opnameLogs.map(o=>[o.id,o.date,o.systemBalance,o.physicalCash,o.bankBalance,o.diff,o.pic,o.note])];
@@ -2693,7 +2694,7 @@ Mohon transfer ke *BCA Kas ICSC* atau setor tunai ke bendahara ya tim, lalu lang
       });
 
       doc.addPage('a4','landscape'); doc.text('Matriks Iuran 2026 (Rp)',14,16);
-      doc.autoTable({startY:20,head:[['Anggota',...MONTHS_SHORT,'Total']],body:appState.teamDues.map(m=>[m.name,...m.status.map(String),String(m.status.reduce((a,b)=>a+b,0))]),styles:{fontSize:7},headStyles:{fillColor:[4,120,87]}});
+      doc.autoTable({startY:20,head:[['Anggota','Status','Tarif',...MONTHS_SHORT,'Total']],body:appState.teamDues.map(m=>[m.name,memberActive(m)?'Aktif':'Nonaktif',String(m.rate),...m.status.map(String),String(m.status.reduce((a,b)=>a+b,0))]),styles:{fontSize:7},headStyles:{fillColor:[4,120,87]}});
       doc.addPage('a4','landscape'); doc.text('Riwayat Cash Opname',14,16);
       doc.autoTable({startY:20,head:[['Tanggal','Saldo Sistem','Tunai','BCA','Selisih','PIC','Catatan']],body:appState.opnameLogs.map(o=>[o.date,o.systemBalance,o.physicalCash,o.bankBalance,o.diff,o.pic,o.note]),styles:{fontSize:8},headStyles:{fillColor:[4,120,87]}});
       doc.save('ICSC_Pocket_Laporan_Kas_2026.pdf');
@@ -2726,6 +2727,7 @@ Mohon transfer ke *BCA Kas ICSC* atau setor tunai ke bendahara ya tim, lalu lang
       renderKantong();
       renderTransactions();
       renderDuesMatrix();
+      renderTeamList();
       renderOpnameLogs();
       initOpnameDefaults();
       lucide.createIcons();
@@ -2746,12 +2748,16 @@ Mohon transfer ke *BCA Kas ICSC* atau setor tunai ke bendahara ya tim, lalu lang
     }
     async function loadRemote(){if(!REMOTE||busy)return;busy=true;onlineReady=false;statusText('Menghubungkan ke Google Sheets…');try{const r=await apiCall('GET_ALL_STATE');appState=r.state;revisionToken=r.revision;onlineReady=true;document.querySelectorAll('[id$="-modal"]').forEach(m=>{m.classList.add('hidden');m.classList.remove('flex');});refreshAllUI();statusText('Online • Google Sheets • '+new Date().toLocaleTimeString('id-ID'));}catch(e){statusText('Koneksi gagal • perubahan diblokir. Muat ulang data.');showToast(e.message,'error');}finally{busy=false;}}
     function readReceipt(file){return new Promise((resolve,reject)=>{if(file.size>5*1024*1024||!['image/jpeg','image/png','image/webp','image/gif','application/pdf'].includes(file.type))return reject(new Error('Lampiran JPG/PNG/WEBP/GIF/PDF maksimal 5 MB.'));const reader=new FileReader();reader.onerror=()=>reject(new Error('File gagal dibaca.'));reader.onload=()=>resolve({name:file.name,mime:file.type,base64:String(reader.result).split(',')[1]});reader.readAsDataURL(file);});}
-    async function mutate(action,payload,file){if(busy||!onlineReady){showToast('Data belum siap atau sedang menyimpan.','error');return false;}busy=true;let sent=false;const id=globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);statusText('Menyimpan…');
-      try{if(file){const r=await readReceipt(file);if(REMOTE)payload.receipt=r;else{payload.receiptFile=r.name;payload.receiptUrl='data:'+r.mime+';base64,'+r.base64;}}
+    let savingInert=[],savingFocus=null;
+    function setSavingUI(active,message){const layer=document.getElementById('saving-overlay');if(active){if(layer.classList.contains('hidden')){savingFocus=document.activeElement;savingInert=Array.from(document.body.children).filter(el=>el!==layer&&el.id!=='toast-container'&&el.tagName!=='SCRIPT'&&el.tagName!=='DATALIST').map(el=>[el,el.inert]);savingInert.forEach(([el])=>el.inert=true);layer.classList.remove('hidden');layer.classList.add('flex');layer.focus();}document.getElementById('saving-message').textContent=message||'Sedang mengirim perubahan ke database. Jangan tutup halaman.';}else{layer.classList.add('hidden');layer.classList.remove('flex');savingInert.forEach(([el,prior])=>el.inert=prior);savingInert=[];if(savingFocus&&savingFocus.isConnected)savingFocus.focus();savingFocus=null;}}
+    window.addEventListener('beforeunload',e=>{if(busy&& !document.getElementById('saving-overlay').classList.contains('hidden')){e.preventDefault();e.returnValue='';}});
+    async function mutate(action,payload,file){if(busy||!onlineReady){showToast('Data belum siap atau sedang menyimpan.','error');return false;}busy=true;let sent=false;const id=globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);statusText('Menyimpan…');setSavingUI(true,file?'Menyiapkan lampiran bukti…':'Memproses perubahan…');
+      try{await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));if(file){const r=await readReceipt(file);if(REMOTE)payload.receipt=r;else{payload.receiptFile=r.name;payload.receiptUrl='data:'+r.mime+';base64,'+r.base64;}}
+        setSavingUI(true,REMOTE?'Mengirim data dan menunggu konfirmasi Google Sheets…':'Menyimpan data di browser…');
         if(REMOTE){sent=true;const r=await apiCall(action,payload,id);appState=r.state;revisionToken=r.revision;}
         else{const next=applyLedgerAction(appState,action,payload,id,todayID());saveState(next);appState=next;}
         refreshAllUI();statusText(REMOTE?'Online • Google Sheets • tersimpan':'Mode lokal • data tersimpan di browser');showToast('Data berhasil disimpan.');return true;
-      }catch(e){if(REMOTE&&sent&&e.code!=='ERROR'){onlineReady=false;statusText('Status belum terkonfirmasi / data berubah • muat ulang sebelum mengulangi.');}else statusText(REMOTE?'Online • penyimpanan ditolak':'Mode lokal • penyimpanan gagal');showToast(e.message,'error');return false;}finally{busy=false;}}
+      }catch(e){if(REMOTE&&sent&&e.code!=='ERROR'){onlineReady=false;statusText('Status belum terkonfirmasi / data berubah • muat ulang sebelum mengulangi.');}else statusText(REMOTE?'Online • penyimpanan ditolak':'Mode lokal • penyimpanan gagal');showToast(e.message,'error');return false;}finally{busy=false;setSavingUI(false);}}
     window.addEventListener('DOMContentLoaded', () => {
       refreshAllUI();
       if(REMOTE){document.getElementById('reset-demo-btn').classList.add('hidden');document.getElementById('api-refresh').classList.remove('hidden');loadRemote();}

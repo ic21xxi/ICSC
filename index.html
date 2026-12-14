@@ -2,8 +2,16 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ICSC Pocket V1.2.0 — Kas & Kantong Digital Tim ICSC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ICSC Pocket</title>
+  <meta name="theme-color" content="#005CA9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="ICSC Pocket">
+  <meta name="application-name" content="ICSC Pocket">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Plus Jakarta Sans -->
@@ -73,6 +81,8 @@
     .pin-entry{position:relative;height:54px;display:flex;align-items:center;justify-content:center;border-radius:14px}.pin-entry:focus-within{outline:2px solid #93c5fd;outline-offset:2px}.pin-native{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:1;cursor:text}.pin-dots{display:flex;gap:15px;pointer-events:none}.pin-dots span{width:15px;height:15px;border:2px solid #005CA9;border-radius:50%;background:white}.pin-dots .filled{background:#005CA9}.pin-key{min-height:54px;font-size:22px;color:#12365b;transition:background .15s,transform .15s}.pin-key:active{transform:scale(.94);background:#dbeafe}.pin-key:nth-child(10){font-size:13px}.pin-key:focus-visible{outline:2px solid #005CA9}.hero-bank-card button{min-height:62px}.hero-bank-card button:active{transform:scale(.97)}
     @media(max-width:767px){body{background:#f3f7fc}.icsc-header-layout{gap:8px}.icsc-header-actions button{min-height:40px}.icsc-header-actions button:last-child{display:none}.icsc-brand>div:nth-child(2)>div>span:first-child{font-size:15px}.icsc-brand p{display:none!important}nav.md\:hidden{padding:8px 8px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -6px 25px #12365b12;border-top:1px solid #e4edf7}.mob-nav-btn{min-height:52px;border-radius:14px}.mob-nav-btn>span:first-child:not(#unpaid-dot-badge){width:34px;height:34px}.mob-nav-btn i{width:20px;height:20px}.mob-nav-btn[aria-current="page"]{background:#eaf4ff}.mob-nav-btn:active{background:#eaf4ff}.hero-bank-card{border-radius:22px}.hero-bank-card button{background:rgba(255,255,255,.13);border-radius:15px}.hero-bank-card button>div{width:40px;height:40px}.hero-bank-card button>span{font-size:10px}#pin-dialog{width:min(100vw,440px);max-height:94dvh;margin:auto auto 0;border-radius:26px 26px 0 0;border:0}#pin-form{padding:18px 20px calc(20px + env(safe-area-inset-bottom))}#pin-keypad{gap:8px}.pin-key{min-height:55px}#api-status{overflow-wrap:anywhere}.pb-safe{padding-bottom:calc(6rem + env(safe-area-inset-bottom))}}
     @media(max-width:360px){.pin-dots{gap:11px}.icsc-header-actions button{padding-inline:7px}.hero-bank-card button>span{font-size:9px}.pin-key{min-height:46px}}
+
+    .pwa-tools{max-width:72rem;box-sizing:border-box;width:100%;margin:10px auto 0;padding:0 16px;display:flex;justify-content:flex-end;gap:8px;align-items:center}.pwa-install{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid #bfdcf6;border-radius:12px;background:white;color:#005ca9;font-family:inherit;font-size:12px;font-weight:700;line-height:1.3;cursor:pointer;min-height:40px}.pwa-install[hidden],.pwa-tools[hidden]{display:none!important}.pwa-install:active{background:#e0f2fe}.pwa-install:focus-visible{outline:2px solid #005ca9;outline-offset:2px}#pwa-dialog{box-sizing:border-box;max-width:min(92vw,420px);width:100%;margin:auto;padding:0;border:1px solid #dbeafe;border-radius:20px;background:white;color:#12365b;box-shadow:0 14px 50px #00376d33}#pwa-dialog::backdrop{background:#0f172a99}#pwa-dialog header{background:#005ca9;color:white;padding:15px 20px;font-weight:800}#pwa-dialog .pwa-content{padding:20px;font-size:14px;line-height:1.65}#pwa-dialog button{width:100%;border:0;border-radius:12px;background:#005ca9;color:white;padding:12px;margin-top:15px;font-weight:700;cursor:pointer}#pwa-dialog ol{list-style:decimal;padding-left:20px}#pwa-dialog p{margin:8px 0}#pwa-dialog img{border-radius:16px;margin:0 auto 10px;display:block}@media(display-mode:standalone){.pwa-tools{display:none!important}}
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-sky-200 selection:text-blue-950">
@@ -87,9 +97,7 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 icsc-header-layout">
       <!-- Brand Identity -->
       <div class="flex items-center gap-3 icsc-brand">
-        <div class="w-10 h-10 shrink-0 rounded-2xl bg-blue-800 text-sky-200 flex items-center justify-center font-extrabold text-sm tracking-tight shadow-xs">
-          ICSC
-        </div>
+        <div class="w-10 h-10 shrink-0 rounded-2xl overflow-hidden bg-blue-800"><img src="./icon-192.png" alt="" width="40" height="40" style="width:100%;height:100%;object-fit:cover"></div>
         <div>
           <div class="flex items-center gap-2">
             <span class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight">ICSC Pocket</span>
@@ -153,6 +161,8 @@
   <!-- MAIN CONTENT AREA                                         -->
   <!-- ========================================================= -->
   <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-3 flex items-center justify-between gap-2"><span id="api-status" role="status" class="text-xs font-semibold text-blue-800">Memuat...</span><div class="flex flex-wrap justify-end items-center gap-3"><button id="locations-btn" type="button" onclick="openLocations()" class="text-xs font-bold text-blue-700 underline">Lokasi Dana</button><button id="pin-change-btn" type="button" onclick="changeTreasurerPIN()" class="hidden text-xs font-bold text-blue-700 underline">Ganti PIN</button><button id="api-refresh" onclick="loadRemote()" class="hidden text-xs font-bold text-blue-700 underline">Muat ulang data</button></div></div>
+  <div id="pwa-tools" class="pwa-tools" hidden><button type="button" id="pwa-install" class="pwa-install"><span aria-hidden="true">↓</span> Instal Aplikasi</button></div>
+  <dialog id="pwa-dialog" aria-labelledby="pwa-dialog-title"><header id="pwa-dialog-title">Instal ICSC Pocket</header><div class="pwa-content"><img src="./icon-192.png" alt="" width="68" height="68"><p id="pwa-help"></p><ol id="pwa-steps"></ol><p>Data kas dan PIN tetap menggunakan server yang sama. Internet diperlukan.</p><button id="pwa-close" type="button">Tutup</button></div></dialog>
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 pb-safe">
 
     <!-- ======================================================= -->
@@ -2350,7 +2360,7 @@ Status: *${paidMembers.length}/${paidMembers.length+unpaidMembers.length} Anggot
 *Daftar Belum Bayar (${unpaidMembers.length} orang):*
 ${unpaidSection}
 
-Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai arahan bendahara. Kirim bukti transfer atau konfirmasi pembayaran kepada bendahara. Seluruh pencatatan pemasukan dan pengeluaran dilakukan oleh bendahara melalui *ICSC Pocket*. Jika ada pembayaran yang belum tercatat, silakan hubungi bendahara. 🙏\n\nPantau saldo dan status iuran: https://ic21xxi.github.io/ICSC/`;
+Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai arahan bendahara. Kirim bukti transfer atau konfirmasi pembayaran kepada bendahara. Seluruh pencatatan pemasukan dan pengeluaran dilakukan oleh bendahara melalui *ICSC Pocket*. Jika ada pembayaran yang belum tercatat, silakan hubungi bendahara. 🙏\n\n📱 Pantau saldo kas, riwayat transaksi, kantong dan status iuran anggota melalui *ICSC Pocket*:\nhttps://icsc-pocket.vercel.app/`;
 
       document.getElementById('blast-wa-textarea').value = message;
     }
@@ -2823,7 +2833,7 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
     async function apiCall(action,payload,id,pin){
       if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(API_URL.trim()))throw new Error('API_URL harus URL Web App /exec.');
       const isGet=action==='GET_ALL_STATE'; const abort=new AbortController();const timeout=setTimeout(()=>abort.abort(),60000);
-      try{const response=await fetch(API_URL.trim()+(isGet?'?action=GET_ALL_STATE&_='+Date.now():''),{method:isGet?'GET':'POST',redirect:'follow',credentials:'omit',signal:abort.signal,...(isGet?{}:{headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,payload,requestId:id,revision:revisionToken,authProtocol:PIN_PROTOCOL,pin})})});
+      try{const response=await fetch(API_URL.trim()+(isGet?'?action=GET_ALL_STATE&_='+Date.now():''),{method:isGet?'GET':'POST',redirect:'follow',credentials:'omit',cache:'no-store',signal:abort.signal,...(isGet?{}:{headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,payload,requestId:id,revision:revisionToken,authProtocol:PIN_PROTOCOL,pin})})});
       if(!response.ok)throw new Error('HTTP '+response.status);const result=await response.json();if(!result.ok){const e=new Error(result.error||'API gagal');e.code=result.code;throw e;}return result;
       }finally{clearTimeout(timeout);}
     }
@@ -2845,5 +2855,30 @@ Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai ara
       else {document.getElementById('reset-demo-btn').classList.add('hidden');statusText('Mode lokal • hanya baca • PIN memerlukan backend');}
     });
   </script>
+<script>
+  // PWA is progressive enhancement; no changes to existing ledger / PIN flow.
+  (() => {
+    let deferred = null;
+    const tools = document.getElementById('pwa-tools'), btn = document.getElementById('pwa-install'), dialog = document.getElementById('pwa-dialog');
+    const installed = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+    const sync = () => { tools.hidden = installed(); };
+    sync();
+    window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); deferred = event; sync(); });
+    window.addEventListener('appinstalled', () => { deferred = null; tools.hidden = true; if(dialog.open) dialog.close(); });
+    const mode = window.matchMedia('(display-mode: standalone)'); if(mode.addEventListener) mode.addEventListener('change',sync);
+    function help(){
+      const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+      document.getElementById('pwa-help').textContent = ios ? 'Buka halaman ini langsung melalui Safari.' : 'Jika pilihan instal belum muncul, buka halaman ini langsung di Chrome atau Edge (bukan browser dalam WhatsApp).';
+      const steps = ios ? ['Tekan tombol Bagikan (Share).','Pilih Add to Home Screen.','Aktifkan Open as Web App jika tersedia, lalu tekan Add.'] : ['Buka menu browser (⋮).','Pilih Install app / Instal aplikasi, atau Add to Home Screen → Install.','Jika hanya ada shortcut, pastikan versi terbaru sudah terdeploy dan buka ulang halaman.'];
+      document.getElementById('pwa-steps').replaceChildren(...steps.map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));
+      if(!dialog.open) dialog.showModal();
+    }
+    btn.addEventListener('click', async () => { if(installed()) return sync(); if(!deferred) return help(); const event=deferred; deferred=null; try { await event.prompt(); await event.userChoice; } catch(e){ help(); } });
+    document.getElementById('pwa-close').addEventListener('click',()=>dialog.close());
+    if('serviceWorker' in navigator && window.isSecureContext && /^https?:$/.test(location.protocol)) {
+      window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('PWA service worker belum aktif',e)));
+    }
+  })();
+</script>
 </body>
 </html>

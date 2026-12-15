@@ -57,8 +57,8 @@
     #team-modal .team-row{overflow-wrap:anywhere}
   
     .pin-entry{position:relative;height:54px;display:flex;align-items:center;justify-content:center;border-radius:14px}.pin-entry:focus-within{outline:2px solid #93c5fd;outline-offset:2px}.pin-native{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:1;cursor:text}.pin-dots{display:flex;gap:15px;pointer-events:none}.pin-dots span{width:15px;height:15px;border:2px solid #005CA9;border-radius:50%;background:white}.pin-dots .filled{background:#005CA9}.pin-key{min-height:54px;font-size:22px;color:#12365b;transition:background .15s,transform .15s}.pin-key:active{transform:scale(.94);background:#dbeafe}.pin-key:nth-child(10){font-size:13px}.pin-key:focus-visible{outline:2px solid #005CA9}.hero-bank-card button{min-height:62px}.hero-bank-card button:active{transform:scale(.97)}
-    @media(max-width:767px){body{background:#f3f7fc}.icsc-header-layout{gap:8px}.icsc-header-actions button{min-height:40px}.icsc-header-actions button:last-child{display:none}.icsc-brand>div:nth-child(2)>div>span:first-child{font-size:15px}.icsc-brand p{display:none!important}nav.md\:hidden{padding:8px 8px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -6px 25px #12365b12;border-top:1px solid #e4edf7}.mob-nav-btn{min-height:52px;border-radius:14px}.mob-nav-btn>span:first-child:not(#unpaid-dot-badge){width:34px;height:34px}.mob-nav-btn i{width:20px;height:20px}.mob-nav-btn[aria-current="page"]{background:#eaf4ff}.mob-nav-btn:active{background:#eaf4ff}.hero-bank-card{border-radius:22px}.hero-bank-card button{background:rgba(255,255,255,.13);border-radius:15px}.hero-bank-card button>div{width:40px;height:40px}.hero-bank-card button>span{font-size:10px}#pin-dialog{width:min(100vw,440px);max-height:94dvh;margin:auto auto 0;border-radius:26px 26px 0 0;border:0}#pin-form{padding:18px 20px calc(20px + env(safe-area-inset-bottom))}#pin-keypad{gap:8px}.pin-key{min-height:55px}#api-status{overflow-wrap:anywhere}.pb-safe{padding-bottom:calc(6rem + env(safe-area-inset-bottom))}}
-    @media(max-width:360px){.pin-dots{gap:11px}.icsc-header-actions button{padding-inline:7px}.hero-bank-card button>span{font-size:9px}.pin-key{min-height:46px}}
+    @media(max-width:767px){body{background:#f3f7fc}.icsc-header-layout{gap:8px}.icsc-header-actions button{min-height:40px}.icsc-header-actions button:last-child{display:none}.icsc-brand>div:nth-child(2)>div>span:first-child{font-size:15px}.icsc-brand p{display:none!important}nav.md\:hidden{padding:8px 8px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -6px 25px #12365b12;border-top:1px solid #e4edf7}.mob-nav-btn{min-height:52px;border-radius:14px}.mob-nav-btn>span:first-child:not(#unpaid-dot-badge){width:34px;height:34px}.mob-nav-btn i{width:20px;height:20px}.mob-nav-btn[aria-current="page"]{background:#eaf4ff}.mob-nav-btn:active{background:#eaf4ff}.hero-bank-card{border-radius:22px}.hero-bank-card button{background:rgba(255,255,255,.13);border-radius:15px}#pin-dialog{width:min(100vw,440px);max-height:94dvh;margin:auto auto 0;border-radius:26px 26px 0 0;border:0}#pin-form{padding:18px 20px calc(20px + env(safe-area-inset-bottom))}#pin-keypad{gap:8px}.pin-key{min-height:55px}#api-status{overflow-wrap:anywhere}.pb-safe{padding-bottom:calc(6rem + env(safe-area-inset-bottom))}}
+    @media(max-width:360px){.pin-dots{gap:11px}.icsc-header-actions button{padding-inline:7px}.pin-key{min-height:46px}}
 
     .pwa-tools{max-width:72rem;box-sizing:border-box;width:100%;margin:10px auto 0;padding:0 16px;display:flex;justify-content:flex-end;gap:8px;align-items:center}.pwa-install{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid #bfdcf6;border-radius:12px;background:white;color:#005ca9;font-family:inherit;font-size:12px;font-weight:700;line-height:1.3;cursor:pointer;min-height:40px}.pwa-install[hidden],.pwa-tools[hidden]{display:none!important}.pwa-install:active{background:#e0f2fe}.pwa-install:focus-visible{outline:2px solid #005ca9;outline-offset:2px}#pwa-dialog{box-sizing:border-box;max-width:min(92vw,420px);width:100%;margin:auto;padding:0;border:1px solid #dbeafe;border-radius:20px;background:white;color:#12365b;box-shadow:0 14px 50px #00376d33}#pwa-dialog::backdrop{background:#0f172a99}#pwa-dialog header{background:#005ca9;color:white;padding:15px 20px;font-weight:800}#pwa-dialog .pwa-content{padding:20px;font-size:14px;line-height:1.65}#pwa-dialog button{width:100%;border:0;border-radius:12px;background:#005ca9;color:white;padding:12px;margin-top:15px;font-weight:700;cursor:pointer}#pwa-dialog ol{list-style:decimal;padding-left:20px}#pwa-dialog p{margin:8px 0}#pwa-dialog img{border-radius:16px;margin:0 auto 10px;display:block}@media(display-mode:standalone){.pwa-tools{display:none!important}}
 
@@ -352,6 +352,17 @@ html[data-launch="splash"]{background:#002d62}html[data-launch="splash"] body{ba
 .fund-transfer-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fund-transfer-summary>div{padding:12px;border:1px solid #b9cadb;border-radius:12px;background:#edf4fb;min-width:0}.fund-transfer-summary small,.fund-transfer-summary strong{display:block;overflow-wrap:anywhere;line-height:1.5}.fund-transfer-summary small{color:#53677b;font-size:12px}.fund-transfer-summary strong{color:#002d62;font-size:16px}.fund-transfer-preview{white-space:pre-line;overflow-wrap:anywhere;background:#e6f2ff;border:1px solid #b9d8f5;border-radius:12px;padding:12px;color:#002d62;font-size:13px;line-height:1.6}
 .mp-head>div,.mp-actions>button,.mp-total>div,.mp-stat>div,.mp-membercard,.mp-entry,.mp-program-fields>*,.mp-period-pair>*{min-width:0}.mp-total strong,.mp-stat strong,.mp-membercard h4,.mp-entry-header label,.mp-actions button{overflow-wrap:anywhere;white-space:normal;line-height:1.4}.mp-head .mp-actions{flex-wrap:wrap}.mp-field{min-width:0;overflow-wrap:anywhere}.mp-field input,.mp-field select{min-width:0;max-width:100%}.mp-total{align-items:start}.mp-entry-header{flex-wrap:wrap}.mp-entry-header .mp-field{flex:1 1 160px}.mp-entry-header button{flex-shrink:0;white-space:normal}.ledger-mobile-row>div{min-width:0}.ledger-mobile-row .ledger-amount{overflow-wrap:anywhere;white-space:normal}.pk-summary-line{flex-wrap:wrap}.pk-summary-line strong{max-width:100%}
 
+
+/* V1.6.6.10 — responsive balance tiles, never use fixed icon dimensions for text. */
+.hero-bank-card .balance-split{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid #ffffff26;min-width:0}
+.hero-bank-card .balance-split>.balance-cell{display:flex;flex:1 1 0%;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:5px;min-width:min-content;max-width:100%;height:auto;min-height:72px;padding:12px;text-align:left;border-radius:14px;box-sizing:border-box;background:#ffffff1a}
+.hero-bank-card .balance-split>.balance-pocket{border:1px solid #b9ddff!important;color:#fff}
+.hero-bank-card .balance-cell-label{display:flex;align-items:flex-start;justify-content:space-between;gap:5px;width:auto;height:auto;min-width:0;font-size:clamp(11px,2.9vw,13px);line-height:1.35;font-weight:650;white-space:normal;overflow-wrap:normal;color:#eaf4ff}
+.hero-bank-card .balance-chevron{flex:none;line-height:1;font-size:17px;margin-left:2px}
+.hero-bank-card #hero-kas-utama,.hero-bank-card #hero-total-kantong{display:block;width:auto;height:auto;max-width:100%;margin:0;font-size:clamp(14px,3.8vw,19px);line-height:1.35;font-weight:800;color:#fff;white-space:nowrap;overflow-wrap:normal;word-break:normal;font-variant-numeric:tabular-nums;letter-spacing:-.015em}
+.hero-bank-card .balance-pocket:hover{background:#ffffff2b!important}
+.hero-bank-card .balance-main>div{flex-wrap:wrap}
+@media(max-width:767px){.hero-bank-card .balance-split{margin-top:14px;padding-top:12px;gap:8px}.hero-bank-card .balance-split>.balance-cell{padding:10px;min-height:70px}}
 </style>
 
 <style id="multi-pocket-style">
@@ -371,7 +382,7 @@ html[data-launch="splash"]{background:#002d62}html[data-launch="splash"] body{ba
   <div id="launch-root" aria-label="Pembukaan ICSC Pocket">
     <div id="launch-splash">
       <div aria-hidden="true"></div><div class="launch-brand-center"><img src="./icon-192.png?v=16042" alt="Logo ICSC Pocket" width="100" height="100" fetchpriority="high"><h1 class="launch-wordmark">ICSC <span>Pocket</span></h1><p class="launch-tag">Simple. Secure. Transparent.</p></div>
-      <div class="launch-bottom"><div class="launch-progress" aria-hidden="true"><span></span></div><div role="status">Menyiapkan buku kas Anda...</div><div class="launch-footer">ICSC TEAM<span class="launch-version">V1.6.6.9</span></div></div>
+      <div class="launch-bottom"><div class="launch-progress" aria-hidden="true"><span></span></div><div role="status">Menyiapkan buku kas Anda...</div><div class="launch-footer">ICSC TEAM<span class="launch-version">V1.6.6.10</span></div></div>
     </div>
     <div id="launch-skeleton" aria-label="Memuat dashboard" aria-busy="true">
       <div class="launch-skel-head"><img src="./icon-192.png?v=16042" alt="" width="40" height="40"><strong>ICSC Pocket</strong><div class="launch-head-ghosts" aria-hidden="true"><i class="launch-ghost"></i><i class="launch-ghost"></i><i class="launch-ghost"></i><i class="launch-ghost"></i></div></div>
@@ -527,15 +538,15 @@ html[data-launch="splash"]{background:#002d62}html[data-launch="splash"] body{ba
           </div>
 
           <!-- Split Kas Utama vs Kantong Dana -->
-          <div class="grid grid-cols-2 gap-3 mt-5 pt-4 border-t border-white/15">
-            <div class="bg-white/10 rounded-2xl p-3">
-              <div class="text-[10px] font-semibold text-blue-200">Kas Utama (Bebas)</div>
+          <div class="balance-split mt-5 pt-4 border-t border-white/15">
+            <div class="balance-cell bg-white/10 rounded-2xl p-3">
+              <div class="balance-cell-label text-[10px] font-semibold text-blue-200">Kas Utama (Bebas)</div>
               <div id="hero-kas-utama" class="text-sm sm:text-base font-extrabold text-white tabular-nums mt-0.5">Rp 0</div>
             </div>
-            <button type="button" onclick="closePocketDetail();switchTab('kantong')" class="balance-pocket bg-white/10 hover:bg-white/15 rounded-2xl p-3 cursor-pointer transition text-left">
-              <div class="flex items-center justify-between text-[10px] font-semibold text-sky-200">
+            <button type="button" onclick="closePocketDetail();switchTab('kantong')" class="balance-cell balance-pocket bg-white/10 hover:bg-white/15 rounded-2xl p-3 cursor-pointer transition text-left">
+              <div class="balance-cell-label text-[10px] font-semibold text-sky-200">
                 <span>Kantong Dana</span>
-                <span>›</span>
+                <span aria-hidden="true" class="balance-chevron">›</span>
               </div>
               <div id="hero-total-kantong" class="text-sm sm:text-base font-extrabold text-sky-200 tabular-nums mt-0.5">Rp 0</div>
             </button>

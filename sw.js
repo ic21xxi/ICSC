@@ -1,5 +1,5 @@
 // ICSC Pocket V1.6.0.4.2: cache public static assets only, never the ledger or PIN.
-const CACHE = 'icsc-pocket-static-v1665-' + self.registration.scope;
+const CACHE = 'icsc-pocket-static-v1666-' + self.registration.scope;
 const ROOT = new URL(self.registration.scope);
 const OFFLINE = new URL('offline.html', ROOT).href;
 const ASSETS = ['offline.html','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'].map(p => new URL(p === 'offline.html' ? p : p + '?v=16042', ROOT).href);

@@ -266,6 +266,79 @@ input[aria-invalid="true"]{border-color:#be123c!important;outline:2px solid #fec
 @media(max-width:360px){nav.app-dock{padding-inline:5px}nav.app-dock>div.dock-grid{gap:3px;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(56px,1fr) repeat(2,minmax(0,1fr))}nav.app-dock>div.dock-grid>div.dock-cta-slot>button.dock-circle-cta{width:52px;height:52px;min-width:52px;min-height:52px;flex-basis:52px}nav.app-dock .mob-nav-btn>span:last-child,nav.app-dock .dock-cta-label{font-size:10px}}
 @media(min-width:768px){nav.app-dock{display:none!important}}
 
+
+/* V1.6.0.5 — Visual Polish & Performance; preserve framed controls and Circle CTA. */
+.ledger-mobile-row .ledger-description{font-size:14px!important;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+.ledger-mobile-row .ledger-meta{color:#53677b;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.ledger-mobile-row .ledger-amount{font-size:15px!important;line-height:1.4;overflow-wrap:anywhere}
+.ledger-mobile-row .ledger-receipt{color:#53677b;font-size:11px;line-height:1.4}
+.ledger-mobile-row .ledger-meta span{min-width:0;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:767px){
+  #app-main{padding-top:14px}
+  #app-main>section.space-y-6>:not([hidden])~:not([hidden]),#app-main>section.space-y-5>:not([hidden])~:not([hidden]){margin-top:16px}
+  .quick-actions{padding:9px 7px;gap:5px}.quick-actions button>span{font-size:12px;line-height:1.25;overflow-wrap:normal;white-space:normal}.quick-actions button{min-height:76px}
+  .app-status .status-button{min-width:44px;min-height:44px}.app-status .status-caption{font-size:11px}.app-status #api-status{font-size:12px}
+  .year-strip{padding:8px 11px}.year-strip #dues-year-note{font-size:11px;line-height:1.45}
+  .ledger-card #ledger-mobile-list{display:flex;flex-direction:column;gap:8px;padding:0 10px 10px}
+  .ledger-card #ledger-mobile-list .ledger-mobile-row{border-color:#b5c5d5!important;border-radius:14px;background:#fff;min-height:84px;padding:12px;box-shadow:0 1px 2px #00376d09;margin:0}
+  .ledger-card #ledger-mobile-list .ledger-mobile-row:hover{background:#f6faff}
+  .ledger-mobile-row>div:last-child{min-width:0;max-width:46%}
+  .ledger-mobile-row>div:first-child{align-items:flex-start}
+  .ledger-mobile-row .ledger-meta .ledger-meta-separator{color:#64748b}
+  .ledger-filters .filter-inputs input{font-size:16px}
+  .dues-search input{font-size:16px}
+  .dues-indicator{font-size:12px;line-height:1.25}.dues-indicator b{font-size:16px}
+}
+@media(max-width:360px){
+  .quick-actions button>span{font-size:11px}.quick-actions{gap:3px;padding-inline:5px}
+  .ledger-card #ledger-mobile-list .ledger-mobile-row{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:10px}
+  .ledger-mobile-row>div:last-child{max-width:100%;width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding-left:42px;text-align:left}
+}
+
+
+/* V1.6.1.1 Smart Reminder */
+.reminder-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.reminder-summary>div{border:1px solid #b5c5d5;border-radius:12px;padding:10px;background:#f3f7fc;min-width:0}
+.reminder-summary small{display:block;font-size:12px;color:#53677b;line-height:1.4}
+.reminder-summary strong{display:block;font-size:15px;color:#00376d;overflow-wrap:anywhere;margin-top:3px}
+#reminder-person-wrap[hidden],#reminder-send[hidden]{display:none!important}
+#blast-wa-textarea{font-size:14px;line-height:1.55;font-family:inherit;resize:vertical}
+@media(max-width:767px){#blast-wa-textarea{font-size:16px}#reminder-kind,#reminder-person{font-size:16px;min-height:44px}}
+
+/* V1.6.2 — Digital Receipt: local rendering, no external export library. */
+#receipt-modal .receipt-shell{display:flex;flex-direction:column;max-width:460px;overflow:hidden;border:1px solid #cbdbe9;box-shadow:0 18px 60px #002d6240}
+.receipt-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid #dce6f0;background:#f3f7fc;color:#002d62}
+.receipt-header h3{font-size:16px;font-weight:800}.receipt-header p{font-size:12px;color:#53677b}.receipt-header button{width:44px;height:44px;display:grid;place-items:center;background:white}
+.receipt-scroll{overflow-y:auto;min-height:0;flex:1;padding:14px;background:#f3f7fc;overscroll-behavior:contain}
+.receipt-paper{background:white;border:1px solid #b5c5d5;border-radius:16px;padding:16px;color:#132c46;min-width:0}
+.receipt-brand{display:flex;align-items:center;gap:10px}.receipt-brand img{border-radius:12px;flex-shrink:0}.receipt-brand strong{font-size:17px;color:#002d62}.receipt-brand small{display:block;font-size:11px;color:#53677b}
+.receipt-hero{text-align:center;padding:20px 0;border-bottom:1px dashed #a5b6c8;overflow-wrap:anywhere}.receipt-status{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:20px;color:#146c48;background:#e6f6ee;font-size:12px;font-weight:700}.receipt-status svg{width:16px;height:16px}.receipt-status[data-kind="demo"],.receipt-status[data-kind="stale"]{background:#fff4db;color:#92400e}.receipt-hero p{font-size:12px;color:#53677b;margin-top:8px}.receipt-amount{font-size:clamp(21px,6vw,32px);font-weight:850;line-height:1.25;color:#005ca9;font-variant-numeric:tabular-nums;margin:8px 0}.receipt-amount[data-kind="out"]{color:#be3150}
+.receipt-fields{margin:12px 0;display:grid;gap:10px}.receipt-fields>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px;align-items:start;font-size:12px;line-height:1.45}.receipt-fields dt{color:#53677b}.receipt-fields dd{font-weight:700;text-align:right;overflow-wrap:anywhere;min-width:0;margin:0}.receipt-fields>div[hidden]{display:none!important}
+.receipt-note{border-top:1px dashed #a5b6c8;padding-top:12px;overflow-wrap:anywhere}.receipt-note h4{font-size:12px;color:#53677b}.receipt-note p{font-size:13px;white-space:pre-wrap;line-height:1.5;margin-top:4px}.receipt-disclaimer{margin-top:16px;color:#53677b;font-size:11px;line-height:1.5}
+.receipt-attachment{display:flex;align-items:center;gap:8px;margin-top:12px;padding:10px;border:1px solid #cbdbe9;border-radius:12px;background:#fff;font-size:12px}.receipt-attachment>svg{width:18px;flex-shrink:0}.receipt-attachment>div{flex:1;min-width:0;overflow-wrap:anywhere}.receipt-attachment p{color:#53677b}.receipt-export-info{font-size:12px;color:#53677b;margin:10px 0 0;min-height:18px;overflow-wrap:anywhere}
+.receipt-actions{flex-shrink:0;background:white;padding:10px 14px max(12px,env(safe-area-inset-bottom));border-top:1px solid #dce6f0;display:grid;gap:8px}.receipt-action-grid{display:flex;gap:8px}.receipt-actions button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:44px;padding:8px;font-size:13px;font-weight:750;color:#005ca9;background:#fff;flex:1}.receipt-actions button[hidden]{display:none!important}.receipt-actions button:disabled{opacity:.5;cursor:not-allowed}.receipt-actions button svg{width:17px;height:17px;flex-shrink:0}#rcpt-wa{background:#087c43;color:white;border-color:#056337!important}.receipt-actions p{font-size:11px;color:#53677b;text-align:center}
+@media(max-width:360px){.receipt-scroll{padding:9px}.receipt-paper{padding:12px}.receipt-actions{padding-inline:9px}.receipt-actions button{font-size:12px}}
+
+
+/* V1.6.3 — correction workspace, desktop comparison / mobile stacked */
+#correction-modal .correction-shell{width:min(100%,960px);max-height:calc(var(--dialog-height,100dvh) - 24px);background:#fff;display:flex;flex-direction:column;overflow:hidden;border:1px solid #b5c5d5;border-radius:20px;box-shadow:0 16px 60px #002d6230}
+.correction-head,.correction-footer{padding:14px 20px;background:#f8fafc;border-bottom:1px solid #cbd5e1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}.correction-footer{border-bottom:0;border-top:1px solid #cbd5e1;justify-content:flex-end}.correction-body{overflow:auto;padding:20px;min-height:0}.correction-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}.correction-panel{border:1px solid #cbd5e1;border-radius:14px;padding:14px;min-width:0;overflow-wrap:anywhere}.correction-fields{display:grid;gap:10px}.correction-fields label{display:grid;gap:4px;font-size:13px;font-weight:650;color:#334155}.correction-fields input,.correction-fields select,.correction-fields textarea{min-width:0;width:100%;border:1px solid #a5b6c8;border-radius:10px;padding:10px;font-size:16px;background:white}.correction-panel h4{font-size:15px;font-weight:800;margin-bottom:10px;color:#00376d}.correction-data{display:grid;gap:8px;font-size:13px}.correction-data div{display:flex;justify-content:space-between;gap:10px}.correction-data strong{text-align:right;min-width:0;overflow-wrap:anywhere}.correction-data span{color:#53677b}.correction-footer button,.correction-head button,#rcpt-correct{min-height:44px;padding:9px 14px;border:1px solid #7891a9;border-radius:10px;font-weight:700}.correction-footer button[type=submit]{background:#005ca9;color:white;border-color:#00376d}.correction-note{font-size:13px;color:#53677b;margin:10px 0}.correction-error{font-size:13px;color:#a61b3a;white-space:pre-wrap}.correction-audit-entry{padding:10px 0;border-top:1px solid #dce6f0;white-space:pre-wrap;font-size:12px;overflow-wrap:anywhere}.correction-audit-entry:first-child{border-top:0}#rcpt-audit{display:block}#rcpt-audit[hidden],#rcpt-correct[hidden],#rcpt-correct-hint[hidden]{display:none!important}#correction-modal>.correction-shell{overflow:hidden}
+@media(min-width:768px){#receipt-modal .receipt-shell{max-width:620px}#receipt-modal .receipt-paper{max-width:480px;margin-inline:auto}.correction-panel:first-child{position:sticky;top:0}}
+@media(max-width:767px){#correction-modal .correction-shell{max-height:var(--dialog-height,100dvh);border-radius:18px 18px 0 0}.correction-grid{grid-template-columns:minmax(0,1fr);gap:12px}.correction-body{padding:12px}.correction-head,.correction-footer{padding:12px}.correction-footer{padding-bottom:max(12px,env(safe-area-inset-bottom))}.correction-footer button[type=submit]{flex:1}}
+/* V1.6.4 — Integrity Center responsive workspace */
+#integrity-modal .integrity-shell{width:min(100%,1120px);height:min(790px,calc(var(--dialog-height,100dvh) - 24px));display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid #b5c5d5;border-radius:20px;color:#132c46} .integrity-head,.integrity-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;background:#f3f7fc;flex-shrink:0;border-bottom:1px solid #cbd5e1}.integrity-head h3{font-size:20px;font-weight:800;color:#00376d}.integrity-head p,.integrity-footer span,.integrity-side p,#integrity-status,#integrity-count{font-size:13px;color:#53677b;overflow-wrap:anywhere}.integrity-head button,.integrity-footer button,#integrity-more{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:1px solid #7891a9;border-radius:10px;padding:8px 13px;font-weight:700;white-space:nowrap;background:#fff;color:#005ca9}.integrity-footer{border-top:1px solid #cbd5e1;border-bottom:0}.integrity-footer button{background:#005ca9;color:white;border-color:#00376d}.integrity-footer button:disabled{opacity:.6}.integrity-body{flex:1;overflow:auto;padding:18px;min-height:0}.integrity-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}.integrity-kpi{border:1px solid #b5c5d5;border-radius:12px;padding:12px;background:#fff;text-align:left;min-width:0;overflow-wrap:anywhere}.integrity-kpi span{display:block;font-size:12px;font-weight:650}.integrity-kpi strong{display:block;font-size:26px;font-variant-numeric:tabular-nums}.integrity-kpi[data-level=critical]{color:#a61b3a}.integrity-kpi[data-level=warning]{color:#92400e}.integrity-kpi[data-level=info]{color:#005ca9}.integrity-workspace{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:14px;align-items:start}.integrity-side,.integrity-list{border:1px solid #cbd5e1;border-radius:12px;padding:12px;min-width:0}.integrity-side h4{font-size:15px;font-weight:800;margin:8px 0}.integrity-side dl{margin:0 0 12px}.integrity-side dl div{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #e2e8f0;font-size:13px}.integrity-side dd{margin:0;font-weight:700;text-align:right;overflow-wrap:anywhere;min-width:0}.integrity-tools{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:8px;margin-bottom:10px}.integrity-tools label{display:grid;gap:4px;font-size:13px;font-weight:700}.integrity-tools input,.integrity-tools select{width:100%;min-width:0;border:1px solid #7891a9;border-radius:9px;padding:9px;font-size:16px;background:white}.integrity-item{border:1px solid #cbd5e1;border-left:4px solid #005ca9;border-radius:10px;padding:12px;margin:8px 0;overflow-wrap:anywhere}.integrity-item[data-level=critical]{border-left-color:#a61b3a}.integrity-item[data-level=warning]{border-left-color:#92400e}.integrity-item h4{font-weight:800;font-size:14px;margin:0 0 5px}.integrity-item p{font-size:13px;margin:4px 0;color:#334155}.integrity-item small{font-size:12px;color:#53677b;display:block}.integrity-item .integrity-label{font-weight:800;color:#005ca9}.integrity-item[data-level=critical] .integrity-label{color:#a61b3a}.integrity-item[data-level=warning] .integrity-label{color:#92400e}#integrity-results[hidden],#integrity-more[hidden]{display:none!important}#integrity-status[data-error=true]{color:#a61b3a;font-weight:700}
+@media(max-width:767px){#integrity-modal .integrity-shell{height:var(--dialog-height,100dvh);border-radius:16px 16px 0 0}.integrity-head,.integrity-footer{padding:10px 12px}.integrity-footer{padding-bottom:max(10px,env(safe-area-inset-bottom))}.integrity-head h3{font-size:17px}.integrity-body{padding:10px}.integrity-kpis{gap:5px}.integrity-kpi{padding:8px 6px}.integrity-kpi span{font-size:11px}.integrity-kpi strong{font-size:22px}.integrity-workspace{grid-template-columns:minmax(0,1fr)}.integrity-tools{grid-template-columns:minmax(0,1fr)}.integrity-footer span{font-size:11px}.integrity-footer button{padding-inline:8px}}
+/* V1.6.6 — Connection status, narrow and wide screens */
+#api-freshness{display:block;line-height:1.35;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;color:#475569}#api-refresh:disabled{opacity:.65;cursor:wait}
+/* V1.6.5 — Backup Center */
+.backup-shell{width:min(100%,1050px);max-height:calc(var(--dialog-height,100dvh) - 24px);display:flex;flex-direction:column;overflow:hidden;border:1px solid #b5c5d5;border-radius:20px;background:#fff;color:#132c46}.backup-head,.backup-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f3f7fc;padding:14px 20px;border-bottom:1px solid #cbd5e1;flex-shrink:0}.backup-head h3{font-weight:800;font-size:20px;color:#00376d}.backup-head p,.backup-foot,.backup-panel p{font-size:13px;color:#475569;overflow-wrap:anywhere}.backup-body{overflow:auto;overscroll-behavior:contain;padding:18px;display:grid;gap:14px;min-height:0}.backup-grid,.backup-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.backup-panel{min-width:0;border:1px solid #b5c5d5;border-radius:14px;padding:14px;display:grid;gap:10px;align-content:start}.backup-panel[hidden],#backup-confirm-fields[hidden]{display:none!important}.backup-panel h4{font-size:16px;font-weight:800;color:#00376d;display:flex;align-items:center;gap:8px}.backup-panel label{display:grid;gap:5px;font-size:13px;font-weight:600;min-width:0}.backup-panel input{min-width:0;width:100%;border:1px solid #7891a9;border-radius:9px;padding:10px;font-size:16px;background:white;color:#132c46}.backup-shell button{min-height:44px;padding:10px 14px;border:1px solid #7891a9;border-radius:10px;font-size:14px;font-weight:700;overflow-wrap:anywhere}.backup-shell button:disabled{opacity:.55;cursor:not-allowed}.backup-shell button.backup-primary{background:#005ca9;color:white;border-color:#00376d}.backup-shell button.backup-danger{background:#a61b3a;color:white;border-color:#86152e}.backup-warning{background:#fff7e6;border:1px solid #d9ae66;padding:10px;border-radius:9px}.backup-compare-card{background:#f3f7fc;border:1px solid #cbd5e1;border-radius:10px;padding:12px;display:grid;gap:6px;min-width:0;overflow-wrap:anywhere}.backup-compare-card strong{color:#005ca9}.backup-compare-card div{display:flex;justify-content:space-between;gap:8px;font-size:13px;flex-wrap:wrap}.backup-foot{border-top:1px solid #cbd5e1;border-bottom:0}.backup-panel #backup-confirm-fields{display:grid;gap:10px}#backup-status[data-error="true"]{color:#a61b3a}#backup-status{font-size:13px;overflow-wrap:anywhere}
+@media(max-width:767px){.backup-shell{height:var(--dialog-height,100dvh);max-height:var(--dialog-height,100dvh);border-radius:16px 16px 0 0}.backup-grid,.backup-comparison{grid-template-columns:minmax(0,1fr)}.backup-head,.backup-foot{padding:10px 12px}.backup-head h3{font-size:17px}.backup-body{padding:10px}.backup-foot{padding-bottom:max(10px,env(safe-area-inset-bottom))}}
+
+/* V1.6.6.1 — compact period picker and explicit transaction choices */
+.year-strip.period-picker{display:grid;grid-template-columns:minmax(180px,auto) 138px minmax(0,1fr);align-items:center;gap:14px;padding:12px 16px;background:#fff;border:1px solid #d6e3f0;border-radius:16px;box-shadow:0 2px 8px #00376d08}
+.period-identity{display:flex;gap:10px;align-items:center;min-width:0}.period-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;background:#e6f2ff;color:#005ca9;border:1px solid #b9d8f5}.period-icon svg{width:21px;height:21px}.period-copy{display:grid;gap:3px;min-width:0}.period-copy label{font-size:14px;line-height:1.25;color:#00376d}.period-copy span{font-size:12px;color:#53677b;line-height:1.3}.period-select-wrap{position:relative;min-width:0}.period-select-wrap select{appearance:none;width:100%;min-height:44px;border:1px solid #8caac8;background:#f3f7fc;color:#00376d;padding:8px 34px 8px 12px;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer}.period-select-wrap>svg{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;pointer-events:none;color:#005ca9}.period-note{display:flex;align-items:center;gap:8px;min-width:0;padding:8px 12px;border-left:1px solid #dce6f0;color:#53677b;font-size:12px;line-height:1.45}.period-note svg{flex:0 0 16px;width:16px;height:16px;color:#005ca9}.year-strip.period-picker #dues-year-note{flex:1;min-width:0;overflow-wrap:anywhere;font-size:12px}
+#transaction-modal button.trx-choice-empty{background:#f8fafc!important;color:#53677b!important;border-color:#9aafc5!important;font-weight:600!important}#transaction-modal button[aria-invalid="true"]{border-color:#be3150!important;box-shadow:0 0 0 2px #be31501a}#transaction-modal .trx-save-hint{font-size:11px;color:#53677b;text-align:center;line-height:1.4;margin:0 0 6px}#transaction-modal .trx-footer{flex-wrap:wrap}#transaction-modal .trx-save-hint{flex:0 0 100%}
+@media(max-width:767px){.year-strip.period-picker{grid-template-columns:minmax(0,1fr) 100px;gap:8px 10px;padding:10px 12px}.period-icon{width:36px;height:36px;flex-basis:36px}.period-icon svg{width:18px;height:18px}.period-copy label{font-size:13px}.period-copy span{font-size:11px}.period-note{grid-column:1/-1;border-left:0;border-top:1px solid #e3ebf3;padding:8px 0 0;font-size:11px}.year-strip.period-picker #dues-year-note{font-size:11px}.period-select-wrap select{padding-left:10px;padding-right:29px}.period-select-wrap>svg{right:9px}}
 </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-sky-200 selection:text-blue-950">
@@ -341,11 +414,11 @@ input[aria-invalid="true"]{border-color:#be123c!important;outline:2px solid #fec
     </div>
   </header>
 
-  <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-2"><div class="year-strip"><label for="dues-year-select">Periode iuran</label><select id="dues-year-select" data-searchable="true" onchange="changeDuesYear(this.value)" aria-label="Tahun iuran"></select><span id="dues-year-note" role="status">Saldo kas tetap gabungan seluruh tahun.</span></div></div>
+  <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-2"><div class="year-strip period-picker"><div class="period-identity"><span class="period-icon" aria-hidden="true"><i data-lucide="calendar-days"></i></span><div class="period-copy"><label for="dues-year-select">Periode Iuran</label><span>Pilih tahun pencatatan anggota</span></div></div><div class="period-select-wrap"><select id="dues-year-select" onchange="changeDuesYear(this.value)" aria-label="Tahun iuran" aria-describedby="dues-year-note"><option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option></select><i data-lucide="chevron-down" aria-hidden="true"></i></div><div class="period-note"><i data-lucide="info" aria-hidden="true"></i><span id="dues-year-note" role="status">Saldo kas gabungan seluruh tahun. Iuran mengikuti periode terpilih.</span></div></div></div>
   <!-- ========================================================= -->
   <!-- MAIN CONTENT AREA                                         -->
   <!-- ========================================================= -->
-  <div class="app-status-wrap max-w-6xl w-full mx-auto px-4 sm:px-6"><div class="app-status"><div class="status-info"><span id="connection-dot" aria-hidden="true"></span><div><span id="api-status" role="status" class="text-xs font-semibold text-blue-800">Memuat...</span><span class="status-caption">Buku kas terbuka · perubahan dengan PIN</span></div></div><div class="status-actions"><button id="api-refresh" type="button" onclick="loadRemote()" class="hidden status-button" aria-label="Muat ulang data" title="Muat ulang data"><i data-lucide="refresh-cw"></i><span class="desktop-action-label">Muat ulang</span></button><details id="settings-menu" class="settings-menu"><summary class="status-button" aria-label="Pengaturan" title="Pengaturan"><i data-lucide="settings-2"></i><span class="desktop-action-label">Pengaturan</span></summary><div class="settings-panel"><p>Pengaturan kas</p><button id="locations-btn" type="button" onclick="document.getElementById('settings-menu').open=false;openLocations()"><i data-lucide="landmark"></i> Lokasi Dana</button><button id="pin-change-btn" type="button" onclick="document.getElementById('settings-menu').open=false;changeTreasurerPIN()" class="hidden"><i data-lucide="lock-keyhole"></i> Ganti PIN</button><button type="button" onclick="document.getElementById('settings-menu').open=false;openTeamModal()"><i data-lucide="users"></i> Kelola Tim</button><button type="button" onclick="document.getElementById('settings-menu').open=false;openMigrationModal()"><i data-lucide="database-backup"></i> Migrasi Awal</button></div></details></div></div></div>
+  <div class="app-status-wrap max-w-6xl w-full mx-auto px-4 sm:px-6"><div class="app-status"><div class="status-info"><span id="connection-dot" aria-hidden="true"></span><div><span id="api-status" role="status" class="text-xs font-semibold text-blue-800">Memuat...</span><span class="status-caption">Buku kas terbuka · perubahan dengan PIN</span><span id="api-freshness" class="status-caption" aria-live="polite">Belum diperiksa</span></div></div><div class="status-actions"><button id="api-refresh" type="button" onclick="loadRemote()" class="hidden status-button" aria-label="Muat ulang data" title="Muat ulang data"><i data-lucide="refresh-cw"></i><span class="desktop-action-label">Muat ulang</span></button><details id="settings-menu" class="settings-menu"><summary class="status-button" aria-label="Pengaturan" title="Pengaturan"><i data-lucide="settings-2"></i><span class="desktop-action-label">Pengaturan</span></summary><div class="settings-panel"><p>Pengaturan kas</p><button id="locations-btn" type="button" onclick="document.getElementById('settings-menu').open=false;openLocations()"><i data-lucide="landmark"></i> Lokasi Dana</button><button id="pin-change-btn" type="button" onclick="document.getElementById('settings-menu').open=false;changeTreasurerPIN()" class="hidden"><i data-lucide="lock-keyhole"></i> Ganti PIN</button><button type="button" onclick="document.getElementById('settings-menu').open=false;openTeamModal()"><i data-lucide="users"></i> Kelola Tim</button><button type="button" onclick="document.getElementById('settings-menu').open=false;openIntegrityModal()"><i data-lucide="shield-check"></i> Integrity Center</button><button type="button" onclick="document.getElementById('settings-menu').open=false;openBackupModal()"><i data-lucide="database-backup"></i> Backup &amp; Recovery</button><button type="button" onclick="document.getElementById('settings-menu').open=false;openMigrationModal()"><i data-lucide="database-backup"></i> Migrasi Awal</button></div></details></div></div></div>
   <div id="pwa-tools" class="pwa-tools" hidden><button type="button" id="pwa-install" class="pwa-install"><span aria-hidden="true">↓</span> Instal Aplikasi</button></div>
   <dialog id="pwa-dialog" aria-labelledby="pwa-dialog-title"><header id="pwa-dialog-title">Instal ICSC Pocket</header><div class="pwa-content"><img src="./icon-192.png?v=16042" alt="" width="68" height="68"><p id="pwa-help"></p><ol id="pwa-steps"></ol><p>Data kas dan PIN tetap menggunakan server yang sama. Internet diperlukan.</p><button id="pwa-close" type="button">Tutup</button></div></dialog>
   <main id="app-main" tabindex="-1" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 pb-safe">
@@ -406,7 +479,7 @@ input[aria-invalid="true"]{border-color:#be123c!important;outline:2px solid #fec
               <span class="text-[10px] font-bold text-white">Pengeluaran</span>
             </button>
             <button onclick="openBlastWAModal()" aria-label="Bagikan laporan ke grup WhatsApp" title="Bagikan ke Grup WhatsApp" class="flex flex-col items-center gap-1.5 py-2 rounded-2xl bg-white/10 hover:bg-white/20 transition cursor-pointer">
-              <div class="w-8 h-8 rounded-full bg-[#25D366] text-white flex items-center justify-center">
+              <div class="w-8 h-8 rounded-full bg-[#087C43] text-white flex items-center justify-center">
                 <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-brand-icon="whatsapp"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.768.966-.942 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.174.198-.298.297-.497.1-.198.05-.372-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.009-.372-.011-.57-.011-.198 0-.52.074-.793.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.199 2.096 3.2 5.078 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26C2.17 6.44 6.6 2.01 12.054 2.01a9.82 9.82 0 0 1 6.988 2.9 9.825 9.825 0 0 1 2.893 6.994c-.003 5.448-4.437 9.881-9.885 9.881M20.463 3.488A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.143 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.684 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.481-8.413Z"/></svg>
               </div>
               <span class="text-[10px] font-bold text-white">Grup WA</span>
@@ -638,7 +711,7 @@ input[aria-invalid="true"]{border-color:#be123c!important;outline:2px solid #fec
               <i data-lucide="user-plus" class="w-3.5 h-3.5 text-blue-700"></i>
               <span>Kelola Tim</span>
             </button>
-            <button onclick="openBlastWAModal()" aria-label="Bagikan laporan ke grup WhatsApp" title="Bagikan ke Grup WhatsApp" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1fb858] text-white text-xs font-extrabold shadow-xs transition cursor-pointer">
+            <button onclick="openBlastWAModal()" aria-label="Bagikan laporan ke grup WhatsApp" title="Bagikan ke Grup WhatsApp" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#087C43] hover:bg-[#056337] text-white text-xs font-extrabold shadow-xs transition cursor-pointer">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-brand-icon="whatsapp"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.768.966-.942 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.174.198-.298.297-.497.1-.198.05-.372-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.009-.372-.011-.57-.011-.198 0-.52.074-.793.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.199 2.096 3.2 5.078 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26C2.17 6.44 6.6 2.01 12.054 2.01a9.82 9.82 0 0 1 6.988 2.9 9.825 9.825 0 0 1 2.893 6.994c-.003 5.448-4.437 9.881-9.885 9.881M20.463 3.488A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.143 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.684 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.481-8.413Z"/></svg>
               <span>Bagikan Rekap ke Grup</span>
             </button>
@@ -867,6 +940,7 @@ input[aria-invalid="true"]{border-color:#be123c!important;outline:2px solid #fec
             <div id="trx-dues-month-wrap">
               <label for="trx-dues-month" class="block text-[11px] font-bold text-blue-900 mb-1">Untuk Bulan Iuran</label>
               <select id="trx-dues-month" data-searchable="true" data-search-placeholder="Cari bulan..." onchange="handleDuesSelectionChange()" class="w-full px-3 py-2 rounded-xl border border-blue-200 bg-white text-xs font-bold text-slate-900 focus:outline-none focus:border-blue-600">
+                <option value="" selected>Pilih bulan iuran…</option>
                 <option value="0">Januari 2026</option>
                 <option value="1">Februari 2026</option>
                 <option value="2">Maret 2026</option>
@@ -878,7 +952,7 @@ input[aria-invalid="true"]{border-color:#be123c!important;outline:2px solid #fec
                 <option value="8">September 2026</option>
                 <option value="9">Oktober 2026</option>
                 <option value="10">November 2026</option>
-                <option value="11" selected>Desember 2026</option>
+                <option value="11">Desember 2026</option>
               </select>
             </div>
           </div>
@@ -892,11 +966,12 @@ input[aria-invalid="true"]{border-color:#be123c!important;outline:2px solid #fec
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="trx-pocket" class="block text-xs font-bold text-slate-700 mb-1"><span id="trx-pocket-label">Sumber alokasi pengeluaran</span> <span class="text-rose-500">*</span></label>
-            <select id="trx-pocket" onchange="updateTransactionAllocationPreview()" data-searchable="true" data-search-placeholder="Cari kantong..." class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:border-blue-600"></select>
+            <select id="trx-pocket" aria-describedby="trx-pocket-context" aria-required="true" onchange="updateTransactionAllocationPreview()" data-searchable="true" data-search-placeholder="Cari kantong..." class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:border-blue-600"></select><p id="trx-pocket-context" class="trx-help" aria-live="polite"></p>
           </div>
           <div>
-            <label for="trx-category" class="block text-xs font-bold text-slate-700 mb-1">Kategori</label>
-            <select id="trx-category" onchange="syncTrxCategoryKind()" data-searchable="true" data-search-placeholder="Cari kategori..." class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:border-blue-600">
+            <label for="trx-category" class="block text-xs font-bold text-slate-700 mb-1">Kategori <span class="text-rose-500">*</span></label>
+            <select id="trx-category" aria-required="true" onchange="syncTrxCategoryKind();updateTransactionAllocationPreview()" data-searchable="true" data-search-placeholder="Cari kategori..." class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:border-blue-600">
+              <option value="" selected>Pilih kategori…</option>
               <option value="Konsumsi Rapat">Konsumsi Rapat</option>
               <option value="Iuran Rutin">Iuran Rutin</option>
               <option value="Dana Perusahaan">Dana Perusahaan</option>
@@ -910,8 +985,9 @@ input[aria-invalid="true"]{border-color:#be123c!important;outline:2px solid #fec
         <!-- Metode & PIC -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="trx-method" class="block text-xs font-bold text-slate-700 mb-1">Lokasi Dana / Metode Pembayaran</label>
-            <select id="trx-method" onchange="updateTransactionAllocationPreview()" data-searchable="true" data-search-placeholder="Cari metode..." class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:border-blue-600">
+            <label for="trx-method" class="block text-xs font-bold text-slate-700 mb-1">Lokasi Dana / Metode Pembayaran <span class="text-rose-500">*</span></label>
+            <select id="trx-method" aria-required="true" onchange="updateTransactionAllocationPreview()" data-searchable="true" data-search-placeholder="Cari metode..." class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:border-blue-600">
+              <option value="" selected>Pilih lokasi dana…</option>
               <option value="Transfer">Saldo Rekening</option>
               <option value="Tunai">Tunai Fisik</option>
             </select>
@@ -944,8 +1020,9 @@ input[aria-invalid="true"]{border-color:#be123c!important;outline:2px solid #fec
         <div id="trx-allocation-preview" class="trx-preview" aria-live="polite"></div>
         </div>
         <div class="trx-footer">
+          <p class="trx-save-hint">PIN bendahara akan diminta untuk menyelesaikan penyimpanan.</p>
           <button type="button" onclick="closeTransactionModal()" class="flex-1 py-3 rounded-2xl border border-stone-200 text-xs font-bold text-slate-600 cursor-pointer">Batal</button>
-          <button type="submit" id="trx-submit" class="flex-1 py-3 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-extrabold shadow-xs cursor-pointer"> <i data-lucide="lock-keyhole" class="w-4 h-4"></i> Lanjut ke PIN</button>
+          <button type="submit" id="trx-submit" class="flex-1 py-3 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-extrabold shadow-xs cursor-pointer"> <i data-lucide="save" class="w-4 h-4"></i> Konfirmasi &amp; Simpan</button>
         </div>
       </form>
     </div>
@@ -1082,12 +1159,12 @@ input[aria-invalid="true"]{border-color:#be123c!important;outline:2px solid #fec
     <div class="bg-white rounded-t-3xl sm:rounded-3xl border border-stone-200 shadow-2xl w-full max-w-lg overflow-hidden animate-pop-up max-h-[92vh] flex flex-col">
       <div class="px-5 py-4 border-b border-stone-100 flex items-center justify-between bg-blue-50/70">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-[#25D366] text-white flex items-center justify-center shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-[#087C43] text-white flex items-center justify-center shrink-0">
             <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-brand-icon="whatsapp"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.768.966-.942 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.174.198-.298.297-.497.1-.198.05-.372-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.009-.372-.011-.57-.011-.198 0-.52.074-.793.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.199 2.096 3.2 5.078 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26C2.17 6.44 6.6 2.01 12.054 2.01a9.82 9.82 0 0 1 6.988 2.9 9.825 9.825 0 0 1 2.893 6.994c-.003 5.448-4.437 9.881-9.885 9.881M20.463 3.488A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.143 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.684 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.481-8.413Z"/></svg>
           </div>
           <div>
             <h3 class="text-base font-extrabold text-slate-900">Bagikan ke Grup WhatsApp</h3>
-            <p class="text-xs text-slate-500">Rekap saldo dan iuran untuk grup tim ICSC</p>
+            <p class="text-xs text-slate-500">Rekap kas, pengingat iuran dan pesan personal</p>
           </div>
         </div>
         <button onclick="closeBlastWAModal()" class="p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-stone-200/60 cursor-pointer">
@@ -1096,9 +1173,12 @@ input[aria-invalid="true"]{border-color:#be123c!important;outline:2px solid #fec
       </div>
 
       <div class="p-5 space-y-4 overflow-y-auto">
-        <div class="flex items-center justify-between gap-3">
-          <div class="flex-1">
-            <label for="blast-month-select" class="block text-[11px] font-bold text-slate-600 mb-1">Periode Penagihan Iuran</label>
+        <div class="space-y-3">
+          <label for="reminder-kind" class="block text-xs font-bold text-slate-700">Jenis pesan</label>
+          <select id="reminder-kind" onchange="generateBlastWAMessage()" class="w-full px-3 py-3 rounded-xl border border-slate-300 bg-white text-sm font-bold">
+            <option value="recap">Rekap kas &amp; iuran (grup)</option><option value="reminder">Pengingat iuran (grup)</option><option value="personal">Pesan personal (salin saja)</option>
+          </select>
+          <label for="blast-month-select" class="block text-xs font-bold text-slate-700">Periode iuran</label>
             <select id="blast-month-select" data-searchable="true" data-search-placeholder="Cari bulan..." onchange="generateBlastWAMessage()" class="w-full px-3.5 py-2 rounded-xl border border-stone-200 bg-stone-50 text-xs font-extrabold text-slate-900 focus:outline-none focus:border-blue-600">
               <option value="0">Januari 2026</option>
               <option value="1">Februari 2026</option>
@@ -1113,26 +1193,33 @@ input[aria-invalid="true"]{border-color:#be123c!important;outline:2px solid #fec
               <option value="10">November 2026</option>
               <option value="11" selected>Desember 2026</option>
             </select>
+          <div id="reminder-person-wrap" hidden>
+            <label for="reminder-person" class="block text-xs font-bold text-slate-700 mb-1">Pilih anggota</label>
+            <select id="reminder-person" onchange="generateBlastWAMessage()" class="w-full px-3 py-3 rounded-xl border border-slate-300 bg-white text-sm"></select>
+            <p class="text-xs text-slate-600 mt-1">Salin untuk chat pribadi. Tidak untuk grup.</p>
           </div>
-          <div class="pt-4">
-            <span id="blast-unpaid-pill" class="inline-flex items-center px-3 py-2 rounded-xl text-xs font-extrabold bg-rose-50 text-rose-700 border border-rose-200">
-              0 Belum Bayar
-            </span>
+          <div class="reminder-summary" aria-live="polite">
+            <div><small>Setoran tercatat</small><strong id="reminder-total">—</strong></div>
+            <div><small>Anggota ada setoran (wajib)</small><strong id="reminder-recorded">—</strong></div>
+            <div><small id="reminder-pending-label">Belum ada setoran</small><strong id="blast-unpaid-pill">—</strong></div>
+            <div><small>Tidak wajib bulan ini</small><strong id="reminder-exempt">—</strong></div>
           </div>
+          <p id="reminder-period-note" class="text-xs text-slate-600" role="status"></p>
         </div>
 
         <div>
-          <label for="blast-wa-textarea" class="block text-[11px] font-bold text-slate-600 mb-1">Preview Pesan Grup (Bisa Diedit)</label>
+          <label for="blast-wa-textarea" class="block text-[11px] font-bold text-slate-600 mb-1">Preview pesan (bisa diedit)</label>
           <textarea id="blast-wa-textarea" rows="11" class="w-full p-3.5 rounded-2xl border border-stone-200 bg-stone-50/70 text-xs font-mono text-slate-800 leading-relaxed focus:outline-none focus:border-blue-600"></textarea>
         </div>
 
-        <p class="text-xs text-slate-500 leading-relaxed">Pilih grup ICSC di WhatsApp, lalu tekan Kirim. Pesan tidak dikirim otomatis.</p>
+        <p class="text-xs text-slate-600">Mengubah jenis pesan, bulan atau anggota akan membuat ulang preview dan mengganti edit manual.</p>
+        <p id="reminder-share-note" class="text-xs text-slate-600 leading-relaxed">Pilih grup ICSC di WhatsApp, lalu tekan Kirim. Pesan tidak dikirim otomatis.</p>
         <div class="icsc-dialog-footer flex flex-col sm:flex-row gap-2.5 pt-1">
-          <button type="button" onclick="copyBlastWAText()" class="flex-1 py-3 px-4 rounded-2xl border border-stone-200 bg-white hover:bg-stone-50 text-slate-800 text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer">
+          <button id="reminder-copy" type="button" onclick="copyBlastWAText()" class="flex-1 py-3 px-4 rounded-2xl border border-stone-200 bg-white hover:bg-stone-50 text-slate-800 text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer">
             <i data-lucide="copy" class="w-4 h-4 text-slate-600"></i>
             <span>Salin Teks</span>
           </button>
-          <button type="button" onclick="sendDirectToWhatsApp()" class="flex-1 py-3 px-4 rounded-2xl bg-[#25D366] hover:bg-[#1fb858] text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-xs cursor-pointer">
+          <button id="reminder-send" type="button" onclick="sendDirectToWhatsApp()" class="flex-1 py-3 px-4 rounded-2xl bg-[#087C43] hover:bg-[#056337] text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-xs cursor-pointer">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-brand-icon="whatsapp"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.768.966-.942 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.174.198-.298.297-.497.1-.198.05-.372-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.009-.372-.011-.57-.011-.198 0-.52.074-.793.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.199 2.096 3.2 5.078 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26C2.17 6.44 6.6 2.01 12.054 2.01a9.82 9.82 0 0 1 6.988 2.9 9.825 9.825 0 0 1 2.893 6.994c-.003 5.448-4.437 9.881-9.885 9.881M20.463 3.488A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.143 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.684 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.481-8.413Z"/></svg>
             <span>Pilih Grup WhatsApp</span>
           </button>
@@ -1145,69 +1232,74 @@ input[aria-invalid="true"]{border-color:#be123c!important;outline:2px solid #fec
   <!-- MODAL 6: DIGITAL RECEIPT / BUKTI TRANSAKSI MODAL          -->
   <!-- ========================================================= -->
   <div id="receipt-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/60 backdrop-blur-xs">
-    <div class="bg-white rounded-t-3xl sm:rounded-3xl border border-stone-200 shadow-2xl w-full max-w-sm overflow-hidden animate-pop-up">
-      <div class="px-5 py-4 border-b border-stone-100 flex items-center justify-between bg-stone-50/70">
-        <div>
-          <h3 class="text-sm font-extrabold text-slate-900">Bukti Transaksi Digital</h3>
-          <p id="rcpt-id" class="text-[11px] text-slate-400 font-mono">ID: TRX-00</p>
-        </div>
-        <button onclick="closeReceiptModal()" class="p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-stone-200/60 cursor-pointer">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
+    <div class="receipt-shell bg-white rounded-t-3xl sm:rounded-3xl w-full max-w-sm animate-pop-up">
+      <header class="receipt-header"><div><h3>Bukti Pencatatan</h3><p>ICSC Pocket · Struk digital</p></div><button type="button" onclick="closeReceiptModal()" aria-label="Tutup struk"><i data-lucide="x"></i></button></header>
+      <div class="receipt-scroll">
+        <article class="receipt-paper">
+          <div class="receipt-brand"><img src="./icon-192.png?v=16042" alt="" width="48" height="48"><div><strong>ICSC Pocket</strong><small>Open Cash Ledger</small></div></div>
+          <div class="receipt-hero"><span id="rcpt-status" class="receipt-status"><i data-lucide="check-circle-2"></i><span id="rcpt-status-text"></span></span><p id="rcpt-merchant"></p><div id="rcpt-amount" class="receipt-amount"></div><p id="rcpt-impact"></p></div>
+          <dl class="receipt-fields">
+            <div><dt>Nomor referensi</dt><dd id="rcpt-id"></dd></div>
+            <div><dt>Tanggal transaksi</dt><dd id="rcpt-date"></dd></div>
+            <div><dt>Kantong dana</dt><dd id="rcpt-pocket"></dd></div>
+            <div><dt>Kategori</dt><dd id="rcpt-category"></dd></div>
+            <div><dt>Lokasi dana</dt><dd id="rcpt-method"></dd></div>
+            <div><dt>PIC / Pelapor</dt><dd id="rcpt-pic"></dd></div>
+            <div id="rcpt-dues-row" hidden><dt>Periode iuran</dt><dd id="rcpt-dues"></dd></div>
+          </dl>
+          <section class="receipt-note"><h4>Keterangan</h4><p id="rcpt-desc"></p></section>
+          <p class="receipt-disclaimer">Bukti pencatatan internal ICSC, bukan bukti transfer bank. Nominal sesuai catatan ledger.</p>
+        </article>
+        <div class="receipt-attachment"><i data-lucide="paperclip"></i><div><strong>Lampiran asli</strong><p id="rcpt-filename"></p></div><a id="rcpt-link" target="_blank" rel="noopener noreferrer" class="hidden">Buka file</a></div>
+        <details id="rcpt-audit" class="receipt-attachment" hidden><summary class="font-bold cursor-pointer">Riwayat koreksi transaksi</summary><div id="rcpt-audit-list"></div></details><p class="receipt-export-info" id="rcpt-export-status" role="status" aria-live="polite"></p>
       </div>
-
-      <div class="p-5 space-y-4">
-        <div class="p-4 rounded-2xl bg-stone-50 border border-dashed border-stone-300 space-y-3">
-          <div class="text-center border-b border-dashed border-stone-200 pb-3">
-            <div id="rcpt-merchant" class="text-xs font-extrabold tracking-wide text-slate-900 uppercase">MERCHANT</div>
-            <div id="rcpt-amount" class="text-2xl font-extrabold text-blue-700 tabular-nums mt-1">Rp 0</div>
-          </div>
-
-          <div class="space-y-2 text-xs">
-            <div class="flex justify-between">
-              <span class="text-slate-400">Tanggal</span>
-              <span id="rcpt-date" class="font-bold text-slate-800 tabular-nums">-</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-slate-400">Kantong</span>
-              <span id="rcpt-pocket" class="font-bold text-blue-700">-</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-slate-400">Kategori</span>
-              <span id="rcpt-category" class="font-bold text-slate-800">-</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-slate-400">Metode</span>
-              <span id="rcpt-method" class="font-bold text-slate-800">-</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-slate-400">PIC Pelapor</span>
-              <span id="rcpt-pic" class="font-bold text-slate-800">-</span>
-            </div>
-          </div>
-
-          <div class="pt-2 border-t border-dashed border-stone-200">
-            <span class="text-[10px] font-bold uppercase text-slate-400 block">Keterangan</span>
-            <p id="rcpt-desc" class="text-xs font-medium text-slate-700 mt-0.5">-</p>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-stone-100 text-[11px] text-slate-600">
-          <i data-lucide="paperclip" class="w-3.5 h-3.5 text-slate-500 shrink-0"></i>
-          <span id="rcpt-filename" class="truncate font-mono">Tanpa lampiran</span>
-          <a id="rcpt-link" target="_blank" rel="noopener noreferrer" class="hidden text-blue-700 font-bold underline shrink-0">Buka file</a>
-        </div>
-
-        <button type="button" onclick="closeReceiptModal()" class="w-full py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold cursor-pointer">
-          Tutup Bukti
-        </button>
-      </div>
+      <footer class="receipt-actions"><button id="rcpt-correct" type="button" onclick="openCorrectionModal()" hidden><i data-lucide="pencil"></i> Koreksi transaksi</button><p id="rcpt-correct-hint" hidden></p>
+        <div class="receipt-action-grid"><button id="rcpt-download" type="button" onclick="downloadReceiptPNG()" disabled><i data-lucide="download"></i> Simpan PNG</button><button id="rcpt-share" type="button" onclick="shareReceiptPNG()" hidden disabled><i data-lucide="share-2"></i> Bagikan gambar</button></div>
+        <button id="rcpt-wa" type="button" onclick="shareReceiptWhatsApp()"><svg class="w-3.5 h-3.5 text-[#16A34A] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-brand-icon="whatsapp"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.768.966-.942 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.174.198-.298.297-.497.1-.198.05-.372-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.009-.372-.011-.57-.011-.198 0-.52.074-.793.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.199 2.096 3.2 5.078 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26C2.17 6.44 6.6 2.01 12.054 2.01a9.82 9.82 0 0 1 6.988 2.9 9.825 9.825 0 0 1 2.893 6.994c-.003 5.448-4.437 9.881-9.885 9.881M20.463 3.488A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.143 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.684 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.481-8.413Z"/></svg> Bagikan teks WhatsApp</button>
+        <p>Periksa penerima sebelum berbagi. Lampiran asli tidak ikut dibagikan.</p>
+      </footer>
     </div>
   </div>
 
   <!-- ========================================================= -->
   <!-- MODAL 8: OPENING BALANCE & HISTORICAL DUES MIGRATION      -->
   <!-- ========================================================= -->
+  <div id="backup-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/60">
+    <section class="backup-shell" aria-labelledby="backup-title">
+      <header class="backup-head"><div><h3 id="backup-title">Backup &amp; Recovery</h3><p>Seluruh tahun · PIN bendahara · Snapshot pengaman</p></div><button type="button" onclick="closeBackupModal()" aria-label="Tutup Backup Center"><i data-lucide="x"></i> Tutup</button></header>
+      <div class="backup-body"><div class="backup-grid">
+        <section class="backup-panel"><h4><i data-lucide="download"></i> Cadangkan database</h4><p>Simpan snapshot JSON transaksi, kantong, seluruh tahun iuran, opname, audit koreksi dan nama lokasi dana.</p><button type="button" class="backup-primary" onclick="exportBackup()">Unduh backup JSON</button><p>File berisi informasi keuangan. Simpan secara privat. PIN, file lampiran asli, dan konfigurasi deployment tidak disertakan.</p><div id="backup-export-info" role="status"></div></section>
+        <section class="backup-panel"><h4><i data-lucide="history"></i> Pulihkan snapshot</h4><p>Pilih file dari database ini. Preview memerlukan PIN dan tidak mengubah data.</p><label>File backup JSON<input id="backup-file" type="file" accept=".json,application/json" onchange="selectBackupFile(event)"></label><p id="backup-file-info" aria-live="polite">Belum ada file.</p><button type="button" id="backup-preview-btn" onclick="previewBackup()" disabled>Validasi &amp; preview</button></section>
+      </div>
+      <section id="backup-review" class="backup-panel" hidden><h4>Perbandingan sebelum pemulihan</h4><p id="backup-preview-info"></p><div id="backup-comparison" class="backup-comparison"></div><p id="backup-warning" class="backup-warning"></p><div id="backup-confirm-fields" hidden><div class="backup-grid"><label>PIC pemulihan<input id="backup-pic" maxlength="100" placeholder="Nama bendahara"></label><label>Alasan pemulihan<input id="backup-reason" maxlength="300" placeholder="Alasan mengembalikan snapshot"></label></div><label>Ketik PULIHKAN untuk mengonfirmasi<input id="backup-confirm" autocomplete="off" placeholder="PULIHKAN"></label><button type="button" class="backup-danger" onclick="restoreBackup()">Pulihkan seluruh database</button></div></section>
+      <p id="backup-status" role="status" aria-live="polite"></p></div>
+      <footer class="backup-foot">Snapshot pengaman privat dibuat sebelum restore. Perubahan setelah tanggal backup akan digantikan.</footer>
+    </section>
+  </div>
+  <div id="integrity-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/60">
+    <section class="integrity-shell" aria-labelledby="integrity-title">
+      <header class="integrity-head"><div><h3 id="integrity-title">Integrity Center</h3><p>Audit data seluruh tahun · Read-only</p></div><button type="button" onclick="closeIntegrityModal()" aria-label="Tutup Integrity Center"><i data-lucide="x"></i> Tutup</button></header>
+      <div class="integrity-body">
+        <p id="integrity-status" role="status" aria-live="polite">Belum diperiksa.</p>
+        <div id="integrity-results" hidden>
+          <div class="integrity-kpis" id="integrity-kpis"></div>
+          <div class="integrity-workspace"><aside class="integrity-side"><h4>Cakupan pemeriksaan</h4><div id="integrity-scope"></div><h4>Saldo hasil rekonstruksi</h4><div id="integrity-balances"></div><p>Saldo dihitung dari catatan, bukan verifikasi rekening bank atau uang fisik.</p></aside>
+            <section class="integrity-list"><div class="integrity-tools"><label>Tingkat temuan<select id="integrity-filter" onchange="renderIntegrityFindings()"><option value="all">Semua</option><option value="critical">Kritis</option><option value="warning">Perlu ditinjau</option><option value="info">Informasi</option></select></label><label>Cari temuan<input id="integrity-search" type="search" placeholder="Referensi atau kategori" oninput="renderIntegrityFindings()"></label></div><p id="integrity-count" role="status"></p><div id="integrity-findings"></div><button id="integrity-more" type="button" onclick="integrityVisible+=40;renderIntegrityFindings(true)" hidden>Tampilkan 40 temuan lagi</button></section>
+          </div>
+        </div>
+      </div>
+      <footer class="integrity-footer"><span>Tidak ada data atau saldo yang diubah.</span><button id="integrity-refresh" type="button" onclick="scanIntegrity()"><i data-lucide="scan-line"></i> Periksa ulang</button></footer>
+    </section>
+  </div>
+  <div id="correction-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/60">
+    <form id="correction-form" class="correction-shell" onsubmit="submitCorrection(event)">
+      <header class="correction-head"><div><h3 class="font-extrabold text-lg text-slate-900">Koreksi Transaksi</h3><p id="correction-ref" class="text-xs text-slate-600 break-all"></p></div><button type="button" onclick="closeCorrectionModal()" aria-label="Tutup koreksi">✕</button></header>
+      <div class="correction-body"><div class="correction-grid">
+        <section class="correction-panel"><h4>Data tercatat</h4><div id="correction-before" class="correction-data"></div><p class="correction-note">Jenis masuk/keluar, ID transaksi dan lampiran asli tidak berubah.</p><h4>Dampak saldo</h4><div id="correction-preview" class="correction-data" aria-live="polite"></div></section>
+        <section class="correction-panel correction-fields"><h4>Data koreksi</h4><label>Tanggal transaksi<input id="correction-date" type="date" required></label><label>Nominal (Rp)<input id="correction-amount" inputmode="numeric" required></label><label>Kategori<input id="correction-category" maxlength="80" required></label><label>Lokasi dana<select id="correction-method"><option value="Tunai">Tunai Fisik</option><option value="Transfer">Saldo Rekening</option></select></label><label>Kantong dana<select id="correction-pocket"></select></label><label>Keterangan<textarea id="correction-description" maxlength="500" rows="2" required></textarea></label><label>Alasan koreksi<textarea id="correction-reason" maxlength="300" rows="2" required></textarea></label><label>PIC koreksi<input id="correction-pic" maxlength="100" required></label><p id="correction-hint" class="correction-note"></p><p id="correction-error" class="correction-error" role="status"></p></section>
+      </div></div><footer class="correction-footer"><button type="button" onclick="closeCorrectionModal(true)">Batal</button><button id="correction-submit" type="submit" disabled>Lanjut ke PIN</button></footer>
+    </form>
+  </div>
   <div id="migration-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/60 backdrop-blur-xs">
     <div class="bg-white rounded-t-3xl sm:rounded-3xl border border-stone-200 shadow-2xl w-full max-w-3xl overflow-hidden animate-pop-up max-h-[92vh] flex flex-col">
       <div class="px-5 py-4 border-b border-stone-100 flex items-center justify-between bg-blue-50/60">
@@ -1361,14 +1453,14 @@ input[aria-invalid="true"]{border-color:#be123c!important;outline:2px solid #fec
 </dialog>
   <dialog id="pin-dialog" aria-labelledby="pin-title" class="fixed inset-0 m-auto w-[min(92vw,360px)] max-h-[90vh] overflow-y-auto rounded-3xl border border-stone-200 p-0 bg-white text-slate-900 shadow-2xl backdrop:bg-slate-900/60">
   <form id="pin-form" class="p-5 space-y-4" autocomplete="off">
-    <div class="flex items-center gap-3"><span class="bg-blue-50 text-blue-700 rounded-xl p-3"><i data-lucide="shield-check" class="w-5 h-5"></i></span><div><h2 id="pin-title" class="font-extrabold text-base">Otorisasi Bendahara</h2><p class="text-xs text-slate-500">PIN diperlukan setiap perubahan.</p></div></div>
+    <div class="flex items-center gap-3"><span class="bg-blue-50 text-blue-700 rounded-xl p-3"><i data-lucide="shield-check" class="w-5 h-5"></i></span><div><h2 id="pin-title" class="font-extrabold text-base">Konfirmasi PIN</h2><p class="text-xs text-slate-500">Masukkan PIN bendahara untuk melanjutkan.</p></div></div>
     <div id="pin-summary" class="bg-stone-50 rounded-xl p-3 text-sm font-bold whitespace-pre-line break-words"></div>
     <label class="block text-xs font-bold text-slate-700" for="pin-input">PIN bendahara (6 digit)</label>
     <div class="pin-entry"><input id="pin-input" type="password" inputmode="none" pattern="[0-9]{6}" maxlength="6" required autocomplete="off" class="pin-native" aria-describedby="pin-count" />
     <div id="pin-dots" aria-hidden="true" class="pin-dots"><span></span><span></span><span></span><span></span><span></span><span></span></div></div><p id="pin-count" class="text-center text-xs text-slate-500" aria-live="polite">0 / 6 digit</p><div id="pin-keypad" class="grid grid-cols-3 gap-2"></div>
     <div id="pin-new-fields" class="hidden space-y-2"><label class="block text-xs font-bold" for="pin-new">PIN baru</label><input id="pin-new" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off" class="w-full rounded-xl border border-stone-300 p-3"/><label class="block text-xs font-bold" for="pin-confirm">Ulangi PIN baru</label><input id="pin-confirm" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off" class="w-full rounded-xl border border-stone-300 p-3"/></div>
     <p id="pin-message" role="alert" class="text-xs text-rose-700"></p>
-    <div class="flex gap-2"><button id="pin-cancel" type="button" class="flex-1 rounded-xl border border-stone-200 p-3 text-xs font-bold">Batal</button><button type="submit" class="flex-1 rounded-xl bg-blue-700 p-3 text-xs font-bold text-white">Otorisasi</button></div>
+    <div class="flex gap-2"><button id="pin-cancel" type="button" class="flex-1 rounded-xl border border-stone-200 p-3 text-xs font-bold">Batal</button><button type="submit" class="flex-1 rounded-xl bg-blue-700 p-3 text-xs font-bold text-white" id="pin-submit">Konfirmasi &amp; Simpan</button></div>
   </form>
 </dialog>
 <script>
@@ -1564,6 +1656,24 @@ function textValue(v,label,max=300){requireRule(typeof v==='string'&&v.trim().le
 function safeId(v){requireRule(typeof v==='string'&&/^[A-Za-z0-9_-]{1,100}$/.test(v),'ID tidak valid.');return v;}
 function validDate(v){requireRule(typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v,'Tanggal tidak valid.');return v;}
 function ledgerTotals(s){let tunai=0,rekening=0;for(const t of s.transactions){if(t.category==='Alokasi Kantong')continue;const a=t.type==='Masuk'?t.amount:-t.amount;if(t.method==='Tunai')tunai+=a;else rekening+=a;}const totalSaldo=tunai+rekening,totalKantong=s.pockets.reduce((a,p)=>a+p.current,0);return {tunai,rekening,totalSaldo,totalKantong,kasUtama:totalSaldo-totalKantong};}
+// Correction: edit current record in place; original values and each revision remain in a bounded audit log.
+function correctionHistory(t){if(!t.correctionAudit)return [];let a;try{a=JSON.parse(t.correctionAudit);}catch(e){throw new Error('Audit koreksi rusak. Hubungi bendahara.');}requireRule(Array.isArray(a)&&a.every(x=>x&&x.before&&x.after&&typeof x.requestId==='string'),'Audit koreksi tidak valid.');return a;}
+function correctionAllowed(t){return !!t&&['Masuk','Keluar'].includes(t.type)&&!['Alokasi Kantong','Saldo Awal','Koreksi Iuran Anggota'].includes(t.category);}
+function correctionSnapshot(t){const v={};for(const k of ['date','type','amount','category','description','method','pocketId','pocketName'])v[k]=t[k];return v;}
+function replayPocketForCorrection(s,key){let n=0;for(let i=s.transactions.length-1;i>=0;i--){const t=s.transactions[i];if(t.pocketId!==key)continue;const a=money(t.amount);requireRule(['Masuk','Keluar'].includes(t.type),'Riwayat kantong tidak valid.');if(t.type==='Masuk')n=money(n+a);else if(t.category==='Alokasi Kantong'){requireRule(n>=a,'Riwayat alokasi kantong tidak dapat direkonsiliasi.');n-=a;}else n=Math.max(0,n-a);}return n;}
+function correctTransaction_(s,p,id,today,pic){
+ const t=s.transactions.find(x=>x.id===p.transactionId);requireRule(correctionAllowed(t),'Transaksi sistem tidak dapat dikoreksi di sini.');const history=correctionHistory(t);requireRule(!history.some(x=>x.requestId===id),'Koreksi sudah tercatat. Muat ulang data.');
+ const before=correctionSnapshot(t),amount=money(p.amount,true),date=validDate(p.date),method=p.method,category=cleanCategory(s,p.category),description=textValue(p.description,'Keterangan',500),reason=textValue(p.reason,'Alasan koreksi',300);
+ requireRule(['Tunai','Transfer'].includes(method),'Lokasi dana tidak valid.');requireRule(typeof p.pocketId==='string','Pilih kantong dana.');
+ if(t.duesMember)requireRule(amount===t.amount&&p.pocketId===t.pocketId&&category===t.category,'Nominal, kategori dan kantong iuran harus dikoreksi melalui modul Iuran.');
+ const changedAllocation=amount!==t.amount||p.pocketId!==t.pocketId;const keys=changedAllocation?[...new Set([t.pocketId,p.pocketId])].filter(k=>k!=='main'):[];
+ for(const key of keys){const a=s.pockets.find(x=>x.id===key);requireRule(a,'Kantong lama atau baru sudah tidak aktif.');requireRule(replayPocketForCorrection(s,key)===a.current,'Riwayat kantong tidak cocok dengan saldo alokasi. Koreksi diblokir.');}
+ let pocketName=t.pocketName;if(p.pocketId!==t.pocketId){const a=s.pockets.find(x=>x.id===p.pocketId);requireRule(p.pocketId==='main'||a,'Kantong tidak ditemukan.');pocketName=a?a.name:'Kas Utama';}
+ Object.assign(t,{date,amount,method,category,description,pocketId:p.pocketId,pocketName});const after=correctionSnapshot(t);requireRule(JSON.stringify(before)!==JSON.stringify(after),'Tidak ada perubahan untuk disimpan.');
+ for(const key of keys)s.pockets.find(x=>x.id===key).current=replayPocketForCorrection(s,key);
+ const totals=ledgerTotals(s);requireRule(totals.tunai>=0&&totals.rekening>=0,'Saldo lokasi dana tidak mencukupi setelah koreksi.');
+ const audit=JSON.stringify([...history,{requestId:id,date:today,pic,reason,before,after}]);requireRule(audit.length<=40000,'Audit mencapai batas penyimpanan. Hubungi bendahara sebelum koreksi lanjutan.');t.correctionAudit=audit;
+}
 function applyLedgerAction(source,action,p,id,today){
  const s=JSON.parse(JSON.stringify(source));s.teamDues.forEach(m=>{m.memberStatus=memberActive(m)?'Active':'Inactive';m.eligibleMonths=validEligibility(m.eligibleMonths);});safeId(id);validDate(today);p=p||{};
  const pic=textValue(p.pic,'PIC / Pelapor',100);
@@ -1574,6 +1684,7 @@ function applyLedgerAction(source,action,p,id,today){
  const balanceCheck=()=>{const b=ledgerTotals(s);requireRule(b.tunai>=0&&b.rekening>=0,'Saldo metode pembayaran tidak mencukupi.');requireRule(s.pockets.every(x=>x.current>=0),'Saldo kantong tidak mencukupi.');};
  const monthIndex=v=>{requireRule(Number.isInteger(v)&&v>=0&&v<12,'Bulan iuran tidak valid.');return v;};
  switch(action){
+ case 'CORRECT_TRANSACTION': {correctTransaction_(s,p,id,today,pic);break;}
  case 'SAVE_LOCATIONS': {const cash=textValue(p.cash,'Nama tunai',40),bank=textValue(p.bank,'Nama rekening',40);requireRule(cash.toLowerCase()!==bank.toLowerCase()&&!/[\x00-\x1f\x7f]/.test(cash+bank),'Nama lokasi harus berbeda dan valid.');s.locations={Tunai:cash,Transfer:bank};break;}
  case 'ADD_TRANSACTION': {
   const amount=money(p.amount,true),date=validDate(p.date),type=p.type,method=p.method;
@@ -1983,8 +2094,10 @@ function applyLedgerAction(source,action,p,id,today){
       more.hidden=shown>=filtered.length;
       document.getElementById('ledger-more').textContent='Tampilkan '+Math.min(LEDGER_PAGE_SIZE,filtered.length-shown)+' transaksi lagi';
 
-      tbody.innerHTML = '';
-      mobileList.innerHTML = '';
+      const mobile = duesMobile();
+      tbody.replaceChildren();
+      mobileList.replaceChildren();
+      const rows = document.createDocumentFragment();
 
       if (filtered.length === 0) {
         emptyState.classList.remove('hidden');
@@ -2000,6 +2113,7 @@ function applyLedgerAction(source,action,p,id,today){
         const iconBg = isMasuk ? 'bg-blue-50 text-blue-700' : 'bg-rose-50 text-rose-600';
         const pocketLabel = trx.pocketName || 'Kas Utama';
 
+        if (!mobile) {
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-stone-50/90 transition';
         tr.innerHTML = `
@@ -2035,7 +2149,8 @@ function applyLedgerAction(source,action,p,id,today){
             </button>
           </td>
         `;
-        tbody.appendChild(tr);
+        rows.appendChild(tr);
+        } else {
 
         const mobRow = document.createElement('button');
         mobRow.type='button';
@@ -2047,60 +2162,73 @@ function applyLedgerAction(source,action,p,id,today){
               <i data-lucide="${isMasuk ? 'arrow-down-left' : 'arrow-up-right'}" class="w-5 h-5"></i>
             </div>
             <div class="min-w-0">
-              <div class="text-xs font-extrabold text-slate-900 truncate">${escapeHTML(trx.description)}</div>
-              <div class="flex items-center gap-1.5 text-[11px] text-slate-400 mt-0.5 flex-wrap">
+              <div class="ledger-description font-extrabold text-slate-900">${escapeHTML(trx.description)}</div>
+              <div class="ledger-meta flex items-center gap-1.5 mt-0.5 flex-wrap">
                 <span class="font-semibold text-blue-700">${escapeHTML(pocketLabel)}</span>
-                <span>•</span>
+                <span class="ledger-meta-separator" aria-hidden="true">•</span>
                 <span>${escapeHTML(trx.pic)}</span>
-                <span>•</span>
+                <span class="ledger-meta-separator" aria-hidden="true">•</span>
                 <span class="tabular-nums">${escapeHTML(formatDateID(trx.date))}</span>
               </div>
             </div>
           </div>
           <div class="text-right shrink-0">
-            <div class="text-xs sm:text-sm font-extrabold tabular-nums ${amountClass}">
+            <div class="ledger-amount font-extrabold tabular-nums ${amountClass}">
               ${amountPrefix}${formatRupiah(trx.amount)}
             </div>
-            <div class="text-[10px] font-semibold text-slate-400 mt-0.5">Lihat Struk ›</div>
+            <div class="ledger-receipt font-semibold mt-0.5">Lihat Struk ›</div>
           </div>
         `;
-        mobileList.appendChild(mobRow);
+        rows.appendChild(mobRow);
+        }
       });
 
+      (mobile ? mobileList : tbody).appendChild(rows);
       queueIcons();
     }
 
+    // Digital Receipt: derived only from existing ledger rows; never performs a mutation.
+    let receiptSession=0, receiptCurrent=null, receiptPNG=null;
+    function receiptModel(trx, remote, ready) {
+      const clean=v=>String(v??'').trim()||'—';
+      const internal=trx.category==='Alokasi Kantong', opening=trx.category==='Saldo Awal';
+      const correction=trx.category==='Koreksi Iuran Anggota';
+      const title=internal?'Perubahan alokasi kantong':opening?'Penyesuaian saldo awal':correction?'Koreksi iuran':trx.type==='Masuk'?'Uang masuk':'Pengeluaran';
+      const impact=internal?'Alokasi internal • total kas tidak berubah':opening?'Penyesuaian saldo • bukan pemasukan rutin':correction?'Penyesuaian catatan iuran dan kas':trx.type==='Masuk'?'Penerimaan kas tercatat':'Pengeluaran kas tercatat';
+      const status=remote?(ready?(trx.correctionAudit?'Tercatat · telah dikoreksi':'Tercatat di ledger'):'Salinan data terakhir'):'Contoh / mode lokal';
+      const dues=trx.duesMember&&Number.isInteger(trx.duesMonth)&&trx.duesMonth>=0&&trx.duesMonth<12?clean(trx.duesMember)+' · '+MONTHS_FULL[trx.duesMonth]+' '+(Number(trx.duesYear)||2026):'';
+      return {id:clean(trx.id),title,impact,status,kind:remote?(ready?'recorded':'stale'):'demo',out:trx.type==='Keluar',amount:(trx.type==='Masuk'?'+':'−')+formatRupiah(trx.amount),date:clean(formatDateID(trx.date)),pocket:clean(trx.pocketName||'Kas Utama'),category:clean(trx.category),method:internal?'Tidak berlaku (alokasi internal)':clean(locationLabel(trx.method)),pic:clean(trx.pic),dues,description:clean(trx.description),attachment:clean(trx.receiptFile||'Tanpa lampiran')+(trx.correctionAudit?' (lampiran asli sebelum koreksi)':'')};
+    }
+    function receiptFields(m){return [['Nomor referensi',m.id],['Tanggal transaksi',m.date],['Kantong dana',m.pocket],['Kategori',m.category],['Lokasi dana',m.method],['PIC / Pelapor',m.pic],...(m.dues?[['Periode iuran',m.dues]]:[])];}
+    function receiptText(m){return ['ICSC POCKET — BUKTI PENCATATAN',m.status,m.title,m.amount,m.impact,'',...receiptFields(m).map(([k,v])=>k+': '+v),'Keterangan: '+m.description,'Lampiran asli: '+m.attachment,'','Bukti pencatatan internal, bukan bukti transfer bank.','https://icsc-pocket.vercel.app/'].join('\n');}
+    function receiptFileName(m){return 'ICSC-'+m.id.replace(/[^a-zA-Z0-9_-]/g,'_').slice(0,110)+'.png';}
+    function receiptWrap(ctx,text,width){const lines=[];for(const paragraph of String(text).split(/\r?\n/)){let line='';for(const word of paragraph.split(/\s+/)){if(!word)continue;if(ctx.measureText(line?line+' '+word:word).width<=width){line=line?line+' '+word:word;continue;}if(line)lines.push(line);line='';for(const ch of word){if(line&&ctx.measureText(line+ch).width>width){lines.push(line);line='';}line+=ch;}}lines.push(line);}return lines;}
+    function receiptCanvas(m,logo){
+      const c=document.createElement('canvas');c.width=720;let ctx=c.getContext('2d');if(!ctx)throw Error('Canvas tidak tersedia.');const W=720,pad=48,content=W-pad*2;let y=48;const ops=[];
+      const text=(str,size,color,weight='400',gap=8)=>{ctx.font=weight+' '+size+'px Arial, sans-serif';for(const line of receiptWrap(ctx,str,content)){const at=y,step=Math.ceil(size*1.38);ops.push(g=>{g.font=weight+' '+size+'px Arial, sans-serif';g.fillStyle=color;g.textBaseline='top';g.fillText(line,pad,at);});y+=step;}y+=gap;};
+      const rule=()=>{const at=y+10;ops.push(g=>{g.fillStyle='#dce6f0';g.fillRect(pad,at,content,2);});y+=30;};
+      const brandY=y;ops.push(g=>{if(logo)g.drawImage(logo,pad,brandY,76,76);g.fillStyle='#002d62';g.font='bold 33px Arial';g.textBaseline='top';g.fillText('ICSC Pocket',pad+94,brandY+4);g.font='20px Arial';g.fillStyle='#53677b';g.fillText('Open Cash Ledger',pad+94,brandY+45);});y+=108;
+      text(m.status,22,m.kind==='recorded'?'#146c48':'#92400e','700');text(m.title,27,'#132c46','700');text(m.amount,42,m.out?'#be3150':'#005ca9','700');text(m.impact,21,'#53677b');rule();
+      for(const [k,v] of receiptFields(m)){text(k,20,'#53677b','400',2);text(v,25,'#132c46','700',14);}rule();text('Keterangan',20,'#53677b','700',4);text(m.description,24,'#132c46','400',16);text('Lampiran asli: '+m.attachment,20,'#53677b');rule();text('Bukti pencatatan internal ICSC, bukan bukti transfer bank.',20,'#53677b');text('icsc-pocket.vercel.app',20,'#005ca9','700');
+      c.height=y+36;ctx=c.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,c.height);ctx.fillStyle='#005ca9';ctx.fillRect(0,0,W,12);for(const draw of ops)draw(ctx);return c;
+    }
+    function receiptLoadLogo(){return new Promise(resolve=>{const img=new Image();let timer;const done=v=>{clearTimeout(timer);img.onload=img.onerror=null;resolve(v);};img.onload=()=>done(img);img.onerror=()=>done(null);timer=setTimeout(()=>done(null),2500);img.src='./icon-192.png?v=16042';});}
+    function receiptSetExportStatus(t){document.getElementById('rcpt-export-status').textContent=t;}
+    async function prepareReceiptPNG(m,session){try{const logo=await receiptLoadLogo();if(session!==receiptSession)return;const canvas=receiptCanvas(m,logo);const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(session!==receiptSession)return;if(!blob)throw Error('Gambar tidak dapat dibuat.');receiptPNG=blob;document.getElementById('rcpt-download').disabled=false;let share=false;try{share=typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&navigator.canShare({files:[new File([blob],receiptFileName(m),{type:'image/png'})]});}catch{}const b=document.getElementById('rcpt-share');b.hidden=!share;b.disabled=!share;receiptSetExportStatus(share?'Struk siap disimpan atau dibagikan.':'Struk siap disimpan. Untuk berbagi gambar, lampirkan PNG secara manual.');}catch(e){if(session===receiptSession)receiptSetExportStatus('Gambar tidak tersedia. Anda masih dapat membagikan teks struk.');}}
     function openReceiptModal(trxId) {
-      const trx = appState.transactions.find(t => t.id === trxId);
-      if (!trx) return;
-      document.getElementById('rcpt-id').textContent = `ID: ${escapeHTML(trx.id)}`;
-      document.getElementById('rcpt-merchant').textContent = trx.merchant || 'ICSC CASH LEDGER';
-      const amtEl = document.getElementById('rcpt-amount');
-      amtEl.textContent = `${trx.type === 'Masuk' ? '+' : '-'}${formatRupiah(trx.amount)}`;
-      amtEl.className = `text-2xl font-extrabold tabular-nums mt-1 ${trx.type === 'Masuk' ? 'text-blue-700' : 'text-rose-600'}`;
-      document.getElementById('rcpt-date').textContent = formatDateID(trx.date);
-      document.getElementById('rcpt-pocket').textContent = trx.pocketName || 'Kas Utama';
-      document.getElementById('rcpt-category').textContent = trx.category;
-      document.getElementById('rcpt-method').textContent = locationLabel(trx.method);
-      document.getElementById('rcpt-pic').textContent = trx.pic;
-      document.getElementById('rcpt-desc').textContent = trx.description;
-      document.getElementById('rcpt-filename').textContent = trx.receiptFile || 'Tanpa lampiran';
-      const link = document.getElementById('rcpt-link'); link.classList.add('hidden'); link.removeAttribute('href');
-      if (/^https:\/\/drive\.google\.com\//.test(trx.receiptUrl||'') || (!REMOTE && /^data:(image\/(jpeg|png|webp|gif)|application\/pdf);base64,/.test(trx.receiptUrl||''))) {
-        if(trx.receiptUrl.startsWith('data:')) {link.href=trx.receiptUrl; link.download=trx.receiptFile||'lampiran';} else {link.href=trx.receiptUrl;link.removeAttribute('download');} link.classList.remove('hidden');
-      }
-
-      const modal = document.getElementById('receipt-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      queueIcons();
+      const trx=appState.transactions.find(t=>t.id===trxId);if(!trx)return;
+      renderCorrectionAudit(trx);const m=receiptModel(trx,REMOTE,onlineReady),session=++receiptSession;receiptCurrent=m;receiptPNG=null;
+      for(const [id,value] of Object.entries({id:m.id,merchant:m.title,amount:m.amount,date:m.date,pocket:m.pocket,category:m.category,method:m.method,pic:m.pic,desc:m.description,filename:m.attachment,dues:m.dues,impact:m.impact,'status-text':m.status}))document.getElementById('rcpt-'+id).textContent=value;
+      document.getElementById('rcpt-status').dataset.kind=m.kind;document.getElementById('rcpt-amount').dataset.kind=m.out?'out':'in';document.getElementById('rcpt-dues-row').hidden=!m.dues;
+      const link=document.getElementById('rcpt-link');link.classList.add('hidden');link.removeAttribute('href');link.removeAttribute('download');
+      if(/^https:\/\/drive\.google\.com\//.test(trx.receiptUrl||'')||(!REMOTE&&/^data:(image\/(jpeg|png|webp|gif)|application\/pdf);base64,/.test(trx.receiptUrl||''))){link.href=trx.receiptUrl;if(trx.receiptUrl.startsWith('data:'))link.download=trx.receiptFile||'lampiran';link.classList.remove('hidden');}
+      document.getElementById('rcpt-download').disabled=true;const share=document.getElementById('rcpt-share');share.hidden=true;share.disabled=true;receiptSetExportStatus('Menyiapkan gambar struk…');
+      const modal=document.getElementById('receipt-modal');modal.classList.remove('hidden');modal.classList.add('flex');modal.querySelector('.receipt-scroll').scrollTop=0;queueIcons();void prepareReceiptPNG(m,session);
     }
-
-    function closeReceiptModal() {
-      const modal = document.getElementById('receipt-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
+    function closeReceiptModal(){++receiptSession;receiptCurrent=null;receiptPNG=null;const modal=document.getElementById('receipt-modal');modal.classList.add('hidden');modal.classList.remove('flex');document.getElementById('rcpt-link').removeAttribute('href');}
+    function downloadReceiptPNG(){if(!receiptCurrent||!receiptPNG)return;let url;try{url=URL.createObjectURL(receiptPNG);const a=document.createElement('a');a.href=url;a.download=receiptFileName(receiptCurrent);document.body.append(a);a.click();a.remove();receiptSetExportStatus('Permintaan unduh PNG dikirim ke browser. Periksa folder unduhan.');}catch{receiptSetExportStatus('Unduhan tidak dapat dimulai. Coba bagikan teks.');}finally{if(url)setTimeout(()=>URL.revokeObjectURL(url),30000);}}
+    async function shareReceiptPNG(){if(!receiptCurrent||!receiptPNG)return;const session=receiptSession;try{const file=new File([receiptPNG],receiptFileName(receiptCurrent),{type:'image/png'});if(!navigator.canShare?.({files:[file]})||typeof navigator.share!=='function')throw Error('not supported');await navigator.share({files:[file],title:'Bukti pencatatan ICSC Pocket'});if(session===receiptSession)receiptSetExportStatus('Struk diteruskan ke fitur berbagi perangkat.');}catch(e){if(session===receiptSession)receiptSetExportStatus(e.name==='AbortError'?'Berbagi dibatalkan.':'Tidak dapat berbagi gambar. Simpan PNG lalu lampirkan secara manual.');}}
+    function shareReceiptWhatsApp(){if(!receiptCurrent)return;window.open('https://wa.me/?text='+encodeURIComponent(receiptText(receiptCurrent)),'_blank','noopener,noreferrer');}
 
     // =========================================================
     // DIRECT ENTRY TRANSACTION MODAL
@@ -2133,6 +2261,15 @@ function applyLedgerAction(source,action,p,id,today){
     function updateOpnamePic(){const sel=document.getElementById('opname-pic'),input=document.getElementById('opname-pic-manual'),manual=sel.value==='OTHER';input.classList.toggle('hidden',!manual);input.required=manual;if(!manual)input.value=sel.options[sel.selectedIndex]?.text||'';}
 
     let trxIsDues=false, trxReturnFocus=null;
+    let correctionId=null,correctionRevision=null,correctionReady=false;
+    function correctionRows(el,rows){el.replaceChildren();for(const [label,value] of rows){const div=document.createElement('div'),a=document.createElement('span'),b=document.createElement('strong');a.textContent=label;b.textContent=value;div.append(a,b);el.append(div);}}
+    function correctionDetails(t){return [['Tanggal',formatDateID(t.date)],['Jenis',t.type],['Nominal',formatRupiah(t.amount)],['Kategori',t.category],['Lokasi',locationLabel(t.method)],['Kantong',t.pocketName],['Keterangan',t.description]];}
+    function renderCorrectionAudit(t){const list=document.getElementById('rcpt-audit-list'),details=document.getElementById('rcpt-audit'),button=document.getElementById('rcpt-correct'),hint=document.getElementById('rcpt-correct-hint');list.replaceChildren();details.open=false;let history=[];try{history=correctionHistory(t);}catch(e){const n=document.createElement('p');n.textContent=e.message;list.append(n);details.hidden=false;button.hidden=true;hint.hidden=true;return;}details.hidden=!history.length;for(const item of history.slice().reverse()){const n=document.createElement('div');n.className='correction-audit-entry';const fields=correctionDetails(item.before),after=correctionDetails(item.after);n.textContent=item.date+' · '+item.pic+'\nAlasan: '+item.reason+'\n'+fields.map(([k,v],i)=>v!==after[i][1]?k+': '+v+' → '+after[i][1]:'').filter(Boolean).join('\n');list.append(n);}button.hidden=!(REMOTE&&onlineReady&&pinReady&&correctionReady&&correctionAllowed(t));hint.hidden=!button.hidden;hint.textContent=!correctionAllowed(t)?'Gunakan modul asal untuk koreksi transaksi sistem.':!correctionReady?'Backend perlu diperbarui untuk fitur koreksi.':'Koreksi membutuhkan koneksi dan PIN.';}
+    function correctionPayload(){return {transactionId:correctionId,date:val('correction-date'),amount:parseRupiahInput(val('correction-amount')),category:val('correction-category'),method:val('correction-method'),pocketId:val('correction-pocket'),description:val('correction-description'),reason:val('correction-reason'),pic:val('correction-pic')};}
+    function previewCorrection(){const el=document.getElementById('correction-preview'),err=document.getElementById('correction-error'),btn=document.getElementById('correction-submit');btn.disabled=true;try{requireRule(correctionRevision===revisionToken&&onlineReady&&pinReady&&correctionReady,'Data berubah. Buka ulang koreksi.');const p=correctionPayload(),next=applyLedgerAction(appState,'CORRECT_TRANSACTION',p,'preview-correction',todayID()),a=ledgerTotals(appState),b=ledgerTotals(next);const rows=[['Total kas',formatRupiah(a.totalSaldo)+' → '+formatRupiah(b.totalSaldo)], [locationLabel('Tunai'),formatRupiah(a.tunai)+' → '+formatRupiah(b.tunai)],[locationLabel('Transfer'),formatRupiah(a.rekening)+' → '+formatRupiah(b.rekening)],['Kas Utama',formatRupiah(a.kasUtama)+' → '+formatRupiah(b.kasUtama)]];for(const k of next.pockets){const old=appState.pockets.find(x=>x.id===k.id);if(old&&old.current!==k.current)rows.push([k.name,formatRupiah(old.current)+' → '+formatRupiah(k.current)]);}correctionRows(el,rows);err.textContent='';btn.disabled=false;return p;}catch(e){el.textContent='Isi perubahan dan alasan untuk melihat preview.';err.textContent=e.message;return null;}}
+    function openCorrectionModal(){if(busy||!onlineReady||!pinReady||!correctionReady||!receiptCurrent)return;const t=appState.transactions.find(x=>x.id===receiptCurrent.id);if(!correctionAllowed(t))return;correctionId=t.id;correctionRevision=revisionToken;closeReceiptModal();document.getElementById('correction-ref').textContent=t.id;correctionRows(document.getElementById('correction-before'),correctionDetails(t));const fields={date:t.date,amount:String(t.amount),category:t.category,method:t.method,description:t.description,reason:'',pic:''};for(const [k,v] of Object.entries(fields))document.getElementById('correction-'+k).value=v;const select=document.getElementById('correction-pocket');select.replaceChildren();for(const k of [{id:'main',name:'Kas Utama'},...appState.pockets]){const opt=document.createElement('option');opt.value=k.id;opt.textContent=k.name;select.append(opt);}if(!Array.from(select.options).some(o=>o.value===t.pocketId)){const opt=document.createElement('option');opt.value=t.pocketId;opt.textContent=t.pocketName+' (tidak aktif)';select.append(opt);}select.value=t.pocketId;for(const o of document.getElementById('correction-method').options)o.textContent=locationLabel(o.value);for(const k of ['amount','category','pocket'])document.getElementById('correction-'+k).disabled=!!t.duesMember;document.getElementById('correction-hint').textContent=t.duesMember?'Untuk perubahan nominal atau kantong iuran gunakan koreksi pada modul Iuran.':'Koreksi mengubah catatan, bukan membuat transfer baru.';const modal=document.getElementById('correction-modal');modal.classList.remove('hidden');modal.classList.add('flex');modal.querySelector('.correction-body').scrollTop=0;previewCorrection();}
+    function closeCorrectionModal(back=false){if(busy)return;const id=correctionId,modal=document.getElementById('correction-modal');modal.classList.add('hidden');modal.classList.remove('flex');correctionId=null;correctionRevision=null;if(back===true&&id)openReceiptModal(id);}
+    async function submitCorrection(e){e.preventDefault();if(busy)return;const p=previewCorrection();if(!p)return;const id=correctionId;if(await mutate('CORRECT_TRANSACTION',p)){closeCorrectionModal();openReceiptModal(id);}else if(!onlineReady)previewCorrection();}
     function openTransactionModal(defaultType = 'Keluar', preferredPocket = '') {
       if(busy||!onlineReady||!pinReady)return showToast('Koneksi dan otorisasi bendahara harus siap.','error');
       trxReturnFocus=document.activeElement;
@@ -2142,25 +2279,25 @@ function applyLedgerAction(source,action,p,id,today){
       const pocketSelect = document.getElementById('trx-pocket');
       pocketSelect.replaceChildren(new Option('Pilih sumber / tujuan alokasi…',''),new Option('Umum / Operasional','main'));
       appState.pockets.forEach(p => pocketSelect.add(new Option(`${p.emoji} ${p.name} · ${formatRupiah(p.current)}`,p.id)));
-      pocketSelect.value = defaultType==='Keluar'&&appState.pockets.length ? '' : 'main';
-      if(preferredPocket && Array.from(pocketSelect.options).some(o=>o.value===preferredPocket))pocketSelect.value=preferredPocket;
+      pocketSelect.value = ''; // Pilihan alokasi harus dikonfirmasi secara eksplisit.
+      const origin=appState.pockets.find(p=>p.id===preferredPocket);document.getElementById('trx-pocket-context').textContent=origin?'Dibuka dari '+origin.name+' — pilih alokasi untuk konfirmasi.':'';
 
       document.getElementById('trx-date').value = todayID();
       clearTrxReceipt();
-      document.getElementById('trx-method').value='Transfer';
+      document.getElementById('trx-method').value='';
       document.getElementById('trx-pic').value='';
       document.getElementById('trx-amount').value = '';
       document.getElementById('trx-desc').value = '';
       document.getElementById('trx-dues-member').value = 'NONE';
-      document.getElementById('trx-dues-month').value = String(defaultDuesMonth());
+      document.getElementById('trx-dues-month').value = '';
       lastAutoGeneratedDesc = '';
       document.getElementById('receipt-file-label').textContent = 'Upload Foto Struk / Bukti Transfer';
       setFormTrxType(defaultType);
-      if(preferredPocket && Array.from(pocketSelect.options).some(o=>o.value===preferredPocket))pocketSelect.value=preferredPocket;
       updateTransactionAllocationPreview();
       refreshAllSearchableSelects();
 
       const modal = document.getElementById('transaction-modal');
+      modal.querySelectorAll('button[aria-invalid]').forEach(b=>b.removeAttribute('aria-invalid'));
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       document.getElementById('trx-scroll').scrollTop=0;
@@ -2190,18 +2327,19 @@ function applyLedgerAction(source,action,p,id,today){
       if (type === 'Keluar') {
         btnKeluar.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 bg-rose-600 text-white shadow-xs transition cursor-pointer';
         btnMasuk.className = 'py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900 transition cursor-pointer';
-        catSelect.value = 'Konsumsi Rapat';
+        catSelect.value = '';
         setIncomeKind(false);
       } else {
         btnMasuk.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 bg-blue-700 text-white shadow-xs transition cursor-pointer';
         btnKeluar.className = 'py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900 transition cursor-pointer';
-        catSelect.value = 'Operasional Lainnya';
+        catSelect.value = '';
         setIncomeKind(false);
       }
       const sel=document.getElementById('trx-pocket');
       document.getElementById('trx-pocket-label').textContent=type==='Keluar'?'Sumber alokasi pengeluaran':'Tujuan alokasi pemasukan';
-      if(type==='Masuk'&&!sel.value)sel.value='main';
-      if(type==='Keluar'&&appState.pockets.length&&sel.value==='main')sel.value='';
+      sel.value='';
+      document.getElementById('trx-method').value='';
+      document.getElementById('trx-dues-month').value='';
       refreshAllSearchableSelects();
       updateTransactionAllocationPreview();
       queueIcons();
@@ -2212,8 +2350,8 @@ function applyLedgerAction(source,action,p,id,today){
       const section=document.getElementById('dues-payment-section'),member=document.getElementById('trx-dues-member'),cat=document.getElementById('trx-category'),desc=document.getElementById('trx-desc');
       section.classList.toggle('hidden',!trxIsDues);section.inert=!trxIsDues;
       document.getElementById('trx-kind-dues').setAttribute('aria-pressed',String(trxIsDues));document.getElementById('trx-kind-general').setAttribute('aria-pressed',String(!trxIsDues));
-      if(trxIsDues){cat.value='Iuran Rutin';handleDuesSelectionChange();}
-      else{member.value='NONE';if(desc.value===lastAutoGeneratedDesc)desc.value='';lastAutoGeneratedDesc='';if(val('trx-type-input')==='Masuk'&&cat.value==='Iuran Rutin')cat.value='Operasional Lainnya';}
+      if(trxIsDues){if(cat.value!=='Iuran Rutin')cat.value='';handleDuesSelectionChange();}
+      else{member.value='NONE';if(desc.value===lastAutoGeneratedDesc)desc.value='';lastAutoGeneratedDesc='';if(val('trx-type-input')==='Masuk'&&cat.value==='Iuran Rutin')cat.value='';document.getElementById('trx-dues-month').value='';}
       refreshAllSearchableSelects();updateTransactionAllocationPreview();
     }
     function syncTrxCategoryKind(){if(val('trx-type-input')!=='Masuk')return;const isDues=val('trx-category')==='Iuran Rutin';if(isDues!==trxIsDues)setIncomeKind(isDues);}
@@ -2228,8 +2366,9 @@ function applyLedgerAction(source,action,p,id,today){
       const type=val('trx-type-input'),amount=amt('trx-amount'),id=val('trx-pocket'),method=val('trx-method'),m=transactionPreviewModel(appState,type,amount,id,method);
       const row=(label,value,total=false)=>{const d=document.createElement('div'),l=document.createElement('span'),r=document.createElement('strong');d.className='trx-preview-row'+(total?' trx-preview-total':'');l.textContent=label;r.textContent=value;d.append(l,r);return d;};
       const note=(text,kind='')=>{const n=document.createElement('p');n.className='trx-preview-note '+kind;n.textContent=text;return n;};
-      el.replaceChildren(row('Total kas saat ini',formatRupiah(m.before)),row(locationLabel(method)+' saat ini',formatRupiah(m.physical)));
-      if(!id){el.append(note('Pilih sumber / tujuan alokasi sebelum menyimpan.'));return;}
+      el.replaceChildren(row('Total kas saat ini',formatRupiah(m.before)));
+      if(!id||!method||!val('trx-category')){el.append(note('Pilih alokasi, kategori, dan lokasi dana untuk melihat ringkasan.'));return;}
+      el.append(row(locationLabel(method)+' saat ini',formatRupiah(m.physical)));
       if(!Number.isFinite(amount)){el.append(note('Nominal tidak valid. Gunakan angka rupiah positif.','error'));return;}
       if(!amount){el.append(note('Masukkan nominal untuk melihat perkiraan saldo.'));return;}
       el.append(row(type==='Keluar'?'Pengeluaran':'Pemasukan',(type==='Keluar'?'− ':'+ ')+formatRupiah(amount)),row(locationLabel(method)+' setelah transaksi',formatRupiah(m.physicalAfter)));
@@ -2264,7 +2403,7 @@ function applyLedgerAction(source,action,p,id,today){
       const member = appState.teamDues[memberIdx];
       if (!member) return;
 
-      catSelect.value = 'Iuran Rutin';
+      if(!Number.isInteger(monthIdx)||monthIdx<0||monthIdx>11){hintEl.textContent='Pilih bulan iuran terlebih dahulu.';if(descInput.value===lastAutoGeneratedDesc)descInput.value='';lastAutoGeneratedDesc='';return;}
       refreshAllSearchableSelects();
 
 
@@ -2289,12 +2428,20 @@ function applyLedgerAction(source,action,p,id,today){
       document.getElementById('trx-receipt-size').textContent=(file.size/1024).toLocaleString('id-ID',{maximumFractionDigits:1})+' KB';document.getElementById('trx-receipt-meta').hidden=false;
     }
 
+    function transactionChoiceError(p,isDues,month){
+      if(!p.pocketId)return {id:'trx-pocket',message:'Pilih sumber / tujuan alokasi terlebih dahulu.'};
+      if(!p.category)return {id:'trx-category',message:'Pilih kategori transaksi terlebih dahulu.'};
+      if(!['Tunai','Transfer'].includes(p.method))return {id:'trx-method',message:'Pilih lokasi dana / metode pembayaran terlebih dahulu.'};
+      if(isDues&&p.type==='Masuk'){if(p.category!=='Iuran Rutin')return {id:'trx-category',message:'Pilih kategori Iuran Rutin untuk pembayaran anggota.'};if(!p.duesMember)return {id:'trx-dues-member',message:'Pilih anggota pembayar iuran.'};if(!/^(?:[0-9]|1[01])$/.test(String(month)))return {id:'trx-dues-month',message:'Pilih bulan iuran terlebih dahulu.'};}
+      return null;
+    }
     async function submitTransaction(e) {
       e.preventDefault(); if(busy) return;
       const type=val('trx-type-input'), m=val('trx-dues-member'), member=type==='Masuk'&&trxIsDues&&m!=='NONE'?appState.teamDues[Number(m)]:null;
-      if(type==='Masuk'&&trxIsDues&&!member)return showToast('Pilih anggota pembayar iuran terlebih dahulu.','error');
+      if(type==='Masuk'&&trxIsDues&&!member){const trigger=document.getElementById('ss-trigger-trx-dues-member');trigger?.setAttribute('aria-invalid','true');trigger?.focus({preventScroll:false});return showToast('Pilih anggota pembayar iuran terlebih dahulu.','error');}
       const payload={type,date:val('trx-date'),amount:amt('trx-amount'),pocketId:val('trx-pocket'),category:val('trx-category'),method:val('trx-method'),pic:val('trx-pic'),description:val('trx-desc'),duesMember:member?member.name:'',duesMonth:member?Number(val('trx-dues-month')):-1,duesYear};
-      if(!payload.pocketId)return showToast('Pilih sumber / tujuan alokasi terlebih dahulu.','error');
+      const missing=transactionChoiceError(payload,trxIsDues,val('trx-dues-month'));
+      if(missing){const trigger=document.getElementById('ss-trigger-'+missing.id);trigger?.setAttribute('aria-invalid','true');trigger?.focus({preventScroll:false});return showToast(missing.message,'error');}
       try{applyLedgerAction(appState,'ADD_TRANSACTION',payload,'preview-'+Date.now(),todayID());}catch(err){return showToast(err.message,'error');}
       const file=document.getElementById('trx-receipt-file').files[0];
       if(await mutate('ADD_TRANSACTION',payload,file)) closeTransactionModal();
@@ -2514,11 +2661,11 @@ function applyLedgerAction(source,action,p,id,today){
         const tr = desktop ? document.createElement('tr') : null;
         if(tr)tr.className = 'hover:bg-stone-50/80 transition';
 
-        let cellsHtml = `
+        let cellsHtml = desktop ? `
           <td class="py-3 px-4 sticky left-0 bg-white z-10 font-bold text-slate-900 border-r border-stone-200 whitespace-nowrap">
             <button type="button" class="text-blue-800 underline text-left font-bold" onclick="openMemberProfile(${mIdx})">${escapeHTML(member.name)}</button><div class="text-[10px] font-medium ${memberActive(member)?'text-blue-700':'text-slate-500'}">${memberActive(member)?'Aktif':'Nonaktif'} · ${formatRupiah(member.rate)}/bln</div>
           </td>
-        `;
+        ` : '';
 
         member.status.forEach((paidAmt, monthIdx) => {
           const eligible=memberEligible(member,monthIdx);if(eligible&&monthIdx<=cutoff)totalSlots++;
@@ -2529,6 +2676,7 @@ function applyLedgerAction(source,action,p,id,today){
             totalCollectedRupiah += paidAmt;
           }
 
+          if (!desktop) return;
           const dueNow=eligible&&monthIdx<=cutoff;
           const pillClass = isPaid
             ? 'bg-blue-100 text-blue-900 border-blue-200 hover:bg-blue-200/80'
@@ -2543,7 +2691,7 @@ function applyLedgerAction(source,action,p,id,today){
           `;
         });
 
-        cellsHtml += `
+        if (desktop) cellsHtml += `
           <td class="py-3 px-4 text-right font-extrabold text-slate-900 tabular-nums border-l border-stone-200 whitespace-nowrap">
             ${formatRupiah(memberPaidTotal)}
           </td>
@@ -2629,89 +2777,73 @@ function applyLedgerAction(source,action,p,id,today){
       const input=document.getElementById('edit-amount');input.dataset.previous=previous;input.dataset.rate=m.rate||DEFAULT_DUES_FEE;input.addEventListener('input',correctionPreview);refreshAllSearchableSelects();correctionPreview();const payload=await promise;if(payload)await mutate('UPDATE_DUES',payload);
     }
 
+    // Read-only reminder engine. Eligibility belongs to the selected historical month,
+    // not the current membership status or current tariff.
+    function reminderModel(members,month,cutoff){
+      if(!Number.isInteger(month)||month<0||month>11)throw new Error('Periode iuran tidak valid.');
+      const rows=members.map(m=>({name:m.name,eligible:memberEligible(m,month),amount:Number(m.status[month])||0}));
+      const eligible=rows.filter(m=>m.eligible),recorded=eligible.filter(m=>m.amount>0).length;
+      const future=month>cutoff;
+      const pendingMembers=eligible.filter(m=>m.amount<=0);
+      return {rows,total:rows.reduce((n,m)=>n+m.amount,0),eligible:eligible.length,recorded,exempt:rows.length-eligible.length,pending:pendingMembers.length,pendingMembers,future};
+    }
+    function reminderPeriodFlow(transactions,year,month){
+      const prefix=String(year)+'-'+String(month+1).padStart(2,'0');let income=0,expense=0;
+      for(const t of transactions){if(!String(t.date).startsWith(prefix+'-')||['Alokasi Kantong','Saldo Awal'].includes(t.category))continue; if(t.type==='Masuk')income+=Number(t.amount)||0;else if(t.type==='Keluar')expense+=Number(t.amount)||0;}
+      return {income,expense};
+    }
+    function reminderMessage(kind,model,period,date,stats,pockets,flow,person){
+      const url='https://icsc-pocket.vercel.app/';
+      const contact='Jika sudah membayar tetapi belum tercatat, mohon kirim bukti pembayaran atau konfirmasi ke bendahara. Pencatatan dilakukan oleh bendahara melalui ICSC Pocket.';
+      const pendingText=model.future?'Belum ada setoran (periode mendatang, bukan tunggakan)':'Belum bayar (belum tercatat)';
+      const status=model.eligible===0?'Tidak ada anggota yang wajib iuran pada periode ini.':model.pending===0?'Terima kasih, seluruh anggota yang wajib iuran sudah memiliki setoran tercatat.':model.future?'Periode ini masih mendatang; belum perlu menagih pembayaran. Daftar di atas hanya informasi.':'Mohon rekan-rekan yang belum membayar dapat melakukan transfer atau setor tunai kepada bendahara. Terima kasih atas kerja samanya. 🙏';
+      if(kind==='personal'){
+        if(!person)return '';
+        const name=String(person.name).replace(/[\r\n*_~`]/g,' ').trim();
+        const info=person.amount>0?'Setoran yang tercatat untuk periode ini: '+formatRupiah(person.amount)+'. Terima kasih.':!person.eligible?'Pada periode ini tidak ada kewajiban iuran.':model.future?'Periode ini masih mendatang; ini hanya informasi, bukan penagihan.':'Saat ini belum ada setoran tercatat untuk periode tersebut. Jika berkenan, silakan berkoordinasi dengan bendahara sesuai waktu yang nyaman.';
+        return `Halo ${name}, izin menyampaikan informasi iuran ICSC periode ${period}.\n\n${info}\n\n${contact}\n\nTerima kasih 🙏\n${url}`;
+      }
+      const names=model.pendingMembers.map((m,i)=>`${i+1}. ${String(m.name).replace(/[\r\n*_~`\u2028\u2029]/g,' ').replace(/\s+/g,' ').trim()}`).join('\n');
+      const list=model.pending>0?`\n\n*${model.future?'Daftar belum setor (periode mendatang)':'Daftar belum bayar'} (${model.pending} orang):*\n${names}`:'';
+      const summary=`🔔 *IURAN ${period.toUpperCase()}*\n• Total setoran tercatat: *${formatRupiah(model.total)}*\n• Sudah ada setoran: ${model.recorded}/${model.eligible} anggota\n• ${pendingText}: ${model.pending} anggota\n• Tidak wajib bulan ini: ${model.exempt}${list}\n\n${status}`;
+      const cash=kind==='recap'?`💰 *POSISI SALDO SAAT INI (${date})*\n• Total saldo kas: ${formatRupiah(stats.totalSaldo)}\n• Kas Utama: ${formatRupiah(stats.kasUtama)}\n• Total Kantong Dana: ${formatRupiah(stats.totalKantong)}\n${pockets.map(p=>'  • '+p.name+': '+formatRupiah(p.current)).join('\n')||'Belum ada kantong.'}\n\n*ARUS KAS ${period.toUpperCase()}*\n• Pemasukan: +${formatRupiah(flow.income)}\n• Pengeluaran: -${formatRupiah(flow.expense)}\n\n`:'';
+      return `📊 *${kind==='recap'?'UPDATE KAS & IURAN TIM ICSC':'PENGINGAT IURAN TIM ICSC'}*\nPeriode: *${period}*\n━━━━━━━━━━━━━━━━━━━━\n\n${cash}${summary}\n\n${contact}\n\n📱 Pantau saldo kas, mutasi, kantong dan iuran melalui *ICSC Pocket*:\n${url}`;
+    }
     function openBlastWAModal() {
-      if(busy||!onlineReady)return showToast("Data belum siap.","error");
-      generateBlastWAMessage();
-      refreshAllSearchableSelects();
-      const modal = document.getElementById('blast-wa-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      queueIcons();
+      if(busy||!onlineReady)return showToast('Data belum siap.','error');
+      document.getElementById('reminder-kind').value='recap';
+      const month=document.getElementById('blast-month-select');month.value=String(duesMonthView>=0?duesMonthView:defaultDuesMonth());
+      const person=document.getElementById('reminder-person');person.replaceChildren(new Option('Pilih anggota...',''),...appState.teamDues.map((m,i)=>new Option(m.name,String(i))));
+      generateBlastWAMessage();refreshAllSearchableSelects();
+      const modal=document.getElementById('blast-wa-modal');modal.classList.remove('hidden');modal.classList.add('flex');queueIcons();
     }
-
-    function closeBlastWAModal() {
-      const modal = document.getElementById('blast-wa-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+    function closeBlastWAModal(){const modal=document.getElementById('blast-wa-modal');modal.classList.add('hidden');modal.classList.remove('flex');}
+    function generateBlastWAMessage(){
+      const month=Number(document.getElementById('blast-month-select').value),kind=document.getElementById('reminder-kind').value;
+      const model=reminderModel(appState.teamDues,month,duesCutoff(todayID())),period=MONTHS_FULL[month]+' '+duesYear;
+      const personal=kind==='personal',idx=document.getElementById('reminder-person').value;
+      document.getElementById('reminder-person-wrap').hidden=!personal;
+      document.getElementById('reminder-send').hidden=personal;
+      document.getElementById('reminder-share-note').textContent=personal?'Salin pesan dan tempel hanya pada chat pribadi anggota. Pesan tidak dikirim otomatis.':'Periksa daftar nama, pilih grup ICSC di WhatsApp, lalu tekan Kirim. Pesan tidak dikirim otomatis.';
+      document.getElementById('reminder-total').textContent=formatRupiah(model.total);
+      document.getElementById('reminder-recorded').textContent=model.recorded+' / '+model.eligible;
+      document.getElementById('blast-unpaid-pill').textContent=String(model.pending);
+      document.getElementById('reminder-exempt').textContent=String(model.exempt);
+      document.getElementById('reminder-pending-label').textContent=model.future?'Belum setor (mendatang)':'Belum bayar (belum tercatat)';
+      document.getElementById('reminder-period-note').textContent=model.future?'Periode mendatang — bukan tunggakan.':personal?'Pesan personal hanya untuk chat pribadi.':'Daftar belum bayar hanya berisi anggota yang wajib iuran dan belum memiliki setoran. Periksa nama sebelum membagikan.';
+      document.getElementById('blast-wa-textarea').value=reminderMessage(kind,model,period,formatDateID(todayID()),kind==='recap'?calculateBalances():null,appState.pockets,kind==='recap'?reminderPeriodFlow(appState.transactions,duesYear,month):null,idx===''?null:model.rows[Number(idx)]);
     }
-
-    function generateBlastWAMessage() {
-      const monthIdx = parseInt(document.getElementById('blast-month-select').value, 10);
-      const monthName = MONTHS_FULL[monthIdx];
-      const stats = calculateBalances();
-
-      const unpaidMembers = [];
-      const paidMembers = [];
-
-      appState.teamDues.filter(m=>memberEligible(m,monthIdx)).forEach(m => {
-        if ((m.status[monthIdx] || 0) > 0) {
-          paidMembers.push(`${m.name} (${formatShortK(m.status[monthIdx])})`);
-        } else {
-          unpaidMembers.push(m.name);
-        }
-      });
-
-      document.getElementById('blast-unpaid-pill').textContent = `${unpaidMembers.length} Belum Bayar`;
-
-      const pocketLines = appState.pockets
-        .map(p => `  • ${p.emoji} ${p.name}: *${formatRupiah(p.current)}*`)
-        .join('\n');
-
-      const future=monthIdx>duesCutoff(todayID());
-      const unpaidSection = unpaidMembers.length > 0
-        ? unpaidMembers.map((name, i) => `${i + 1}. ${name}`).join('\n')
-        : 'Semua anggota yang wajib iuran memiliki setoran tercatat, atau tidak ada anggota wajib iuran.';
-
-      const message =
-`📊 *UPDATE KAS & IURAN TIM ICSC*
-Periode: *${monthName} ${duesYear}*
-━━━━━━━━━━━━━━━━━━━━
-
-💰 *POSISI SALDO SAAT INI*
-• Total Saldo Kas: *${formatRupiah(stats.totalSaldo)}*
-• Kas Utama (Operasional): *${formatRupiah(stats.kasUtama)}*
-• Total Kantong Dana: *${formatRupiah(stats.totalKantong)}*
-
-🎯 *Rincian Kantong Tim:*
-${pocketLines||'Belum ada kantong aktif.'}
-
-📈 *Arus Kas Bulan ${MONTHS_FULL[Number(todayID().slice(5,7))-1]}:*
-• Pemasukan: +${formatRupiah(stats.masukBulanIni)}
-• Pengeluaran: -${formatRupiah(stats.keluarBulanIni)}
-
-━━━━━━━━━━━━━━━━━━━━
-🔔 *${future?'RENCANA IURAN':'REMINDER IURAN'} ${monthName.toUpperCase()} ${duesYear}*
-Status: *${paidMembers.length}/${paidMembers.length+unpaidMembers.length} Anggota Terbayar*
-
-*Daftar Belum Bayar (${unpaidMembers.length} orang):*
-${unpaidSection}
-
-${future?'Periode mendatang, belum jatuh tempo.':'Mohon anggota yang belum membayar melakukan transfer atau setor tunai sesuai arahan bendahara.'} Kirim bukti transfer atau konfirmasi pembayaran kepada bendahara. Seluruh pencatatan pemasukan dan pengeluaran dilakukan oleh bendahara melalui *ICSC Pocket*. Jika ada pembayaran yang belum tercatat, silakan hubungi bendahara. 🙏\n\n📱 Pantau saldo kas, riwayat transaksi, kantong dan status iuran anggota melalui *ICSC Pocket*:\nhttps://icsc-pocket.vercel.app/`;
-
-      document.getElementById('blast-wa-textarea').value = message;
+    async function copyBlastWAText(){
+      const textarea=document.getElementById('blast-wa-textarea'),text=textarea.value;
+      if(!text.trim())return showToast('Buat preview pesan terlebih dahulu.','error');
+      try{if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(text);return showToast('Pesan berhasil disalin.');}catch(_){}}textarea.select();textarea.setSelectionRange(0,text.length);if(!document.execCommand('copy'))throw Error('copy');showToast('Pesan berhasil disalin.');}
+      catch(_){showToast('Tidak dapat menyalin otomatis. Pilih dan salin teks secara manual.','error');}
     }
-
-    function copyBlastWAText() {
-      const textarea = document.getElementById('blast-wa-textarea');
-      textarea.select();
-      textarea.setSelectionRange(0, 99999);
-      document.execCommand('copy');
-      showToast('Pesan grup WhatsApp berhasil disalin!', 'success');
-    }
-
     function sendDirectToWhatsApp() {
-      const text = document.getElementById('blast-wa-textarea').value;
-      const encoded = encodeURIComponent(text);
+      if(document.getElementById('reminder-kind').value==='personal')return showToast('Pesan personal hanya untuk chat pribadi. Gunakan Salin Teks.','error');
+      const text=document.getElementById('blast-wa-textarea').value;
+      if(!text.trim())return showToast('Buat preview pesan terlebih dahulu.','error');
+      const encoded=encodeURIComponent(text);
       window.open(`https://wa.me/?text=${encoded}`, '_blank', 'noopener,noreferrer');
     }
 
@@ -2903,6 +3035,7 @@ ${future?'Periode mendatang, belum jatuh tempo.':'Mohon anggota yang belum memba
           labelEl.textContent = selectedOpt ? selectedOpt.text : 'Pilih...';
           trigger.setAttribute('aria-label',accessibleLabel+': '+labelEl.textContent);
           trigger.disabled=selectEl.disabled;
+          if(selectEl.id.startsWith('trx-')){const empty=!selectedOpt||selectedOpt.value===''||selectedOpt.value==='NONE';trigger.classList.toggle('trx-choice-empty',empty);if(selectEl.getAttribute('aria-required')==='true')trigger.setAttribute('aria-required','true');if(selectEl.hasAttribute('aria-describedby'))trigger.setAttribute('aria-describedby',selectEl.getAttribute('aria-describedby'));if(!empty)trigger.removeAttribute('aria-invalid');}
         }
 
         function openDropdown() {
@@ -2913,6 +3046,7 @@ ${future?'Periode mendatang, belum jatuh tempo.':'Mohon anggota yang belum memba
           searchInput.value = '';
           renderOptions('');
           searchInput.focus({preventScroll:true});
+          queueNavigationArm();
         }
 
         function closeDropdown(restore=false) {
@@ -2959,6 +3093,8 @@ ${future?'Periode mendatang, belum jatuh tempo.':'Mohon anggota yang belum memba
     // NAVIGATION & .XLSX / .PDF EXPORT
     // =========================================================
     function switchTab(tabName) {
+      if(!['home','kantong','iuran','opname'].includes(tabName))return;
+      navigationVisit(tabName);
       if(tabName!=='kantong'&&selectedPocketId)closePocketDetail();
       if(tabName!=='iuran'&&selectedMemberName!==null)closeMemberProfile();
       ['home', 'kantong', 'iuran', 'opname'].forEach(t => {
@@ -3183,17 +3319,17 @@ ${future?'Periode mendatang, belum jatuh tempo.':'Mohon anggota yang belum memba
     }
 
     function locationLabel(method){return locationNames(appState)[method]||method;}
-    function syncLocationLabels(){const n=locationNames(appState);for(const [id,value] of [['loc-kpi-cash',n.Tunai],['loc-kpi-bank',n.Transfer]])document.getElementById(id).textContent=value;for(const [id,value] of [['opname-input-tunai',n.Tunai],['opname-input-rekening',n.Transfer],['mig-tunai',n.Tunai],['mig-rekening',n.Transfer]])document.querySelector('label[for="'+id+'"]').textContent=value+' (Rp)';for(const o of document.getElementById('trx-method').options)o.text=locationLabel(o.value);refreshAllSearchableSelects();}
+    function syncLocationLabels(){const n=locationNames(appState);for(const [id,value] of [['loc-kpi-cash',n.Tunai],['loc-kpi-bank',n.Transfer]])document.getElementById(id).textContent=value;for(const [id,value] of [['opname-input-tunai',n.Tunai],['opname-input-rekening',n.Transfer],['mig-tunai',n.Tunai],['mig-rekening',n.Transfer]])document.querySelector('label[for="'+id+'"]').textContent=value+' (Rp)';for(const o of document.getElementById('trx-method').options)if(o.value)o.text=locationLabel(o.value);refreshAllSearchableSelects();}
     function openLocations(){if(busy||!onlineReady)return showToast('Data belum siap.','error');const n=locationNames(appState);document.getElementById('loc-cash').value=n.Tunai;document.getElementById('loc-bank').value=n.Transfer;document.getElementById('loc-pic').value='';const d=document.getElementById('locations-modal');d.classList.remove('hidden');d.classList.add('flex');queueIcons();}
     function closeLocations(){const d=document.getElementById('locations-modal');d.classList.add('hidden');d.classList.remove('flex');}
     async function saveLocations(e){e.preventDefault();const p={cash:val('loc-cash'),bank:val('loc-bank'),pic:val('loc-pic')};try{applyLedgerAction(appState,'SAVE_LOCATIONS',p,'preview-'+Date.now(),todayID());}catch(err){return showToast(err.message,'error');}if(await mutate('SAVE_LOCATIONS',p))closeLocations();}
     const BASE_CATEGORIES=['Iuran Rutin','Dana Perusahaan','Konsumsi Rapat','Perlengkapan ATK','Dana Sosial','Operasional Lainnya'];
-    function syncCategories(){const list=[...new Set([...BASE_CATEGORIES,...appState.transactions.map(t=>t.category)])];for(const id of ['filter-category','trx-category']){const sel=document.getElementById(id),old=sel.value,filter=id==='filter-category';const options=filter?['ALL',...list,'Saldo Awal','Alokasi Kantong'] : list.filter(x=>!['Saldo Awal','Alokasi Kantong','Koreksi Iuran Anggota'].includes(x));sel.replaceChildren(...[...new Set(options)].map(x=>new Option(x==='ALL'?'Semua Kategori':x,x)));if(Array.from(sel.options).some(o=>o.value===old))sel.value=old;}refreshAllSearchableSelects();}
+    function syncCategories(){const list=[...new Set([...BASE_CATEGORIES,...appState.transactions.map(t=>t.category)])];for(const id of ['filter-category','trx-category']){const sel=document.getElementById(id),old=sel.value,filter=id==='filter-category';const options=filter?['ALL',...list,'Saldo Awal','Alokasi Kantong'] : list.filter(x=>!['Saldo Awal','Alokasi Kantong','Koreksi Iuran Anggota'].includes(x));sel.replaceChildren(...(filter?[]:[new Option('Pilih kategori…','')]),...[...new Set(options)].map(x=>new Option(x==='ALL'?'Semua Kategori':x,x)));if(Array.from(sel.options).some(o=>o.value===old))sel.value=old;}refreshAllSearchableSelects();}
     function defaultDuesMonth(){const current=Number(todayID().slice(0,4));return duesYear<current?11:duesYear>current?0:Number(todayID().slice(5,7))-1;}
-    function syncYearUI(){const sel=document.getElementById('dues-year-select'),current=Number(todayID().slice(0,4));if(!sel.options.length)for(let y=2026;y<=Math.max(2026,current+1);y++)sel.add(new Option(String(y),String(y)));sel.value=String(duesYear);document.getElementById('dues-title-year').textContent=duesYear;document.getElementById('dues-progress-year').textContent=duesYear;document.querySelectorAll('.dues-period-label').forEach(e=>e.textContent=duesYear);for(const id of ['trx-dues-month','blast-month-select']){const el=document.getElementById(id);Array.from(el.options).forEach((o,i)=>o.textContent=MONTHS_FULL[i]+' '+duesYear);if(el.dataset.year!==String(duesYear)){el.value=String(defaultDuesMonth());el.dataset.year=String(duesYear);}}
-      document.getElementById('dues-year-note').textContent=appState.duesInherited?'Daftar tim dibawa dari tahun sebelumnya; setoran baru Rp0. Saldo kas tetap gabungan.':'Saldo kas gabungan seluruh tahun. Iuran mengikuti periode terpilih.';
+    function syncYearUI(){const sel=document.getElementById('dues-year-select'),current=Number(todayID().slice(0,4));const maxYear=Math.max(2027,current+1);if(sel.options.length!==maxYear-2025+1||sel.options[0]?.value!=='2025'){sel.replaceChildren();for(let y=2025;y<=maxYear;y++)sel.add(new Option(String(y),String(y)));}sel.value=String(duesYear);document.getElementById('dues-title-year').textContent=duesYear;document.getElementById('dues-progress-year').textContent=duesYear;document.querySelectorAll('.dues-period-label').forEach(e=>e.textContent=duesYear);for(const id of ['trx-dues-month','blast-month-select']){const el=document.getElementById(id);Array.from(el.options).forEach(o=>{if(o.value!=='')o.textContent=MONTHS_FULL[Number(o.value)]+' '+duesYear;});if(el.dataset.year!==String(duesYear)){el.value=id==='trx-dues-month'?'':String(defaultDuesMonth());el.dataset.year=String(duesYear);}}
+      document.getElementById('dues-year-note').textContent=appState.duesYear===duesYear&&!appState.teamDues.length?'Belum ada data anggota untuk '+duesYear+'. Saldo kas tetap gabungan.':appState.duesInherited?'Daftar tim dibawa dari tahun sebelumnya; setoran baru Rp0. Saldo kas tetap gabungan.':'Saldo kas gabungan seluruh tahun. Iuran mengikuti periode terpilih.';
     }
-    async function changeDuesYear(v){if(busy||exportBusy||!REMOTE||document.querySelector('dialog[open], [id$="-modal"]:not(.hidden)')){syncYearUI();refreshAllSearchableSelects();return;}const y=Number(v);if(!Number.isInteger(y)||y<2026||y>Number(todayID().slice(0,4))+1||y===duesYear)return;duesYear=y;duesExpanded.clear();selectedMemberName=null;closeMemberProfile();duesMonthView=window.matchMedia('(max-width:767px)').matches?defaultDuesMonth():-1;appState={...appState,teamDues:[],duesInherited:false};syncYearUI();renderDuesMatrix();renderMemberOverview();await loadRemote();}
+    async function changeDuesYear(v){if(busy||exportBusy||!REMOTE||document.querySelector('dialog[open], [id$="-modal"]:not(.hidden)')){syncYearUI();refreshAllSearchableSelects();return;}const y=Number(v);if(!Number.isInteger(y)||y<2025||y>Math.max(2027,Number(todayID().slice(0,4))+1)||y===duesYear)return;duesYear=y;duesExpanded.clear();selectedMemberName=null;closeMemberProfile();duesMonthView=window.matchMedia('(max-width:767px)').matches?defaultDuesMonth():-1;appState={...appState,teamDues:[],duesInherited:false};syncYearUI();renderDuesMatrix();renderMemberOverview();await loadRemote();}
     function refreshAllUI() {
       syncYearUI();
       syncCategories();syncLocationLabels();
@@ -3215,22 +3351,27 @@ ${future?'Periode mendatang, belum jatuh tempo.':'Mohon anggota yang belum memba
     function val(id){return document.getElementById(id).value.trim();}
     function amt(id){return parseRupiahInput(val(id));}
     function statusText(text){document.getElementById('api-status').textContent=text;document.getElementById('connection-dot').dataset.state=text.startsWith('Online')&&!text.includes('ditolak')?'online':text.startsWith('Menghubungkan')?'loading':'notice';}
-    async function apiCall(action,payload,id,pin){
+    async function apiCall(action,payload,id,pin,knownRevision){
       if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(API_URL.trim()))throw new Error('API_URL harus URL Web App /exec.');
       const isGet=action==='GET_ALL_STATE'; const abort=new AbortController();const timeout=setTimeout(()=>abort.abort(),60000);
-      try{const response=await fetch(API_URL.trim()+(isGet?'?action=GET_ALL_STATE&year='+duesYear+'&_='+Date.now():''),{method:isGet?'GET':'POST',redirect:'follow',credentials:'omit',cache:'no-store',signal:abort.signal,...(isGet?{}:{headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,year:duesYear,payload,requestId:id,revision:revisionToken,authProtocol:PIN_PROTOCOL,pin})})});
+      try{const response=await fetch(API_URL.trim()+(isGet?'?action=GET_ALL_STATE&year='+duesYear+'&_='+Date.now()+(knownRevision?'&knownRevision='+encodeURIComponent(knownRevision):''):''),{method:isGet?'GET':'POST',redirect:'follow',credentials:'omit',cache:'no-store',signal:abort.signal,...(isGet?{}:{headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,year:duesYear,payload,requestId:id,revision:revisionToken,authProtocol:PIN_PROTOCOL,pin})})});
       if(!response.ok)throw new Error('HTTP '+response.status);const result=await response.json();if(!result.ok){const e=new Error(result.error||'API gagal');e.code=result.code;throw e;}return result;
       }finally{clearTimeout(timeout);}
     }
-    async function loadRemote(){if(!REMOTE||busy)return;busy=true;onlineReady=false;statusText('Menghubungkan ke Google Sheets…');motionPending(true);try{const r=await apiCall('GET_ALL_STATE');if(r.security?.multiYear!==true||r.state.duesYear!==duesYear)throw new Error('Backend perlu diperbarui ke V1.6.0.');appState=r.state;revisionToken=r.revision;pinReady=r.security?.protocol===PIN_PROTOCOL&&r.security.configured===true&&r.security.locations===true&&r.security.duesReconciliation===true&&r.security.multiYear===true&&r.state.duesYear===duesYear;onlineReady=true;document.getElementById('pin-change-btn').classList.toggle('hidden',!pinReady);document.querySelectorAll('[id$="-modal"]').forEach(m=>{m.classList.add('hidden');m.classList.remove('flex');});motionPending(false);motionHasSnapshot=true;refreshAllUI();statusText(pinReady?'Online • Google Sheets • PIN Protected':'Online • hanya baca • PIN belum siap / backend lama');}catch(e){pinReady=false;motionPending(false,true);statusText('Koneksi gagal • perubahan diblokir. Muat ulang data.');showToast(e.message,'error');}finally{busy=false;}}
+    // V1.6.6: conditional refresh uses only an already verified in-memory snapshot.
+    // First load, year switch and uncertain mutations always request the full ledger.
+    let lastVerifiedDay='',lastVerifiedAt=null;
+    function reusableRevision(){return onlineReady&&motionHasSnapshot&&appState.duesYear===duesYear&&lastVerifiedDay===todayID()&&/^[a-f0-9]{64}$/.test(revisionToken||'')?revisionToken:null;}
+    function syncFreshness(unchanged){lastVerifiedDay=todayID();lastVerifiedAt=new Date();const el=document.getElementById('api-freshness');el.textContent='Refresh '+lastVerifiedAt.toLocaleTimeString('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',second:'2-digit'})+' WIB'+(unchanged?' · revisi sama':' · revisi terbaru');}
+    async function loadRemote(){if(!REMOTE||busy)return;const known=reusableRevision(),btn=document.getElementById('api-refresh');busy=true;onlineReady=false;btn.disabled=true;btn.setAttribute('aria-busy','true');statusText('Menghubungkan ke Google Sheets…');motionPending(true);try{const r=await apiCall('GET_ALL_STATE',undefined,undefined,undefined,known);const unchanged=r.unchanged===true;if(r.security?.multiYear!==true||(unchanged?(!known||r.revision!==known||r.year!==duesYear||appState.duesYear!==duesYear):r.state?.duesYear!==duesYear))throw new Error('Respons backend tidak sesuai. Muat ulang data.');if(!unchanged){appState=r.state;revisionToken=r.revision;}correctionReady=r.security?.transactionCorrection===true;pinReady=r.security?.protocol===PIN_PROTOCOL&&r.security.configured===true&&r.security.locations===true&&r.security.duesReconciliation===true&&r.security.multiYear===true&&appState.duesYear===duesYear;document.getElementById('pin-change-btn').classList.toggle('hidden',!pinReady);motionPending(false);if(!unchanged){document.querySelectorAll('[id$="-modal"]').forEach(m=>{m.classList.add('hidden');m.classList.remove('flex');});refreshAllUI();motionHasSnapshot=true;}onlineReady=true;syncFreshness(unchanged);statusText(pinReady?'Online • Google Sheets • PIN Protected':'Online • hanya baca • PIN belum siap / backend lama');}catch(e){onlineReady=false;pinReady=false;motionPending(false,true);document.getElementById('api-freshness').textContent='Belum terverifikasi • muat ulang data';statusText('Koneksi gagal • perubahan diblokir. Muat ulang data.');showToast(e.message,'error');}finally{busy=false;btn.disabled=false;btn.removeAttribute('aria-busy');}}
     function readReceipt(file){return new Promise((resolve,reject)=>{if(file.size>5*1024*1024||!['image/jpeg','image/png','image/webp','image/gif','application/pdf'].includes(file.type))return reject(new Error('Lampiran JPG/PNG/WEBP/GIF/PDF maksimal 5 MB.'));const reader=new FileReader();reader.onerror=()=>reject(new Error('File gagal dibaca.'));reader.onload=()=>resolve({name:file.name,mime:file.type,base64:String(reader.result).split(',')[1]});reader.readAsDataURL(file);});}
     let savingInert=[],savingFocus=null;
     function setSavingUI(active,message){const layer=document.getElementById('saving-overlay');if(active){if(layer.classList.contains('hidden')){savingFocus=document.activeElement;savingInert=Array.from(document.body.children).filter(el=>el!==layer&&el.id!=='toast-container'&&el.tagName!=='SCRIPT'&&el.tagName!=='DATALIST').map(el=>[el,el.inert]);savingInert.forEach(([el])=>el.inert=true);layer.classList.remove('hidden');layer.classList.add('flex');layer.focus();}document.getElementById('saving-message').textContent=message||'Sedang mengirim perubahan ke database. Jangan tutup halaman.';}else{layer.classList.add('hidden');layer.classList.remove('flex');savingInert.forEach(([el,prior])=>el.inert=prior);savingInert=[];if(savingFocus&&savingFocus.isConnected)savingFocus.focus();savingFocus=null;}}
     window.addEventListener('beforeunload',e=>{if(busy&& !document.getElementById('saving-overlay').classList.contains('hidden')){e.preventDefault();e.returnValue='';}});
-    function pinSummary(action,p){const labels={ADD_TRANSACTION:p.type==='Masuk'?'Uang masuk':'Pengeluaran',SAVE_POCKET:'Perubahan kantong',DELETE_POCKET:'Hapus kantong',UPDATE_DUES:'Perubahan anggota / iuran',SAVE_MIGRATION:'Migrasi saldo / iuran',SAVE_OPNAME:'Simpan cash opname',SAVE_LOCATIONS:'Ubah nama lokasi dana',CHANGE_PIN:'Ganti PIN bendahara'};const lines=[labels[action]||action];if(action==='UPDATE_DUES'||action==='SAVE_MIGRATION'||p.duesMember)lines.push('Periode iuran: '+duesYear);if(p.amount!==undefined)lines.push('Rp '+Number(p.amount).toLocaleString('id-ID'));if(p.description)lines.push(p.description);if(action==='ADD_TRANSACTION'){lines.push('Tanggal: '+formatDateID(p.date));lines.push('Kategori: '+p.category);if(p.duesMember)lines.push('Iuran: '+p.duesMember+' • '+MONTHS_FULL[p.duesMonth]+' '+duesYear);}if(p.method)lines.push(locationLabel(p.method));if(action==='SAVE_LOCATIONS')lines.push(p.cash+' / '+p.bank);if(p.pocketId){const k=appState.pockets.find(x=>x.id===p.pocketId);lines.push((action==='ADD_TRANSACTION'?(p.type==='Keluar'?'Sumber alokasi: ':'Tujuan alokasi: '):'Kantong: ')+(k?k.name:'Umum / Operasional'));if(action==='ADD_TRANSACTION'&&p.type==='Keluar'&&k){const used=Math.min(k.current,p.amount);lines.push('Alokasi terpakai: '+formatRupiah(used));if(p.amount>used)lines.push('Dari kas umum: '+formatRupiah(p.amount-used));}}if(p.name)lines.push(p.name);if(action==='UPDATE_DUES'){if(p.mode==='bulkAdd'){lines.push('Impor '+p.members.length+' anggota');lines.push('Mulai: '+teamPeriodLabel(p.members[0].startMonth));lines.push(p.members.slice(0,5).map(m=>m.name+' · '+formatRupiah(m.rate)).join('\n')+(p.members.length>5?'\n… dan '+(p.members.length-5)+' anggota lain':''));}if(p.mode==='addMember'){lines.push('Tarif: '+formatRupiah(p.rate)+'/bulan');lines.push('Mulai: '+teamPeriodLabel(p.startMonth));}if(p.mode==='setRate')lines.push('Tarif baru: '+formatRupiah(p.rate)+'/bulan');if(p.mode==='setMemberStatus')lines.push((p.memberStatus==='Active'?'Aktifkan kembali':'Nonaktifkan')+' mulai '+teamPeriodLabel(p.effectiveMonth));}if(p.pic)lines.push('PIC: '+p.pic);if(action==='UPDATE_DUES'&&p.mode==='setMonthReconcile'){lines.push('Iuran: '+formatRupiah(p.previous)+' → '+formatRupiah(p.amount));lines.push('Perubahan kas: '+formatRupiah(p.correction==='cash'?p.amount-p.previous:0));lines.push(p.reason);}if(action==='SAVE_MIGRATION')lines.push(p.applyBalance?(p.applyDues?'Saldo dan iuran':'Saldo saja'):'Iuran saja — kas tidak berubah');return lines.join('\n');}
-    function askTreasurerPIN(action,payload){return new Promise(resolve=>{const dialog=document.getElementById('pin-dialog'),form=document.getElementById('pin-form'),input=document.getElementById('pin-input'),newPin=document.getElementById('pin-new'),confirmPin=document.getElementById('pin-confirm'),message=document.getElementById('pin-message'),changing=action==='CHANGE_PIN';form.reset();message.textContent='';document.getElementById('pin-summary').textContent=pinSummary(action,payload);document.getElementById('pin-new-fields').classList.toggle('hidden',!changing);newPin.required=confirmPin.required=changing;newPin.disabled=confirmPin.disabled=!changing;let result=null;const syncDots=()=>{input.value=input.value.replace(/[^0-9]/g,'').slice(0,6);document.querySelectorAll('#pin-dots span').forEach((d,i)=>d.classList.toggle('filled',i<input.value.length));document.getElementById('pin-count').textContent=input.value.length+' / 6 digit';};input.oninput=syncDots;syncDots();const keypad=document.getElementById('pin-keypad');keypad.replaceChildren();for(const n of ['1','2','3','4','5','6','7','8','9','Clear','0','⌫']){const b=document.createElement('button');b.type='button';b.className='pin-key bg-slate-50 hover:bg-blue-50 rounded-xl font-bold';b.textContent=n;b.setAttribute('aria-label',n==='Clear'?'Hapus semua digit':n==='⌫'?'Hapus digit terakhir':'Digit '+n);b.onclick=()=>{input.value=n==='Clear'?'':n==='⌫'?input.value.slice(0,-1):(input.value+n).slice(0,6);syncDots();};keypad.append(b);}form.onsubmit=e=>{e.preventDefault();if(!/^\d{6}$/.test(input.value)){message.textContent='Masukkan 6 digit PIN.';return;}if(changing&&(!/^\d{6}$/.test(newPin.value)||newPin.value!==confirmPin.value)){message.textContent='PIN baru harus 6 digit dan kedua isian sama.';return;}result={pin:input.value,...(changing?{newPin:newPin.value}:{})};dialog.close();};document.getElementById('pin-cancel').onclick=()=>dialog.close();dialog.onclose=()=>{form.reset();input.value=newPin.value=confirmPin.value='';syncDots();input.oninput=null;form.onsubmit=null;dialog.onclose=null;resolve(result);};dialog.showModal();input.focus();});}
+    function pinSummary(action,p){const labels={CORRECT_TRANSACTION:'Koreksi transaksi',ADD_TRANSACTION:p.type==='Masuk'?'Uang masuk':'Pengeluaran',SAVE_POCKET:'Perubahan kantong',DELETE_POCKET:'Hapus kantong',UPDATE_DUES:'Perubahan anggota / iuran',SAVE_MIGRATION:'Migrasi saldo / iuran',SAVE_OPNAME:'Simpan cash opname',SAVE_LOCATIONS:'Ubah nama lokasi dana',CHANGE_PIN:'Ganti PIN bendahara'};const lines=[labels[action]||action];if(action==='UPDATE_DUES'||action==='SAVE_MIGRATION'||p.duesMember)lines.push('Periode iuran: '+duesYear);if(action==='CORRECT_TRANSACTION'){lines.push('Referensi: '+p.transactionId,'Tanggal: '+formatDateID(p.date),'Alasan: '+p.reason);}if(p.amount!==undefined)lines.push('Rp '+Number(p.amount).toLocaleString('id-ID'));if(p.description)lines.push(p.description);if(action==='ADD_TRANSACTION'){lines.push('Tanggal: '+formatDateID(p.date));lines.push('Kategori: '+p.category);if(p.duesMember)lines.push('Iuran: '+p.duesMember+' • '+MONTHS_FULL[p.duesMonth]+' '+duesYear);}if(p.method)lines.push(locationLabel(p.method));if(action==='SAVE_LOCATIONS')lines.push(p.cash+' / '+p.bank);if(p.pocketId){const k=appState.pockets.find(x=>x.id===p.pocketId);lines.push((action==='ADD_TRANSACTION'?(p.type==='Keluar'?'Sumber alokasi: ':'Tujuan alokasi: '):'Kantong: ')+(k?k.name:'Umum / Operasional'));if(action==='ADD_TRANSACTION'&&p.type==='Keluar'&&k){const used=Math.min(k.current,p.amount);lines.push('Alokasi terpakai: '+formatRupiah(used));if(p.amount>used)lines.push('Dari kas umum: '+formatRupiah(p.amount-used));}}if(p.name)lines.push(p.name);if(action==='UPDATE_DUES'){if(p.mode==='bulkAdd'){lines.push('Impor '+p.members.length+' anggota');lines.push('Mulai: '+teamPeriodLabel(p.members[0].startMonth));lines.push(p.members.slice(0,5).map(m=>m.name+' · '+formatRupiah(m.rate)).join('\n')+(p.members.length>5?'\n… dan '+(p.members.length-5)+' anggota lain':''));}if(p.mode==='addMember'){lines.push('Tarif: '+formatRupiah(p.rate)+'/bulan');lines.push('Mulai: '+teamPeriodLabel(p.startMonth));}if(p.mode==='setRate')lines.push('Tarif baru: '+formatRupiah(p.rate)+'/bulan');if(p.mode==='setMemberStatus')lines.push((p.memberStatus==='Active'?'Aktifkan kembali':'Nonaktifkan')+' mulai '+teamPeriodLabel(p.effectiveMonth));}if(p.pic)lines.push('PIC: '+p.pic);if(action==='UPDATE_DUES'&&p.mode==='setMonthReconcile'){lines.push('Iuran: '+formatRupiah(p.previous)+' → '+formatRupiah(p.amount));lines.push('Perubahan kas: '+formatRupiah(p.correction==='cash'?p.amount-p.previous:0));lines.push(p.reason);}if(action==='SAVE_MIGRATION')lines.push(p.applyBalance?(p.applyDues?'Saldo dan iuran':'Saldo saja'):'Iuran saja — kas tidak berubah');return lines.join('\n');}
+    function askTreasurerPIN(action,payload){return new Promise(resolve=>{const dialog=document.getElementById('pin-dialog'),form=document.getElementById('pin-form'),input=document.getElementById('pin-input'),newPin=document.getElementById('pin-new'),confirmPin=document.getElementById('pin-confirm'),message=document.getElementById('pin-message'),changing=action==='CHANGE_PIN';form.reset();document.getElementById('pin-submit').textContent=changing?'Simpan PIN Baru':action==='Unduh backup seluruh tahun'?'Unduh Backup':action==='Validasi backup (read-only)'?'Validasi Backup':action==='Pulihkan SELURUH database dari snapshot'?'Pulihkan Data':'Konfirmasi & Simpan';message.textContent='';document.getElementById('pin-summary').textContent=pinSummary(action,payload);document.getElementById('pin-new-fields').classList.toggle('hidden',!changing);newPin.required=confirmPin.required=changing;newPin.disabled=confirmPin.disabled=!changing;let result=null;const syncDots=()=>{input.value=input.value.replace(/[^0-9]/g,'').slice(0,6);document.querySelectorAll('#pin-dots span').forEach((d,i)=>d.classList.toggle('filled',i<input.value.length));document.getElementById('pin-count').textContent=input.value.length+' / 6 digit';};input.oninput=syncDots;syncDots();const keypad=document.getElementById('pin-keypad');keypad.replaceChildren();for(const n of ['1','2','3','4','5','6','7','8','9','Clear','0','⌫']){const b=document.createElement('button');b.type='button';b.className='pin-key bg-slate-50 hover:bg-blue-50 rounded-xl font-bold';b.textContent=n;b.setAttribute('aria-label',n==='Clear'?'Hapus semua digit':n==='⌫'?'Hapus digit terakhir':'Digit '+n);b.onclick=()=>{input.value=n==='Clear'?'':n==='⌫'?input.value.slice(0,-1):(input.value+n).slice(0,6);syncDots();};keypad.append(b);}form.onsubmit=e=>{e.preventDefault();if(!/^\d{6}$/.test(input.value)){message.textContent='Masukkan 6 digit PIN.';return;}if(changing&&(!/^\d{6}$/.test(newPin.value)||newPin.value!==confirmPin.value)){message.textContent='PIN baru harus 6 digit dan kedua isian sama.';return;}result={pin:input.value,...(changing?{newPin:newPin.value}:{})};dialog.close();};document.getElementById('pin-cancel').onclick=()=>dialog.close();dialog.onclose=()=>{form.reset();input.value=newPin.value=confirmPin.value='';syncDots();input.oninput=null;form.onsubmit=null;dialog.onclose=null;resolve(result);};dialog.showModal();input.focus();});}
     async function changeTreasurerPIN(){await mutate('CHANGE_PIN',{});}
-    function saveSuccessMessage(action,p){if(action==='UPDATE_DUES'){if(p.mode==='addMember')return 'Anggota baru berhasil ditambahkan.';if(p.mode==='bulkAdd')return p.members.length+' anggota berhasil ditambahkan.';if(p.mode==='setRate')return 'Tarif iuran berhasil diperbarui.';if(p.mode==='setMemberStatus')return 'Status anggota berhasil diperbarui.';return 'Data iuran berhasil diperbarui.';}return ({ADD_TRANSACTION:'Transaksi berhasil dicatat.',SAVE_POCKET:'Kantong dana berhasil diperbarui.',DELETE_POCKET:'Kantong dana berhasil dihapus.',SAVE_MIGRATION:'Migrasi berhasil disimpan.',CHANGE_PIN:'PIN berhasil diganti.',SAVE_LOCATIONS:'Lokasi dana berhasil diperbarui.',SAVE_OPNAME:'Cash opname berhasil disimpan.'})[action]||'Data berhasil disimpan.';}
+    function saveSuccessMessage(action,p){if(action==='UPDATE_DUES'){if(p.mode==='addMember')return 'Anggota baru berhasil ditambahkan.';if(p.mode==='bulkAdd')return p.members.length+' anggota berhasil ditambahkan.';if(p.mode==='setRate')return 'Tarif iuran berhasil diperbarui.';if(p.mode==='setMemberStatus')return 'Status anggota berhasil diperbarui.';return 'Data iuran berhasil diperbarui.';}return ({CORRECT_TRANSACTION:'Koreksi transaksi berhasil disimpan.',ADD_TRANSACTION:'Transaksi berhasil dicatat.',SAVE_POCKET:'Kantong dana berhasil diperbarui.',DELETE_POCKET:'Kantong dana berhasil dihapus.',SAVE_MIGRATION:'Migrasi berhasil disimpan.',CHANGE_PIN:'PIN berhasil diganti.',SAVE_LOCATIONS:'Lokasi dana berhasil diperbarui.',SAVE_OPNAME:'Cash opname berhasil disimpan.'})[action]||'Data berhasil disimpan.';}
     function classifySaveFailure(sent,code,confirmed){if(confirmed)return 'refresh';if(!sent)return 'failed';if(code==='CONFLICT')return 'refresh';return ['ERROR','PIN_REQUIRED','PIN_INVALID','PIN_LOCKED','PIN_NOT_CONFIGURED'].includes(code)?'failed':'unknown';}
     async function mutate(action,payload,file){if(busy||!onlineReady||!REMOTE||!pinReady){showToast('Perubahan diblokir. Koneksi dan PIN backend harus siap.','error','failed');return false;}busy=true;let sent=false,confirmed=false,auth=null;const id=globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
       try{auth=await askTreasurerPIN(action,payload);if(!auth)return false;statusText('Menyimpan…');setSavingUI(true,file?'Menyiapkan lampiran bukti…':'Memproses perubahan…');await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));if(file)payload.receipt=await readReceipt(file);if(action==='CHANGE_PIN')payload.newPin=auth.newPin;
@@ -3257,10 +3398,107 @@ ${future?'Periode mendatang, belum jatuh tempo.':'Mohon anggota yang belum memba
         const first=items[0],last=items.at(-1);if(!active.contains(document.activeElement)||(!e.shiftKey&&document.activeElement===last)||(e.shiftKey&&document.activeElement===first)){e.preventDefault();(e.shiftKey?last:first).focus();}
       });
     }
+    // V1.6.5 — no backup contents persisted in browser storage.
+    let selectedBackup=null,backupPreview=null,backupFileEpoch=0;
+    const backupEl=id=>document.getElementById(id);
+    function backupStatus(message,error=false){backupEl('backup-status').textContent=message;backupEl('backup-status').dataset.error=String(error);}
+    function resetBackupReview(){backupPreview=null;backupEl('backup-review').hidden=true;backupEl('backup-confirm-fields').hidden=true;for(const id of ['backup-pic','backup-reason','backup-confirm'])backupEl(id).value='';}
+    function openBackupModal(){if(busy)return;selectedBackup=null;backupFileEpoch++;resetBackupReview();backupEl('backup-file').value='';backupEl('backup-file-info').textContent='Belum ada file.';backupEl('backup-export-info').textContent='';backupEl('backup-preview-btn').disabled=true;backupStatus('');backupEl('backup-modal').classList.remove('hidden');backupEl('backup-modal').classList.add('flex');}
+    function closeBackupModal(){if(busy)return;selectedBackup=null;backupFileEpoch++;resetBackupReview();backupEl('backup-file').value='';backupEl('backup-modal').classList.add('hidden');backupEl('backup-modal').classList.remove('flex');}
+    async function selectBackupFile(e){const epoch=++backupFileEpoch;selectedBackup=null;resetBackupReview();backupEl('backup-preview-btn').disabled=true;const file=e.target.files[0];try{if(!file){backupEl('backup-file-info').textContent='Belum ada file.';return;}if(file.size>7500000)throw Error('File terlalu besar.');const parsed=JSON.parse(await file.text());if(epoch!==backupFileEpoch)return;if(!parsed||parsed.format!=='ICSC_LEDGER_BACKUP_V1'||typeof parsed.payload!=='string'||parsed.payload.length>1800000||!/^[a-f0-9]{64}$/.test(parsed.signature))throw Error('Format file backup tidak valid.');selectedBackup=parsed;backupEl('backup-file-info').textContent=file.name+' · Belum diverifikasi server';backupEl('backup-preview-btn').disabled=false;backupStatus('');}catch(err){if(epoch===backupFileEpoch){backupEl('backup-file-info').textContent='File ditolak.';backupStatus(err.message,true);}}}
+    function downloadBackupFile(data){const blob=new Blob([JSON.stringify(data)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ICSC-backup-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);}
+    function renderBackupPreview(p){backupPreview=p;backupEl('backup-review').hidden=false;backupEl('backup-preview-info').textContent='Snapshot: '+p.createdAt+' · '+p.kind;const host=backupEl('backup-comparison');host.replaceChildren();for(const [label,s] of [['Data saat ini',p.current],['Data dari backup',p.target]]){const card=document.createElement('div');card.className='backup-compare-card';const title=document.createElement('strong');title.textContent=label;card.append(title);for(const [k,v] of [['Transaksi',s.scope.transactions],['Kantong',s.scope.pockets],['Anggota / tahun',s.scope.members],['Tahun iuran',s.scope.years.join(', ')||'—'],['Opname',s.scope.opnames],['Tunai',s.balances.cash],['Rekening',s.balances.bank],['Total kas',s.balances.total],['Temuan kritis',s.counts.critical],['Peringatan',s.counts.warning],['Informasi',s.counts.info]]){const row=document.createElement('div'),a=document.createElement('span'),b=document.createElement('strong');a.textContent=k;b.textContent=['Tunai','Rekening','Total kas'].includes(k)?(v===null?'Tidak andal':formatRupiah(v)):String(v);row.append(a,b);card.append(row);}host.append(card);}backupEl('backup-warning').textContent=p.allowed?'Restore mengganti seluruh isi ledger, termasuk data tahun lain. Tinjau saldo dan temuan. Snapshot pengaman akan dibuat sebelum penulisan.':'Restore diblokir: snapshot memiliki temuan kritis atau identik dengan data saat ini.';backupEl('backup-confirm-fields').hidden=!p.allowed;}
+    async function backupRequest(action,payload,summary){if(busy||!REMOTE||!onlineReady||!pinReady){backupStatus('Koneksi dan PIN backend harus siap.',true);return null;}busy=true;let auth=null,sent=false;try{auth=await askTreasurerPIN(summary,payload.pic?{pic:payload.pic}:{});if(!auth)return null;setSavingUI(true,action==='RESTORE_BACKUP'?'Membuat snapshot pengaman dan memulihkan database…':'Memeriksa backup seluruh tahun…');sent=true;return await apiCall(action,payload,globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),auth.pin);}catch(e){const uncertain=action==='RESTORE_BACKUP'&&sent&&!['ERROR','PIN_REQUIRED','PIN_INVALID','PIN_LOCKED','PIN_NOT_CONFIGURED'].includes(e.code);if(uncertain){onlineReady=false;pinReady=false;statusText('Restore belum terkonfirmasi • muat ulang data');resetBackupReview();showToast('Status restore belum pasti. Jangan ulangi. Muat ulang data dan periksa snapshot pengaman di Drive.','error','unknown');}else showToast(e.message,'error','failed');backupStatus(e.message,true);return null;}finally{if(auth)auth.pin='';setSavingUI(false);busy=false;}}
+    async function exportBackup(){const r=await backupRequest('EXPORT_BACKUP',{},'Unduh backup seluruh tahun');if(!r)return;try{downloadBackupFile(r.backup);backupEl('backup-export-info').textContent='Backup siap diunduh · '+r.summary.scope.transactions+' transaksi · '+r.summary.scope.years.join(', ');showToast('Backup berhasil dibuat. Periksa unduhan.','success','saved');}catch(e){backupStatus('Backup dibuat tetapi unduhan gagal: '+e.message,true);}}
+    async function previewBackup(){if(!selectedBackup||busy)return;resetBackupReview();const r=await backupRequest('PREVIEW_RESTORE',{backup:selectedBackup},'Validasi backup (read-only)');if(r){renderBackupPreview(r.preview);backupStatus('Tanda tangan file diverifikasi server. Preview berlaku 10 menit.');}}
+    async function restoreBackup(){if(busy||!selectedBackup||!backupPreview?.allowed)return;const pic=backupEl('backup-pic').value.trim(),reason=backupEl('backup-reason').value.trim(),confirm=backupEl('backup-confirm').value.trim();if(!pic||!reason||confirm!=='PULIHKAN'){backupStatus('Lengkapi PIC, alasan, dan ketik PULIHKAN.',true);return;}const r=await backupRequest('RESTORE_BACKUP',{backup:selectedBackup,currentRevision:backupPreview.currentRevision,signature:backupPreview.signature,expires:backupPreview.expires,proof:backupPreview.proof,pic,reason,confirm},'Pulihkan SELURUH database dari snapshot');if(!r){resetBackupReview();return;}onlineReady=false;pinReady=false;closeBackupModal();showToast('Restore dikonfirmasi. Snapshot pengaman: '+r.safety.name,'success','saved');await loadRemote();}
+    // V1.6.4: server snapshot, no local ledger mutation.
+    let integrityReport=null,integrityVisible=40,integritySession=0,integrityAbort=null;
+    const integrityLabels={critical:'Kritis',warning:'Perlu ditinjau',info:'Informasi'};
+    function integrityNode(tag,text,cls){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text);return n;}
+    function integrityPairs(id,rows){const dl=integrityNode('dl');rows.forEach(([k,v])=>{const row=integrityNode('div');row.append(integrityNode('dt',k),integrityNode('dd',v));dl.append(row);});document.getElementById(id).replaceChildren(dl);}
+    function integrityStatus(text,error=false){const n=document.getElementById('integrity-status');n.textContent=text;n.dataset.error=String(error);}
+    function openIntegrityModal(){if(busy)return;const m=document.getElementById('integrity-modal');m.classList.remove('hidden');m.classList.add('flex');document.getElementById('integrity-filter').value='all';document.getElementById('integrity-search').value='';scanIntegrity();}
+    function closeIntegrityModal(){integritySession++;integrityAbort?.abort();integrityAbort=null;const m=document.getElementById('integrity-modal');m.classList.add('hidden');m.classList.remove('flex');}
+    async function scanIntegrity(){const session=++integritySession;integrityAbort?.abort();integrityAbort=new AbortController();const abort=integrityAbort;const btn=document.getElementById('integrity-refresh');btn.disabled=true;integrityReport=null;document.getElementById('integrity-results').hidden=true;integrityStatus('Memeriksa sumber data Google Sheets seluruh tahun…');const timer=setTimeout(()=>abort.abort(),60000);try{if(!REMOTE||!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(API_URL.trim()))throw new Error('API Google Sheets belum dikonfigurasi.');const response=await fetch(API_URL.trim()+'?action=GET_INTEGRITY_REPORT&_='+Date.now(),{method:'GET',redirect:'follow',credentials:'omit',cache:'no-store',signal:abort.signal});if(!response.ok)throw new Error('HTTP '+response.status);const r=await response.json();if(!r.ok)throw new Error(r.error||'Pemeriksaan gagal.');const report=r.report;if(!report||report.version!=='1.6.4'||!Array.isArray(report.findings)||!report.counts||!report.scope||!report.balances)throw new Error('Backend perlu diperbarui ke V1.6.4.');if(session!==integritySession||document.getElementById('integrity-modal').classList.contains('hidden'))return;integrityReport=report;integrityVisible=40;renderIntegrityReport();}catch(e){if(session===integritySession)integrityStatus('Pemeriksaan belum berhasil. '+(e.name==='AbortError'?'Koneksi melebihi batas waktu.':e.message)+' Tidak ada kesimpulan integritas.',true);}finally{clearTimeout(timer);if(session===integritySession){btn.disabled=false;integrityAbort=null;}}}
+    function renderIntegrityReport(){const r=integrityReport;if(!r)return;const result=document.getElementById('integrity-results');result.hidden=false;let stamp='';try{stamp=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',dateStyle:'medium',timeStyle:'medium'}).format(new Date(r.scannedAt))+' WIB';}catch(e){stamp=r.date||'';}integrityStatus((r.total===0?'Tidak ada temuan pada pemeriksaan ini.':r.total+' temuan terdeteksi. Tinjau sesuai tingkatnya.')+' Snapshot '+stamp+(r.truncated?' · Maksimal 500 detail ditampilkan; hitungan mencakup seluruh temuan.':'')+' · Bukan audit eksternal.');const kpis=document.getElementById('integrity-kpis');kpis.replaceChildren();for(const level of Object.keys(integrityLabels)){const b=integrityNode('button',undefined,'integrity-kpi');b.type='button';b.dataset.level=level;b.append(integrityNode('span',integrityLabels[level]),integrityNode('strong',r.counts[level]));b.addEventListener('click',()=>{document.getElementById('integrity-filter').value=level;renderIntegrityFindings();});kpis.append(b);}const s=r.scope;integrityPairs('integrity-scope',[['Transaksi',s.transactions],['Kantong aktif',s.pockets],['Baris anggota/tahun',s.members],['Tahun tersimpan',s.years.join(', ')||'—'],['Opname',s.opnames]]);const money=v=>v===null?'Tidak andal':formatRupiah(v);const b=r.balances;integrityPairs('integrity-balances',[['Tunai',money(b.cash)],['Rekening',money(b.bank)],['Total kas',money(b.total)],['Alokasi',money(b.allocated)],['Kas Utama',money(b.main)]]);renderIntegrityFindings();}
+    function renderIntegrityFindings(keep=false){if(!integrityReport)return;if(keep!==true)integrityVisible=40;const filter=document.getElementById('integrity-filter').value,q=document.getElementById('integrity-search').value.trim().toLowerCase();const all=integrityReport.findings.filter(x=>(filter==='all'||x.severity===filter)&&[x.ref,x.area,x.message,x.action].join(' ').toLowerCase().includes(q));const list=document.getElementById('integrity-findings');list.replaceChildren();for(const f of all.slice(0,integrityVisible)){const item=integrityNode('article',undefined,'integrity-item');item.dataset.level=f.severity;item.append(integrityNode('small',integrityLabels[f.severity]+' · '+f.area,'integrity-label'),integrityNode('h4',f.ref),integrityNode('p',f.message),integrityNode('small','Saran: '+f.action));list.append(item);}if(!all.length)list.append(integrityNode('p',integrityReport.truncated?'Tidak ada temuan pada detail yang ditampilkan. Laporan terpotong.':'Tidak ada temuan yang cocok.'));document.getElementById('integrity-count').textContent=Math.min(integrityVisible,all.length)+' dari '+all.length+' detail hasil filter';document.getElementById('integrity-more').hidden=all.length<=integrityVisible;}
+    // V1.6.4.1 — in-app Back, shared by mobile hardware and browser navigation.
+    // One same-document history guard; menu history stays in memory (no financial data in history).
+    const navigationTrail=['home'];
+    let navigationReplaying=false,navigationStarted=false,navigationToken='',navigationArmPending=false;
+    const navigationMarker='__icscBack';
+    function navigationVisit(tab){
+      if(!navigationReplaying&&navigationTrail.at(-1)!==tab){
+        navigationTrail.push(tab);if(navigationTrail.length>51)navigationTrail.splice(1,1);
+      }
+      if(navigationStarted)queueNavigationArm();
+    }
+    function navigationVisibleModal(){return [...document.querySelectorAll('[id$="-modal"]:not(.hidden)')].at(-1)||null;}
+    function navigationHasTarget(){return busy&&(!document.getElementById('saving-overlay').classList.contains('hidden'))||!!document.querySelector('dialog[open], .ss-open-panel, #settings-menu[open]')||!!navigationVisibleModal()||selectedPocketId!==null||selectedMemberName!==null||navigationTrail.length>1;}
+    function navigationArm(){
+      if(!navigationStarted||!navigationHasTarget())return;
+      try{
+        const state=history.state||{},mark=state[navigationMarker];
+        if(mark?.token===navigationToken&&mark.kind==='guard')return;
+        history.replaceState({...state,[navigationMarker]:{token:navigationToken,kind:'base'}},'');
+        history.pushState({...state,[navigationMarker]:{token:navigationToken,kind:'guard'}},'');
+      }catch(e){console.warn('ICSC Back: browser history unavailable',e);}
+    }
+    function queueNavigationArm(){if(navigationArmPending)return;navigationArmPending=true;queueMicrotask(()=>{navigationArmPending=false;navigationArm();});}
+    function navigationBack(){
+      // Native dialog cancellation resolves its original Promise; never submit via Back.
+      const pin=document.getElementById('pin-dialog');
+      if(pin.open){pin.close();return true;}
+      if(busy){showToast('Proses sedang berlangsung. Tunggu sampai selesai.','error');return true;}
+      if(document.querySelector('.ss-open-panel')){searchableRegistry.forEach((c,select)=>c.closeDropdown(!!select.parentElement?.querySelector('.ss-open-panel')));return true;}
+      const dialog=[...document.querySelectorAll('dialog[open]')].at(-1);
+      if(dialog){dialog.close();return true;}
+      const modal=navigationVisibleModal();
+      if(modal){
+        const close={
+          'transaction-modal':closeTransactionModal,'create-kantong-modal':closeCreateKantongModal,
+          'manage-kantong-modal':closeManageKantongModal,'delete-kantong-modal':closeDeleteKantongModal,
+          'blast-wa-modal':closeBlastWAModal,'receipt-modal':closeReceiptModal,
+          'backup-modal':closeBackupModal,'integrity-modal':closeIntegrityModal,'correction-modal':()=>closeCorrectionModal(true),
+          'migration-modal':closeMigrationModal,'team-modal':()=>teamPage==='list'?closeTeamModal():teamBack(),
+          'locations-modal':closeLocations
+        }[modal.id];
+        if(close)close();else modal.querySelector('button[onclick^="close"]')?.click();
+        return true;
+      }
+      const settings=document.getElementById('settings-menu');if(settings.open){settings.open=false;settings.querySelector('summary')?.focus();return true;}
+      if(selectedMemberName!==null){backToDuesList();return true;}
+      if(selectedPocketId!==null){closePocketDetail();return true;}
+      if(navigationTrail.length>1){navigationTrail.pop();navigationReplaying=true;try{switchTab(navigationTrail.at(-1));}finally{navigationReplaying=false;}return true;}
+      return false;
+    }
+    function setupInAppNavigation(){
+      if(navigationStarted)return;
+      navigationStarted=true;
+      const prior=history.state?.[navigationMarker];navigationToken=prior?.token||('icsc-'+Date.now()+'-'+Math.random().toString(36).slice(2));
+      // Watch only navigational visibility, not the transaction list or entire document.
+      const observer=new MutationObserver(queueNavigationArm);
+      for(const el of document.querySelectorAll('[id$="-modal"], dialog, #settings-menu, #pk-detail, #member-profile, #saving-overlay'))observer.observe(el,{attributes:true,attributeFilter:['class','open','hidden']});
+      document.addEventListener('click',queueNavigationArm,true);
+      document.addEventListener('keydown',queueNavigationArm,true);
+      window.addEventListener('popstate',e=>{
+        const mark=e.state?.[navigationMarker];if(mark?.token!==navigationToken||mark.kind!=='base')return;
+        // Consume one app-level Back. Re-arm even when that step reaches Beranda;
+        // one further Back at the root releases the guard, then normal browser Back applies.
+        const handled=navigationBack();
+        if(handled){try{history.pushState({...history.state,[navigationMarker]:{token:navigationToken,kind:'guard'}},'');}catch(err){console.warn('ICSC Back: cannot re-arm',err);}}
+        else showToast('Sudah di Beranda. Tekan Kembali sekali lagi untuk keluar.','success');
+      });
+    }
     window.addEventListener('DOMContentLoaded', () => {
       setupAccessibleModals();
+      setupInAppNavigation();
       setupFormConsistency();
+      document.getElementById('correction-form').addEventListener('input',previewCorrection);
+      document.getElementById('correction-form').addEventListener('change',previewCorrection);
       window.matchMedia('(max-width:767px)').addEventListener('change',()=>{renderDuesMatrix();renderMemberOverview();});
+      window.matchMedia('(max-width:767px)').addEventListener('change',renderTransactions);
       for(const id of ['desk-nav-home','mob-nav-home'])document.getElementById(id)?.setAttribute('aria-current','page');
       const settings=document.getElementById('settings-menu');document.addEventListener('click',e=>{if(settings.open&&!settings.contains(e.target))settings.open=false;});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&settings.open){settings.open=false;settings.querySelector('summary').focus();}});
       refreshAllUI();

@@ -10,8 +10,8 @@
   <meta name="apple-mobile-web-app-title" content="ICSC Pocket">
   <meta name="application-name" content="ICSC Pocket">
   <link rel="manifest" href="./manifest.json">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=155">
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=155">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=16042">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=16042">
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Plus Jakarta Sans -->
@@ -161,6 +161,111 @@
 /* V1.6.0 — Year selector & mobile member cards */
 .year-strip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;background:#fff;border:1px solid var(--line);border-radius:14px;font-size:12px;color:#53677b}.year-strip label{font-weight:800;color:#00376d}.year-strip select{min-height:44px;border:1px solid #cbd5e1;border-radius:10px;padding:4px 12px;background:#f3f7fc;color:#005ca9;font-weight:800}.year-strip #dues-year-note{flex:1;min-width:140px}.dues-card-list,.mig-mobile-bulk,.dues-card-filter{display:none}.dues-member-card{background:#fff;border:1px solid #dce6f0;border-radius:16px;padding:13px;display:grid;gap:10px;min-width:0}.dues-card-heading{display:flex;align-items:center;justify-content:space-between;text-align:left;min-height:44px;color:#00376d;gap:8px}.dues-card-heading strong,.dues-card-heading small{display:block;overflow-wrap:anywhere}.dues-card-heading small{color:#53677b;font-size:12px;margin-top:3px}.dues-card-months{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}.dues-card-months.year-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dues-month-card{min-height:64px;display:grid;gap:3px;align-content:center;text-align:left;border-radius:11px;padding:8px;border:1px solid #dce6f0;background:#f3f7fc;color:#132c46;min-width:0;overflow-wrap:anywhere}.dues-month-card span,.dues-month-card small{font-size:11px}.dues-month-card strong{font-size:15px}.dues-card-months.year-grid strong{font-size:12px}.dues-month-card.recorded{background:#e6f2ff;color:#00376d;border-color:#b9d8f5}.dues-month-card.unpaid{background:#fff1f2;color:#9f1239;border-color:#fecdd3}.dues-card-total{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:12px;color:#53677b;border-top:1px solid #e3ebf3;padding-top:9px}.dues-card-total strong{color:#132c46;overflow-wrap:anywhere;text-align:right}.dues-month-card:focus-visible,.dues-card-heading:focus-visible{outline:2px solid #005ca9;outline-offset:2px}
 @media(max-width:767px){#member-overview{display:none!important}.dues-table-wrap{display:none!important}.dues-card-list{display:grid;gap:10px}.dues-card-filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:700}.mig-mobile-bulk{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mig-mobile-bulk label{font-size:12px;font-weight:bold}.year-strip{gap:6px}.year-strip #dues-year-note{flex-basis:100%}#mig-dues-section .overflow-x-auto{border:0;overflow:visible}#mig-dues-section table,#mig-dues-tbody{display:block;width:100%}#mig-dues-section thead{display:none}#mig-dues-tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:white;border:1px solid #dce6f0;border-radius:14px;padding:12px;margin-bottom:10px}#mig-dues-tbody td{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;border:0;position:static;white-space:normal;overflow-wrap:anywhere;padding:5px;background:#f3f7fc;border-radius:9px;min-height:44px}#mig-dues-tbody td:first-child,#mig-dues-tbody td:nth-child(2){grid-column:1/-1;align-items:flex-start;background:transparent}#mig-dues-tbody td:nth-child(2)::before{content:'Tarif per bulan (Rp)';font-size:11px;color:#53677b}#mig-dues-tbody td:nth-child(2) input{width:100%;min-height:44px}#mig-dues-tbody td[data-month]::before{content:attr(data-month);font-size:11px;font-weight:700}#mig-dues-tbody td[data-month] input{width:23px;height:23px;margin:4px}}
+
+/* V1.6.0.2 — focused team workspace */
+#team-modal .team-shell{width:min(100%,680px);height:min(90dvh,820px);display:flex;flex-direction:column;overflow:hidden;border-radius:24px;background:#F3F7FC;color:#132C46}
+#team-modal .team-header{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#fff;border-bottom:1px solid #DCE6F0;flex:none}
+#team-modal .team-icon-button{width:44px;height:44px;display:grid;place-items:center;flex:none;border-radius:12px;color:#005CA9;background:#E6F2FF}
+#team-modal .team-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px 16px max(16px,env(safe-area-inset-bottom));}
+#team-modal .team-summary{background:#005CA9;color:white;padding:20px;border-radius:20px}
+#team-modal .team-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#team-modal .team-primary,#team-modal .team-secondary{min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:14px;font-weight:700;font-size:14px;text-align:center;line-height:1.4}
+#team-modal .team-primary{background:#005CA9;color:#fff}#team-modal .team-secondary{background:#fff;color:#005CA9;border:1px solid #C6D9EA}
+#team-modal .team-primary svg,#team-modal .team-secondary svg{width:18px;height:18px;flex:none}
+#team-modal .team-label{display:block;font-size:14px;font-weight:700;color:#132C46}
+#team-modal .team-input{display:block;width:100%;min-height:48px;border:1px solid #CBD5E1;border-radius:13px;padding:12px;background:#fff;color:#132C46;font-size:16px;margin-top:5px;box-sizing:border-box;text-align:left;}
+#team-modal .team-icon-button.hidden,#team-modal .team-input.hidden{display:none!important}body:has(#team-modal:not(.hidden)){overflow:hidden}#team-modal button.team-input{display:flex;align-items:center;justify-content:space-between}
+#team-modal .team-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:#E2EAF3;border-radius:14px}
+#team-modal .team-filters button{min-height:44px;border-radius:10px;font-size:14px;font-weight:600;color:#475569}#team-modal .team-filters button[aria-pressed=true]{background:#fff;color:#005CA9;box-shadow:0 1px 4px #132c4615}
+#team-modal .team-row{background:#fff;border:1px solid #DCE6F0;border-radius:16px;padding:14px;overflow-wrap:anywhere}
+#team-modal .team-note{background:#E6F2FF;border-radius:12px;padding:12px;font-size:13px;line-height:1.5;color:#00376D}
+#team-modal .team-error{color:#9F1239;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}#team-modal .team-error:empty{display:none}
+#team-modal .team-intro{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:16px;font-size:14px;color:#475569}#team-modal .team-intro svg{width:30px;height:30px;color:#005CA9;flex:none}
+#team-modal .team-footer{position:sticky;bottom:0;padding:12px 0 max(4px,env(safe-area-inset-bottom));background:#F3F7FC;z-index:1}
+#team-modal .team-row button{min-height:44px;padding:10px;font-size:13px}#team-modal .team-screen.hidden{display:none!important}
+#team-modal :focus-visible{outline:2px solid #005CA9;outline-offset:2px}
+@media(max-width:767px){#team-modal .team-shell{width:100%;height:100dvh;max-height:100dvh;border-radius:0}#team-modal .team-header{padding-top:max(12px,env(safe-area-inset-top))}#team-modal .team-scroll{padding:14px 14px max(14px,env(safe-area-inset-bottom))}}
+
+/* V1.6.0.3 — compact dues and confirmed save feedback */
+#dues-workspace[hidden],#dues-card-list[hidden],#member-overview[hidden]{display:none!important}
+.dues-period-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#eaf4ff;border:1px solid #c6dff4;border-radius:14px;padding:12px;color:#00376d}.dues-period-summary strong{display:block;font-size:20px;overflow-wrap:anywhere}.dues-period-summary small{display:block;font-size:12px;color:#53677b}.dues-indicators{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.dues-indicator{min-height:44px;display:grid;justify-items:center;align-content:center;gap:2px;border:1px solid #dce6f0;border-radius:9px;background:#f3f7fc;color:#53677b;font-size:11px;line-height:1.2}.dues-indicator b{font-size:15px}.dues-indicator.recorded{background:#e6f2ff;color:#005ca9;border-color:#b9d8f5}.dues-indicator.unpaid{background:#fff1f2;color:#9f1239;border-color:#fecdd3}.dues-expand{min-height:44px;border:1px solid #dce6f0;border-radius:10px;color:#005ca9;font-size:13px;font-weight:700;width:100%;padding:8px}.dues-detail-list{display:grid;gap:5px;margin-top:6px}.dues-detail-list .dues-month-card{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px}.dues-detail-list .dues-month-card strong{font-size:13px}.dues-detail-list .dues-month-card small{display:block}.dues-legend{font-size:11px;color:#53677b;line-height:1.6}.dues-mobile-only{display:none}
+.motion-toast[data-result]{padding:14px;align-items:center;box-shadow:0 12px 32px #132c4633}.motion-toast[data-result] strong{font-size:15px;line-height:1.3}.motion-toast[data-result] .toast-copy span{font-size:13px}.motion-toast[data-result] .toast-symbol{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#e6f6ee;color:#146c48;animation:icsc-result-pop .32s ease-out both}.motion-toast[data-result=failed] .toast-symbol{background:#fff1f2;color:#9f1239}.motion-toast[data-result=unknown] .toast-symbol,.motion-toast[data-result=refresh] .toast-symbol{background:#fff4db;color:#92400e}.motion-toast[data-result=unknown],.motion-toast[data-result=refresh]{border-left-color:#b45309}.motion-toast[data-result] .toast-symbol svg{width:25px;height:25px}.motion-toast[data-result] .toast-close{min-width:44px;min-height:44px}@keyframes icsc-result-pop{0%{transform:scale(.65);opacity:.3}75%{transform:scale(1.07);opacity:1}100%{transform:scale(1);opacity:1}}
+@media(max-width:767px){#dues-workspace{padding:12px!important;border-radius:18px}.dues-desktop-only{display:none!important}.dues-mobile-only{display:block}.dues-member-card{padding:12px;gap:8px}.dues-card-filter{justify-content:space-between}.dues-card-filter label{font-size:12px}.dues-card-filter>div{min-width:0;flex:1}.dues-period-summary{gap:8px}.dues-period-summary strong{font-size:18px}#member-profile{padding:0!important}#member-profile .pk-panel{padding:12px}#member-profile .pk-hero{padding:16px}#member-profile #member-months>button{min-height:54px}.motion-toast[data-result]{padding:12px}#toast-container{max-height:calc(100dvh - 110px);overflow:auto}.dues-action-row button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.motion-toast[data-result] .toast-symbol{animation:none!important}}
+
+
+/* V1.6.0.4 — framed actions and adaptive forms */
+:root{--action-line:#7891a9;--dialog-height:100vh;--dialog-top:0px;--dialog-bottom:0px}
+@supports(height:100dvh){:root{--dialog-height:100dvh}}
+/* Covers static and dynamically rendered buttons, even after className changes. */
+button,summary.status-button,[role="button"],a#rcpt-link{border:1px solid var(--action-line)!important;border-radius:10px;box-sizing:border-box}
+button.emoji-btn.border-2{border-width:2px!important;border-color:#005ca9!important}
+button[class*="text-white"],button.team-primary,button.pk-btn.primary,#pwa-dialog button{border-color:#00376d!important}
+button[aria-current="page"],button[aria-pressed="true"],button[aria-expanded="true"],button.emoji-btn.selected{border-color:#005ca9!important}
+button[class*="bg-rose-6"],button[class*="bg-rose-7"]{border-color:#9f1239!important}
+button:disabled{border-style:solid!important}
+button:hover:not(:disabled){box-shadow:0 1px 3px #00376d18}
+button:focus-visible{outline:3px solid #75b8ef;outline-offset:2px}
+.hero-bank-card button{border-color:#b9ddff!important;background-color:#ffffff22!important}
+.hero-bank-card button.balance-pocket{border-radius:14px}
+#edit-x{border-color:#dbeafe!important;background:#ffffff17!important}
+.settings-panel button{margin-block:3px}.quick-actions{gap:5px}.quick-actions button{padding-inline:2px}.icsc-desktop-nav{gap:6px}
+#rcpt-link{padding:6px 9px;text-decoration:none;background:#fff}
+button[onclick="sendDirectToWhatsApp()"],button[onclick="openBlastWAModal()"][class*="text-white"]{background:#087c43!important;border-color:#056337!important;color:#fff!important}
+button[onclick="sendDirectToWhatsApp()"]:hover,button[onclick="openBlastWAModal()"][class*="text-white"]:hover{background:#066638!important}
+input[aria-invalid="true"]{border-color:#be123c!important;outline:2px solid #fecdd3;outline-offset:1px}
+/* Native and custom dialogs stay within the visible viewport. */
+[id$="-modal"]{overscroll-behavior:contain}
+[id$="-modal"]> :first-child{max-height:calc(var(--dialog-height) - 24px)!important;min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-padding-block:16px 90px}
+#transaction-modal .trx-shell,#team-modal .team-shell{overflow:hidden}
+#transaction-modal .trx-scroll,#team-modal .team-scroll{min-height:0;overscroll-behavior:contain;scroll-padding-block:16px 100px}
+#blast-wa-modal>div,#migration-modal>div{overflow:hidden}
+#blast-wa-modal>div>div:last-child,#migration-modal>div>div:last-child{min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-padding-bottom:100px}
+.icsc-dialog-footer{position:sticky;bottom:0;z-index:5;background:#fff;border-top:1px solid #dce6f0;margin-top:12px!important;padding:10px 0 max(10px,env(safe-area-inset-bottom))!important;box-shadow:0 -5px 12px #00376d0a}
+.icsc-dialog-footer button{min-height:44px;white-space:normal}
+#edit-dialog,#pin-dialog,#pwa-dialog{max-height:calc(var(--dialog-height) - 24px)!important;overflow-y:auto;overscroll-behavior:contain;scroll-padding-bottom:90px}
+#locations-modal form>button[type=submit]{position:sticky;bottom:0;z-index:5;min-height:44px}
+#edit-form>div:last-child,#pin-form>div:last-child{position:sticky;bottom:0;z-index:5;background:white;padding-bottom:max(12px,env(safe-area-inset-bottom));box-shadow:0 -5px 12px #00376d0a}
+#pin-form>div:last-child{padding-top:8px;border-top:1px solid #dce6f0}
+@media(max-width:767px){
+  [id$="-modal"]{top:var(--dialog-top)!important;bottom:auto!important;height:var(--dialog-height)!important}
+  [id$="-modal"]> :first-child{max-height:calc(var(--dialog-height) - 8px)!important}
+  #team-modal .team-shell{height:var(--dialog-height)!important;max-height:var(--dialog-height)!important}
+  #edit-dialog,#pin-dialog,#pwa-dialog{top:var(--dialog-top)!important;bottom:var(--dialog-bottom)!important;max-height:calc(var(--dialog-height) - 12px)!important}
+  #pin-dialog{top:auto!important;bottom:var(--dialog-bottom)!important;margin:auto auto 0}
+  [id$="-modal"] input:not([type=hidden]):not([type=radio]):not([type=checkbox]):not([type=file]),[id$="-modal"] select,[id$="-modal"] textarea,dialog input:not([type=hidden]):not([type=radio]):not([type=checkbox]),dialog select,dialog textarea{font-size:16px!important}
+  [id$="-modal"] button,dialog button,.status-button,.mob-nav-btn,.quick-actions button,main button{min-height:44px}
+  .mob-nav-btn{min-width:0;padding-inline:2px;min-height:52px}.mob-nav-btn>span{max-width:100%;overflow-wrap:anywhere}
+  nav.md\:hidden{column-gap:4px;padding-inline:6px}
+  .settings-panel button{min-height:44px}
+  .dues-indicator{min-height:44px}
+  #toast-container{max-width:calc(100vw - 24px)}
+}
+@media(max-width:360px){nav.md\:hidden{column-gap:3px;padding-inline:4px}.quick-actions{gap:3px}.quick-actions button{padding-inline:1px}}
+
+
+/* V1.6.0.4.1 — Circle CTA mobile dock */
+@media(max-width:767px){
+  nav.app-dock{position:fixed;inset:auto 0 0;display:block;overflow:visible;padding:9px 8px calc(9px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #cbdbe9;border-radius:20px 20px 0 0;box-shadow:0 -6px 24px #00376d18;z-index:30}
+  nav.app-dock>div.dock-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(60px,1fr) repeat(2,minmax(0,1fr));gap:5px;align-items:end;max-width:600px;margin:0 auto;overflow:visible}
+  nav.app-dock .mob-nav-btn{width:100%;min-width:0;min-height:56px;padding:4px 1px;border-radius:13px;background:#fff;gap:2px;box-shadow:none}
+  nav.app-dock .mob-nav-btn[aria-current="page"]{background:#eaf4ff;border-color:#005ca9!important;color:#005ca9}
+  nav.app-dock .mob-nav-btn>span:last-child{font-size:11px;line-height:1.2;white-space:normal;overflow-wrap:normal}
+  nav.app-dock .mob-nav-btn>span:not(#unpaid-dot-badge):not(:last-child){width:28px;height:28px}
+  nav.app-dock>div.dock-grid>div.dock-cta-slot{margin-top:-29px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;min-width:0;padding-bottom:2px}
+  nav.app-dock>div.dock-grid>div.dock-cta-slot>button.dock-circle-cta{width:58px;height:58px;min-width:58px;min-height:58px;flex:0 0 58px;border-radius:50%!important;border:2px solid #004780!important;background:linear-gradient(145deg,#0879c8,#005ca9 65%,#004780);color:white;display:grid;place-items:center;box-shadow:0 0 0 4px #fff,0 5px 14px #00376d40;touch-action:manipulation;padding:0;transition:transform 150ms ease,background-color 150ms ease}
+  nav.app-dock>div.dock-grid>div.dock-cta-slot>button.dock-circle-cta svg,nav.app-dock .dock-circle-cta i{width:28px;height:28px;stroke-width:2.5}
+  nav.app-dock .dock-circle-cta:focus-visible{outline:3px solid #75b8ef;outline-offset:5px}
+  nav.app-dock .dock-circle-cta:active{transform:scale(.94)}
+  nav.app-dock .dock-cta-label{font-size:11px;line-height:1.2;font-weight:800;color:#005ca9;white-space:nowrap}
+  nav.app-dock #unpaid-dot-badge{top:1px;right:2px;max-width:calc(100% - 4px);line-height:1.4;padding:0 4px;z-index:1;background:#be123c;color:#fff}
+  .pb-safe{padding-bottom:calc(116px + env(safe-area-inset-bottom))}
+  #toast-container{bottom:calc(116px + env(safe-area-inset-bottom));max-height:calc(100dvh - 132px - env(safe-area-inset-bottom))}
+  html{scroll-padding-bottom:calc(116px + env(safe-area-inset-bottom))}
+}
+@media(max-width:360px){nav.app-dock{padding-inline:5px}nav.app-dock>div.dock-grid{gap:3px;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(56px,1fr) repeat(2,minmax(0,1fr))}nav.app-dock>div.dock-grid>div.dock-cta-slot>button.dock-circle-cta{width:52px;height:52px;min-width:52px;min-height:52px;flex-basis:52px}nav.app-dock .mob-nav-btn>span:last-child,nav.app-dock .dock-cta-label{font-size:10px}}
+@media(min-width:768px){nav.app-dock{display:none!important}}
+
 </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-sky-200 selection:text-blue-950">
@@ -176,7 +281,7 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 icsc-header-layout">
       <!-- Brand Identity -->
       <div class="flex items-center gap-3 icsc-brand">
-        <div class="w-10 h-10 shrink-0 rounded-2xl overflow-hidden bg-blue-800"><img src="./icon-192.png?v=155" alt="" width="40" height="40" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="w-10 h-10 shrink-0 rounded-2xl overflow-hidden bg-blue-800"><img src="./icon-192.png?v=16042" alt="" width="40" height="40" style="width:100%;height:100%;object-fit:cover"></div>
         <div>
           <div class="flex items-center gap-2">
             <span class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight">ICSC Pocket</span>
@@ -193,13 +298,13 @@
       <nav aria-label="Navigasi utama" class="hidden md:flex icsc-desktop-nav items-center gap-1.5 bg-stone-100 p-1 rounded-2xl border border-stone-200/80">
         <button id="desk-nav-home" aria-current="page" onclick="switchTab('home')" class="desk-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white transition cursor-pointer">
           <span class="w-5 h-5 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center">
-            <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
+            <i data-lucide="house" class="w-3.5 h-3.5"></i>
           </span>
           <span>Beranda &amp; Mutasi</span>
         </button>
         <button id="desk-nav-kantong" onclick="closePocketDetail();switchTab('kantong')" class="desk-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white/70 transition cursor-pointer">
           <span class="w-5 h-5 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center">
-            <i data-lucide="piggy-bank" class="w-3.5 h-3.5"></i>
+            <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
           </span>
           <span>Kantong Dana</span>
           <span id="desk-badge-kantong" class="px-1.5 py-0.2 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800">3</span>
@@ -224,9 +329,9 @@
           <i data-lucide="database-backup" class="w-3.5 h-3.5 text-blue-700"></i>
           <span>Migrasi Awal</span>
         </button>
-        <button onclick="openBlastWAModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-extrabold transition cursor-pointer">
-          <i data-lucide="message-circle" class="w-3.5 h-3.5 text-[#16A34A]"></i>
-          <span class="hidden sm:inline">Blast WA</span>
+        <button onclick="openBlastWAModal()" aria-label="Bagikan laporan ke grup WhatsApp" title="Bagikan ke Grup WhatsApp" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-extrabold transition cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-[#16A34A] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-brand-icon="whatsapp"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.768.966-.942 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.174.198-.298.297-.497.1-.198.05-.372-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.009-.372-.011-.57-.011-.198 0-.52.074-.793.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.199 2.096 3.2 5.078 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26C2.17 6.44 6.6 2.01 12.054 2.01a9.82 9.82 0 0 1 6.988 2.9 9.825 9.825 0 0 1 2.893 6.994c-.003 5.448-4.437 9.881-9.885 9.881M20.463 3.488A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.143 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.684 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.481-8.413Z"/></svg>
+          <span class="hidden sm:inline">Bagikan ke Grup</span>
         </button>
         <button onclick="openTransactionModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold shadow-xs transition cursor-pointer">
           <i data-lucide="plus" class="w-4 h-4 text-sky-300"></i>
@@ -242,7 +347,7 @@
   <!-- ========================================================= -->
   <div class="app-status-wrap max-w-6xl w-full mx-auto px-4 sm:px-6"><div class="app-status"><div class="status-info"><span id="connection-dot" aria-hidden="true"></span><div><span id="api-status" role="status" class="text-xs font-semibold text-blue-800">Memuat...</span><span class="status-caption">Buku kas terbuka · perubahan dengan PIN</span></div></div><div class="status-actions"><button id="api-refresh" type="button" onclick="loadRemote()" class="hidden status-button" aria-label="Muat ulang data" title="Muat ulang data"><i data-lucide="refresh-cw"></i><span class="desktop-action-label">Muat ulang</span></button><details id="settings-menu" class="settings-menu"><summary class="status-button" aria-label="Pengaturan" title="Pengaturan"><i data-lucide="settings-2"></i><span class="desktop-action-label">Pengaturan</span></summary><div class="settings-panel"><p>Pengaturan kas</p><button id="locations-btn" type="button" onclick="document.getElementById('settings-menu').open=false;openLocations()"><i data-lucide="landmark"></i> Lokasi Dana</button><button id="pin-change-btn" type="button" onclick="document.getElementById('settings-menu').open=false;changeTreasurerPIN()" class="hidden"><i data-lucide="lock-keyhole"></i> Ganti PIN</button><button type="button" onclick="document.getElementById('settings-menu').open=false;openTeamModal()"><i data-lucide="users"></i> Kelola Tim</button><button type="button" onclick="document.getElementById('settings-menu').open=false;openMigrationModal()"><i data-lucide="database-backup"></i> Migrasi Awal</button></div></details></div></div></div>
   <div id="pwa-tools" class="pwa-tools" hidden><button type="button" id="pwa-install" class="pwa-install"><span aria-hidden="true">↓</span> Instal Aplikasi</button></div>
-  <dialog id="pwa-dialog" aria-labelledby="pwa-dialog-title"><header id="pwa-dialog-title">Instal ICSC Pocket</header><div class="pwa-content"><img src="./icon-192.png?v=155" alt="" width="68" height="68"><p id="pwa-help"></p><ol id="pwa-steps"></ol><p>Data kas dan PIN tetap menggunakan server yang sama. Internet diperlukan.</p><button id="pwa-close" type="button">Tutup</button></div></dialog>
+  <dialog id="pwa-dialog" aria-labelledby="pwa-dialog-title"><header id="pwa-dialog-title">Instal ICSC Pocket</header><div class="pwa-content"><img src="./icon-192.png?v=16042" alt="" width="68" height="68"><p id="pwa-help"></p><ol id="pwa-steps"></ol><p>Data kas dan PIN tetap menggunakan server yang sama. Internet diperlukan.</p><button id="pwa-close" type="button">Tutup</button></div></dialog>
   <main id="app-main" tabindex="-1" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 pb-safe">
 
     <!-- ======================================================= -->
@@ -300,11 +405,11 @@
               </div>
               <span class="text-[10px] font-bold text-white">Pengeluaran</span>
             </button>
-            <button onclick="openBlastWAModal()" class="flex flex-col items-center gap-1.5 py-2 rounded-2xl bg-white/10 hover:bg-white/20 transition cursor-pointer">
+            <button onclick="openBlastWAModal()" aria-label="Bagikan laporan ke grup WhatsApp" title="Bagikan ke Grup WhatsApp" class="flex flex-col items-center gap-1.5 py-2 rounded-2xl bg-white/10 hover:bg-white/20 transition cursor-pointer">
               <div class="w-8 h-8 rounded-full bg-[#25D366] text-white flex items-center justify-center">
-                <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-brand-icon="whatsapp"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.768.966-.942 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.174.198-.298.297-.497.1-.198.05-.372-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.009-.372-.011-.57-.011-.198 0-.52.074-.793.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.199 2.096 3.2 5.078 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26C2.17 6.44 6.6 2.01 12.054 2.01a9.82 9.82 0 0 1 6.988 2.9 9.825 9.825 0 0 1 2.893 6.994c-.003 5.448-4.437 9.881-9.885 9.881M20.463 3.488A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.143 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.684 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.481-8.413Z"/></svg>
               </div>
-              <span class="text-[10px] font-bold text-white">Blast WA</span>
+              <span class="text-[10px] font-bold text-white">Grup WA</span>
             </button>
             <button onclick="openMigrationModal()" class="flex flex-col items-center gap-1.5 py-2 rounded-2xl bg-white/10 hover:bg-white/20 transition cursor-pointer">
               <div class="w-8 h-8 rounded-full bg-white/15 text-sky-200 flex items-center justify-center">
@@ -366,7 +471,7 @@
             <div class="flex items-center justify-between mb-3">
               <div class="flex items-center gap-2">
                 <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center">
-                  <i data-lucide="piggy-bank" class="w-3.5 h-3.5"></i>
+                  <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
                 </span>
                 <h2 class="text-xs sm:text-sm font-extrabold text-slate-900">Kantong Dana Tim ICSC</h2>
               </div>
@@ -510,7 +615,7 @@
         <div class="pk-filters" role="group" aria-label="Filter anggota"><button type="button" data-member-filter="all" onclick="setMemberFilter('all')" aria-pressed="true">Semua</button><button type="button" data-member-filter="active" onclick="setMemberFilter('active')" aria-pressed="false">Aktif</button><button type="button" data-member-filter="inactive" onclick="setMemberFilter('inactive')" aria-pressed="false">Nonaktif</button></div>
         <p id="member-count" class="pk-note" role="status"></p><div id="member-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2"></div><button id="member-more" class="pk-btn outline w-full hidden" type="button" onclick="memberLimit+=12;renderMemberOverview()">Tampilkan lebih banyak</button>
       </div>
-      <div class="bg-white rounded-3xl border border-stone-200/80 p-5 shadow-2xs space-y-4">
+      <div id="dues-workspace" class="bg-white rounded-3xl border border-stone-200/80 p-5 shadow-2xs space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div class="flex items-center gap-2">
@@ -524,24 +629,24 @@
             </p>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2 dues-action-row">
             <button onclick="openMigrationModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 text-slate-800 text-xs font-bold transition cursor-pointer">
               <i data-lucide="check-square" class="w-3.5 h-3.5 text-blue-700"></i>
-              <span>Centang Massal / Migrasi</span>
+              <span>Migrasi Iuran</span>
             </button>
             <button onclick="openTeamModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-slate-800 text-xs font-bold transition cursor-pointer">
               <i data-lucide="user-plus" class="w-3.5 h-3.5 text-blue-700"></i>
               <span>Kelola Tim</span>
             </button>
-            <button onclick="openBlastWAModal()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1fb858] text-white text-xs font-extrabold shadow-xs transition cursor-pointer">
-              <i data-lucide="message-circle" class="w-4 h-4"></i>
-              <span>Blast Tagihan WA</span>
+            <button onclick="openBlastWAModal()" aria-label="Bagikan laporan ke grup WhatsApp" title="Bagikan ke Grup WhatsApp" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1fb858] text-white text-xs font-extrabold shadow-xs transition cursor-pointer">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-brand-icon="whatsapp"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.768.966-.942 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.174.198-.298.297-.497.1-.198.05-.372-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.009-.372-.011-.57-.011-.198 0-.52.074-.793.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.199 2.096 3.2 5.078 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26C2.17 6.44 6.6 2.01 12.054 2.01a9.82 9.82 0 0 1 6.988 2.9 9.825 9.825 0 0 1 2.893 6.994c-.003 5.448-4.437 9.881-9.885 9.881M20.463 3.488A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.143 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.684 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.481-8.413Z"/></svg>
+              <span>Bagikan Rekap ke Grup</span>
             </button>
           </div>
         </div>
 
         <!-- Collection Progress Bar -->
-        <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-2">
+        <div class="dues-desktop-only p-4 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-2">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
             <span class="font-bold text-slate-700">Kolektibilitas Iuran <span id="dues-progress-year">2026</span>: <strong id="dues-progress-text" class="text-blue-700">0%</strong></span>
             <span id="dues-summary-sub" class="text-slate-500 tabular-nums">0 bulan terbayar</span>
@@ -556,8 +661,9 @@
 
         <!-- Matrix view filters: presentation only, totals remain global. -->
         <div class="dues-toolbar"><label class="dues-search"><i data-lucide="search"></i><input id="dues-search" type="search" placeholder="Cari nama anggota" aria-label="Cari nama anggota" oninput="applyDuesView()"></label><div class="dues-month-nav"><button type="button" id="dues-prev" onclick="moveDuesMonth(-1)" aria-label="Bulan sebelumnya"><i data-lucide="chevron-left"></i></button><strong id="dues-month-label" aria-live="polite">Semua bulan</strong><button type="button" id="dues-next" onclick="moveDuesMonth(1)" aria-label="Bulan berikutnya"><i data-lucide="chevron-right"></i></button></div><button type="button" id="dues-view-toggle" class="dues-view-toggle" onclick="toggleDuesView()">Per bulan</button></div>
+        <div class="dues-period-summary" aria-live="polite"><div><small id="dues-period-caption">Total setoran</small><strong id="dues-period-total">—</strong></div><div><small id="dues-period-status"></small><small id="dues-period-unpaid"></small></div></div>
         <p id="dues-view-info" class="text-xs text-slate-500" role="status"></p>
-        <div class="dues-card-filter"><label for="dues-card-status">Status anggota</label><select id="dues-card-status" data-searchable="true" onchange="applyDuesView()"><option value="all">Semua anggota</option><option value="active">Aktif</option><option value="inactive">Nonaktif</option></select></div><div id="dues-card-list" class="dues-card-list" aria-label="Kartu iuran anggota"></div>
+        <div class="dues-card-filter"><label for="dues-card-status">Status anggota</label><select id="dues-card-status" data-searchable="true" onchange="applyDuesView()"><option value="all">Semua anggota</option><option value="active">Aktif</option><option value="inactive">Nonaktif</option></select></div><p class="dues-mobile-only dues-legend">✓ Ada setoran · ○ Belum setor · — Tidak wajib · … Mendatang</p><div id="dues-card-list" class="dues-card-list" aria-label="Kartu iuran anggota"></div>
         <!-- Matrix Table -->
         <div class="dues-table-wrap overflow-x-auto border border-stone-200 rounded-2xl">
           <table id="dues-table" class="w-full text-left border-collapse text-xs">
@@ -660,25 +766,25 @@
   <!-- NATIVE MOBILE M-BANKING BOTTOM NAVIGATION DOCK            -->
   <!-- ========================================================= -->
   <nav aria-label="Navigasi mobile" class="app-dock md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-stone-200 px-2 py-1.5">
-    <div class="grid grid-cols-5 items-center">
+    <div class="dock-grid grid grid-cols-5 items-center">
       <button id="mob-nav-home" aria-current="page" onclick="switchTab('home')" class="mob-nav-btn flex flex-col items-center justify-center py-1 text-blue-700 font-extrabold cursor-pointer">
         <span class="w-7 h-7 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
-          <i data-lucide="wallet" class="w-4 h-4"></i>
+          <i data-lucide="house" class="w-4 h-4"></i>
         </span>
         <span class="text-[10px] mt-0.5">Beranda</span>
       </button>
       <button id="mob-nav-kantong" onclick="closePocketDetail();switchTab('kantong')" class="mob-nav-btn flex flex-col items-center justify-center py-1 text-slate-500 font-semibold cursor-pointer">
         <span class="w-7 h-7 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
-          <i data-lucide="piggy-bank" class="w-4 h-4"></i>
+          <i data-lucide="wallet" class="w-4 h-4"></i>
         </span>
         <span class="text-[10px] mt-0.5">Kantong</span>
       </button>
 
       <!-- Floating Center "+" Direct Entry Button -->
-      <div class="flex flex-col items-center justify-center -mt-4 gap-1">
-        <button onclick="openTransactionModal()" class="w-[52px] h-[52px] rounded-2xl bg-blue-700 hover:bg-blue-800 text-sky-200 shadow-lg shadow-blue-900/25 flex items-center justify-center transition active:scale-95 cursor-pointer" aria-label="Catat Kas">
+      <div class="dock-cta-slot flex flex-col items-center justify-center">
+        <button type="button" id="mob-nav-catat" onclick="openTransactionModal()" class="dock-circle-cta cursor-pointer" aria-label="Catat Kas" aria-haspopup="dialog">
           <i data-lucide="plus" class="w-6 h-6"></i>
-        </button><span class="text-[10px] text-blue-700 font-bold">Catat Kas</span>
+        </button><span class="dock-cta-label" aria-hidden="true">Catat Kas</span>
       </div>
 
       <button id="mob-nav-iuran" onclick="switchTab('iuran')" class="mob-nav-btn relative flex flex-col items-center justify-center py-1 text-slate-500 font-semibold cursor-pointer">
@@ -887,7 +993,7 @@
           </div>
         </div>
 
-        <div class="pt-1 flex gap-2.5">
+        <div class="icsc-dialog-footer pt-1 flex gap-2.5">
           <button type="button" onclick="closeCreateKantongModal()" class="flex-1 py-2.5 rounded-2xl border border-stone-200 text-xs font-bold text-slate-600 cursor-pointer">Batal</button>
           <button type="submit" class="flex-1 py-2.5 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-extrabold cursor-pointer">Buat Kantong</button>
         </div>
@@ -937,7 +1043,7 @@
         </div>
 
         <div id="mk-preview" class="pk-panel space-y-2" aria-live="polite"></div>
-        <div class="pt-1 flex gap-2.5">
+        <div class="icsc-dialog-footer pt-1 flex gap-2.5">
           <button type="button" onclick="closeManageKantongModal()" class="flex-1 py-2.5 rounded-2xl border border-stone-200 text-xs font-bold text-slate-600 cursor-pointer">Batal</button>
           <button id="mk-submit" type="submit" class="pk-btn primary flex-1" disabled>Lanjut ke PIN</button>
         </div>
@@ -961,7 +1067,7 @@
           </p>
         </div>
         <input type="hidden" id="delete-kantong-id" /><label class="block text-xs font-bold text-slate-700">PIC / Pelapor *<input id="delete-pic" list="icsc-members-datalist" class="mt-1 w-full px-3 py-2 rounded-xl border border-stone-200" placeholder="Nama pelapor" /></label>
-        <div class="flex gap-2.5 pt-1">
+        <div class="icsc-dialog-footer flex gap-2.5 pt-1">
           <button type="button" onclick="closeDeleteKantongModal()" class="flex-1 py-2.5 rounded-2xl border border-stone-200 text-xs font-bold text-slate-600 cursor-pointer">Batal</button>
           <button type="button" onclick="confirmDeleteKantong()" class="flex-1 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold cursor-pointer">Ya, Hapus</button>
         </div>
@@ -970,18 +1076,18 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- MODAL 5: WHATSAPP GROUP BLAST GENERATOR MODAL             -->
+  <!-- MODAL 5: WHATSAPP GROUP SHARE GENERATOR MODAL             -->
   <!-- ========================================================= -->
   <div id="blast-wa-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/60 backdrop-blur-xs">
     <div class="bg-white rounded-t-3xl sm:rounded-3xl border border-stone-200 shadow-2xl w-full max-w-lg overflow-hidden animate-pop-up max-h-[92vh] flex flex-col">
       <div class="px-5 py-4 border-b border-stone-100 flex items-center justify-between bg-blue-50/70">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-[#25D366] text-white flex items-center justify-center shrink-0">
-            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-brand-icon="whatsapp"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.768.966-.942 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.174.198-.298.297-.497.1-.198.05-.372-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.009-.372-.011-.57-.011-.198 0-.52.074-.793.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.199 2.096 3.2 5.078 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26C2.17 6.44 6.6 2.01 12.054 2.01a9.82 9.82 0 0 1 6.988 2.9 9.825 9.825 0 0 1 2.893 6.994c-.003 5.448-4.437 9.881-9.885 9.881M20.463 3.488A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.143 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.684 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.481-8.413Z"/></svg>
           </div>
           <div>
-            <h3 class="text-base font-extrabold text-slate-900">Blast Laporan &amp; Tagihan WA</h3>
-            <p class="text-xs text-slate-500">Otomatis rekap saldo &amp; anggota belum bayar</p>
+            <h3 class="text-base font-extrabold text-slate-900">Bagikan ke Grup WhatsApp</h3>
+            <p class="text-xs text-slate-500">Rekap saldo dan iuran untuk grup tim ICSC</p>
           </div>
         </div>
         <button onclick="closeBlastWAModal()" class="p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-stone-200/60 cursor-pointer">
@@ -1016,18 +1122,19 @@
         </div>
 
         <div>
-          <label for="blast-wa-textarea" class="block text-[11px] font-bold text-slate-600 mb-1">Preview Pesan Siap Kirim (Bisa Diedit)</label>
+          <label for="blast-wa-textarea" class="block text-[11px] font-bold text-slate-600 mb-1">Preview Pesan Grup (Bisa Diedit)</label>
           <textarea id="blast-wa-textarea" rows="11" class="w-full p-3.5 rounded-2xl border border-stone-200 bg-stone-50/70 text-xs font-mono text-slate-800 leading-relaxed focus:outline-none focus:border-blue-600"></textarea>
         </div>
 
-        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+        <p class="text-xs text-slate-500 leading-relaxed">Pilih grup ICSC di WhatsApp, lalu tekan Kirim. Pesan tidak dikirim otomatis.</p>
+        <div class="icsc-dialog-footer flex flex-col sm:flex-row gap-2.5 pt-1">
           <button type="button" onclick="copyBlastWAText()" class="flex-1 py-3 px-4 rounded-2xl border border-stone-200 bg-white hover:bg-stone-50 text-slate-800 text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer">
             <i data-lucide="copy" class="w-4 h-4 text-slate-600"></i>
             <span>Salin Teks</span>
           </button>
           <button type="button" onclick="sendDirectToWhatsApp()" class="flex-1 py-3 px-4 rounded-2xl bg-[#25D366] hover:bg-[#1fb858] text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-xs cursor-pointer">
-            <i data-lucide="send" class="w-4 h-4"></i>
-            <span>Buka &amp; Kirim WhatsApp</span>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-brand-icon="whatsapp"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.768.966-.942 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.174.198-.298.297-.497.1-.198.05-.372-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.009-.372-.011-.57-.011-.198 0-.52.074-.793.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.199 2.096 3.2 5.078 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26C2.17 6.44 6.6 2.01 12.054 2.01a9.82 9.82 0 0 1 6.988 2.9 9.825 9.825 0 0 1 2.893 6.994c-.003 5.448-4.437 9.881-9.885 9.881M20.463 3.488A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.143 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.684 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.481-8.413Z"/></svg>
+            <span>Pilih Grup WhatsApp</span>
           </button>
         </div>
       </div>
@@ -1190,7 +1297,7 @@
           </div>
         </div>
 
-        <div class="pt-1 flex gap-2.5">
+        <div class="icsc-dialog-footer pt-1 flex gap-2.5">
           <button type="button" onclick="closeMigrationModal()" class="flex-1 py-3 rounded-2xl border border-stone-200 text-xs font-bold text-slate-600 cursor-pointer">Batal</button>
           <button type="button" onclick="applyMigrationSetup()" class="flex-1 py-3 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-extrabold cursor-pointer">Simpan Migrasi Awal</button>
         </div>
@@ -1198,17 +1305,39 @@
     </div>
   </div>
 
-  <div id="team-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/60">
-    <div class="bg-white rounded-t-3xl sm:rounded-3xl border border-stone-200 shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden">
-      <div class="p-4 border-b border-stone-200 flex justify-between items-center"><div><h3 class="font-extrabold text-slate-900">Kelola Tim ICSC</h3><p class="text-xs text-slate-500">Anggota baru, tarif iuran dan status keanggotaan • histori tetap tersimpan</p></div><button type="button" onclick="closeTeamModal()" class="p-2" aria-label="Tutup"><i data-lucide="x"></i></button></div>
-      <div class="p-4 space-y-4 overflow-y-auto">
-        <div class="grid grid-cols-2 gap-2"><div class="rounded-xl bg-blue-50 p-3"><p class="text-xs text-blue-800">Aktif</p><strong id="team-active-count" class="text-lg text-blue-900">0</strong></div><div class="rounded-xl bg-stone-100 p-3"><p class="text-xs text-slate-600">Nonaktif</p><strong id="team-inactive-count" class="text-lg">0</strong></div></div>
-        <label class="block text-xs font-bold">PIC / Pelapor *<input id="team-pic" list="icsc-members-datalist" class="mt-1 w-full px-3 py-2 rounded-xl border border-stone-200" placeholder="Nama pelapor" /></label>
-        <label class="block text-xs font-bold">Bulan efektif (<span class="dues-period-label">2026</span>)<select id="team-effective" data-searchable="true" class="mt-1 w-full px-3 py-2 rounded-xl border border-stone-200 bg-white text-xs font-bold"></select></label>
-        <p class="text-xs text-slate-500">Anggota keluar tidak ditagih sejak bulan efektif; pembayaran sebelumnya tetap ada. Pilih Januari untuk anggota lama saat migrasi awal. Perubahan berlaku pada periode iuran terpilih. Periode yang sudah tersimpan tidak ikut diubah.</p>
-        <div class="border rounded-2xl border-stone-200 p-3 space-y-2"><h4 class="text-sm font-extrabold">Tambah anggota / impor daftar</h4><p class="text-xs text-slate-500">Satu nama per baris. Opsional: nama;nominal iuran. Contoh: Budi;50000. Nama tanpa tarif menggunakan tarif default di bawah.</p><label class="block text-xs font-bold">Tarif default (Rp)<input id="team-default-rate" inputmode="numeric" oninput="handleCurrencyInput(this)" class="mt-1 w-full px-3 py-2 border border-stone-200 rounded-xl" /></label><textarea id="team-bulk" rows="4" class="w-full border border-stone-200 rounded-xl p-3 text-sm" placeholder="Budi;50000&#10;Siti;75000&#10;Andi"></textarea><button onclick="saveTeamBulk()" class="w-full rounded-xl bg-blue-700 text-white p-2.5 text-xs font-bold">Simpan Anggota</button></div>
-        <div><h4 class="text-sm font-extrabold mb-2">Daftar anggota</h4><input id="team-search" oninput="renderTeamList()" class="w-full border border-stone-200 rounded-xl p-2.5 text-sm mb-2" placeholder="Cari nama anggota..." /><div id="team-list" class="space-y-2"></div></div>
-        <button onclick="openMigrationFromTeam()" class="w-full p-3 rounded-xl border border-blue-200 text-blue-800 text-xs font-bold">Lanjut ke Migrasi Awal</button>
+  <div id="team-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60" aria-labelledby="team-heading">
+    <div class="team-shell bg-white shadow-2xl">
+      <header class="team-header"><button type="button" id="team-back" onclick="teamBack()" aria-label="Kembali" class="team-icon-button"><i data-lucide="chevron-left"></i></button><div class="min-w-0 flex-1"><h3 id="team-heading" tabindex="-1" class="font-extrabold text-lg">Kelola Tim ICSC</h3><p class="text-xs text-slate-500">Periode <span class="dues-period-label">2026</span> · histori tetap tersimpan</p></div><button type="button" onclick="closeTeamModal()" aria-label="Tutup Kelola Tim" class="team-icon-button"><i data-lucide="x"></i></button></header>
+      <div id="team-scroll" class="team-scroll">
+        <section id="team-screen-list" class="team-screen space-y-4">
+          <div class="team-summary"><p class="text-xs font-bold text-blue-100">ANGGOTA TIM ICSC</p><div class="grid grid-cols-2 gap-3 mt-3"><div><p class="text-xs text-blue-100">Aktif</p><strong id="team-active-count" class="text-2xl">0</strong></div><div><p class="text-xs text-blue-100">Nonaktif</p><strong id="team-inactive-count" class="text-2xl">0</strong></div></div></div>
+          <div class="team-actions"><button type="button" onclick="openTeamForm('add')" class="team-primary"><i data-lucide="user-round-plus"></i> Tambah Anggota</button><button type="button" onclick="openTeamForm('bulk')" class="team-secondary"><i data-lucide="users"></i> Impor Massal</button></div>
+          <label for="team-search" class="sr-only">Cari nama anggota</label><input id="team-search" oninput="renderTeamList()" class="team-input" placeholder="Cari nama anggota..." />
+          <div class="team-filters" aria-label="Filter status anggota"><button type="button" data-team-filter="all" onclick="setTeamFilter('all')" aria-pressed="true">Semua</button><button type="button" data-team-filter="active" onclick="setTeamFilter('active')" aria-pressed="false">Aktif</button><button type="button" data-team-filter="inactive" onclick="setTeamFilter('inactive')" aria-pressed="false">Nonaktif</button></div>
+          <div id="team-list" class="space-y-2" aria-label="Daftar anggota"></div>
+          <button type="button" onclick="openMigrationFromTeam()" class="team-secondary w-full"><i data-lucide="database-backup"></i> Migrasi Awal</button>
+        </section>
+        <form id="team-screen-add" class="team-screen space-y-4 hidden" onsubmit="prepareTeamAdd(event)">
+          <div class="team-intro"><i data-lucide="user-round-plus"></i><p>Tambahkan satu anggota baru.</p></div>
+          <label class="team-label">Nama lengkap *<input id="team-name" class="team-input" maxlength="100" autocomplete="off" required placeholder="Nama anggota" /></label>
+          <label class="team-label">Iuran bulanan (Rp) *<input id="team-rate" class="team-input" inputmode="numeric" required placeholder="Contoh: 20.000" /></label>
+          <label class="team-label">Mulai bergabung *<select id="team-start" data-searchable="true" class="team-input"></select></label>
+          <label class="team-label">PIC / Bendahara *<input id="team-add-pic" class="team-input" list="icsc-members-datalist" maxlength="100" required placeholder="Nama bendahara" /></label>
+          <p class="team-note">Iuran berlaku mulai bulan bergabung. Penambahan anggota tidak mengubah saldo kas.</p><p id="team-add-error" class="team-error" role="alert"></p>
+          <div class="team-footer"><button type="submit" class="team-primary w-full">Periksa Data <i data-lucide="chevron-right"></i></button></div>
+        </form>
+        <form id="team-screen-bulk" class="team-screen space-y-4 hidden" onsubmit="saveTeamBulk(event)">
+          <div class="team-intro"><i data-lucide="users"></i><p>Impor daftar anggota untuk migrasi atau penambahan massal.</p></div>
+          <label class="team-label">Daftar anggota *<textarea id="team-bulk" class="team-input" rows="5" required oninput="teamBulkCount()" placeholder="Budi;20000&#10;Siti;30000&#10;Andi"></textarea></label><p id="team-bulk-count" class="text-xs text-slate-600" aria-live="polite">0 baris terdeteksi</p>
+          <p class="text-xs text-slate-600">Satu nama per baris, format nama;nominal. Nama tanpa tarif menggunakan tarif default yang Anda isi sendiri.</p>
+          <label class="team-label">Tarif default (opsional)<input id="team-default-rate" class="team-input" inputmode="numeric" placeholder="Isi jika ada baris tanpa tarif" /></label>
+          <label class="team-label">Mulai bergabung *<select id="team-effective" data-searchable="true" class="team-input"></select></label>
+          <label class="team-label">PIC / Bendahara *<input id="team-pic" class="team-input" list="icsc-members-datalist" maxlength="100" required placeholder="Nama bendahara" /></label>
+          <p id="team-bulk-error" class="team-error" role="alert"></p><div class="team-footer"><button type="submit" class="team-primary w-full">Periksa Daftar <i data-lucide="chevron-right"></i></button></div>
+        </form>
+        <section id="team-screen-review" class="team-screen space-y-4 hidden">
+          <h4 class="font-extrabold text-lg">Periksa sebelum menyimpan</h4><p class="text-sm text-slate-600">Pastikan nama, tarif, periode dan PIC sudah benar.</p><div id="team-review-content" class="space-y-2"></div><p class="team-note">Dampak pada saldo kas: Rp0. Semua perubahan membutuhkan PIN bendahara.</p><p id="team-review-error" class="team-error" role="alert"></p><div class="team-footer team-actions"><button type="button" class="team-secondary" onclick="teamBack()">Edit kembali</button><button type="button" class="team-primary" onclick="commitTeamReview()"><i data-lucide="lock-keyhole"></i> Lanjut ke PIN</button></div>
+        </section>
       </div>
     </div>
   </div>
@@ -1518,6 +1647,7 @@ function applyLedgerAction(source,action,p,id,today){
     // FORMATTING HELPERS (INDONESIAN RUPIAH & DD/MM/YYYY)
     // =========================================================
     function formatRupiah(amount) {
+      if(!Number.isFinite(amount))return "—";
       const isNeg = amount < 0;
       const absVal = Math.abs(Math.round(amount));
       const formatted = absVal.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
@@ -1534,14 +1664,29 @@ function applyLedgerAction(source,action,p,id,today){
     }
 
     function parseRupiahInput(str) {
-      if (!str) return 0;
-      const cleaned = str.toString().replace(/[^0-9]/g, '');
-      return parseInt(cleaned, 10) || 0;
+      const raw=String(str??'').trim();if(!raw)return 0;
+      if(!/^(?:\d+|\d{1,3}(?:\.\d{3})+)$/.test(raw))return NaN;
+      const n=Number(raw.replace(/\./g,''));return Number.isSafeInteger(n)&&n<=1000000000000?n:NaN;
     }
-
     function handleCurrencyInput(inputEl) {
-      const numeric = parseRupiahInput(inputEl.value);
-      inputEl.value = numeric === 0 ? '' : numeric.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      const raw=inputEl.value.trim(),n=parseRupiahInput(raw),valid=Number.isFinite(n);
+      inputEl.setAttribute('aria-invalid',String(!valid));
+      if(!valid){inputEl.title='Nominal tidak valid. Gunakan angka rupiah tanpa tanda minus atau desimal.';return;}
+      inputEl.removeAttribute('title');
+      inputEl.value=raw===''?'':(document.activeElement===inputEl?String(n):n.toLocaleString('id-ID'));
+    }
+    function setupFormConsistency(){
+      const currency=el=>el?.matches?.('input[oninput*="handleCurrencyInput"],input[oninput*="handleMemberMigrationRateChange"]');
+      document.addEventListener('focusin',e=>{const el=e.target;if(currency(el))handleCurrencyInput(el);});
+      document.addEventListener('focusout',e=>{const el=e.target;if(currency(el)&&Number.isFinite(parseRupiahInput(el.value))&&el.value.trim())el.value=parseRupiahInput(el.value).toLocaleString('id-ID');});
+      for(const modal of document.querySelectorAll('[id$="-modal"]'))new MutationObserver(()=>{if(!modal.classList.contains('hidden'))for(const el of modal.querySelectorAll('input[aria-invalid="true"]'))if(currency(el)&&Number.isFinite(parseRupiahInput(el.value))){el.setAttribute('aria-invalid','false');el.removeAttribute('title');}}).observe(modal,{attributes:true,attributeFilter:['class']});
+      const viewport=window.visualViewport;
+      const sync=()=>{const root=document.documentElement,layout=root.clientHeight||window.innerHeight,use=viewport&&Math.abs(viewport.scale-1)<.05,h=use?viewport.height:window.innerHeight,top=use?viewport.offsetTop:0;root.style.setProperty('--dialog-height',Math.round(h)+'px');root.style.setProperty('--dialog-top',Math.round(top)+'px');root.style.setProperty('--dialog-bottom',Math.max(0,Math.round(layout-h-top))+'px');};
+      sync();window.addEventListener('resize',sync,{passive:true});viewport?.addEventListener('resize',sync,{passive:true});viewport?.addEventListener('scroll',sync,{passive:true});
+    }
+    function formPreflight(action,payload){
+      try{applyLedgerAction(appState,action,payload,'preview-'+Date.now(),todayID());return true;}
+      catch(err){showToast(err.message||'Periksa kembali data formulir.','error');return false;}
     }
 
     function formatDateID(isoDateStr) {
@@ -1693,6 +1838,7 @@ function applyLedgerAction(source,action,p,id,today){
     }
     function updatePocketMovePreview(){
       const model=pocketMoveModel(appState,val('mk-id'),val('mk-mode'),amt('mk-amount')),el=document.getElementById('mk-preview'),button=document.getElementById('mk-submit');if(!model){el.textContent='Kantong atau nominal tidak valid.';button.disabled=true;return;}
+      if(!Number.isFinite(amt('mk-amount'))){el.textContent='Nominal tidak valid. Gunakan angka rupiah positif.';button.disabled=true;return;}
       const mode=val('mk-mode'),available=mode==='add'?Math.max(0,model.freeBefore):model.pocketBefore;
       el.innerHTML=`<p class="pk-note font-bold">Perubahan alokasi (bukan mutasi kas)</p><div class="pk-summary-line"><span>Maks. ${mode==='add'?'alokasi':'pengembalian'}</span><strong>${formatRupiah(available)}</strong></div><div class="pk-summary-line"><span>Alokasi setelah perubahan</span><strong>${formatRupiah(model.pocketAfter)}</strong></div><div class="pk-summary-line"><span>Kas Utama setelah perubahan</span><strong>${formatRupiah(model.freeAfter)}</strong></div><div class="pk-summary-line"><span>Total kas tetap</span><strong>${formatRupiah(model.total)}</strong></div>${!model.valid&&amt('mk-amount')>0?'<p class="pk-warning">Nominal melebihi alokasi yang tersedia.</p>':''}`;button.disabled=!model.valid;
     }
@@ -1722,7 +1868,7 @@ function applyLedgerAction(source,action,p,id,today){
     }
 
     async function submitNewKantong(e) {
-      e.preventDefault(); if(await mutate('SAVE_POCKET',{mode:'create',name:val('new-kantong-name'),initial:amt('new-kantong-initial'),emoji:val('new-kantong-emoji'),pic:val('new-kantong-pic')})) closeCreateKantongModal();
+      e.preventDefault(); if(busy)return;const payload={mode:'create',name:val('new-kantong-name'),initial:amt('new-kantong-initial'),emoji:val('new-kantong-emoji'),pic:val('new-kantong-pic')};if(!formPreflight('SAVE_POCKET',payload))return;if(await mutate('SAVE_POCKET',payload)) closeCreateKantongModal();
     }
 
     function openManageKantongModal(pocketId, mode = 'add') {
@@ -1765,7 +1911,7 @@ function applyLedgerAction(source,action,p,id,today){
     }
 
     async function submitKantongTransfer(e) {
-      e.preventDefault(); const preview=pocketMoveModel(appState,val('mk-id'),val('mk-mode'),amt('mk-amount'));if(!preview?.valid)return showToast('Nominal alokasi tidak valid.','error');if(await mutate('SAVE_POCKET',{mode:val('mk-mode'),pocketId:val('mk-id'),amount:amt('mk-amount'),pic:val('mk-pic')})) closeManageKantongModal();
+      e.preventDefault(); const preview=pocketMoveModel(appState,val('mk-id'),val('mk-mode'),amt('mk-amount'));if(!preview?.valid)return showToast('Nominal alokasi tidak valid.','error');const payload={mode:val('mk-mode'),pocketId:val('mk-id'),amount:amt('mk-amount'),pic:val('mk-pic')};if(!formPreflight('SAVE_POCKET',payload))return;if(await mutate('SAVE_POCKET',payload)) closeManageKantongModal();
     }
 
     function openDeleteKantongModal(pktId) {
@@ -1788,7 +1934,7 @@ function applyLedgerAction(source,action,p,id,today){
     }
 
     async function confirmDeleteKantong() {
-      if(await mutate('DELETE_POCKET',{pocketId:val('delete-kantong-id'),pic:val('delete-pic')})) closeDeleteKantongModal();
+      const payload={pocketId:val('delete-kantong-id'),pic:val('delete-pic')};if(!formPreflight('DELETE_POCKET',payload))return;if(await mutate('DELETE_POCKET',payload)) closeDeleteKantongModal();
     }
 
     // =========================================================
@@ -2084,6 +2230,7 @@ function applyLedgerAction(source,action,p,id,today){
       const note=(text,kind='')=>{const n=document.createElement('p');n.className='trx-preview-note '+kind;n.textContent=text;return n;};
       el.replaceChildren(row('Total kas saat ini',formatRupiah(m.before)),row(locationLabel(method)+' saat ini',formatRupiah(m.physical)));
       if(!id){el.append(note('Pilih sumber / tujuan alokasi sebelum menyimpan.'));return;}
+      if(!Number.isFinite(amount)){el.append(note('Nominal tidak valid. Gunakan angka rupiah positif.','error'));return;}
       if(!amount){el.append(note('Masukkan nominal untuk melihat perkiraan saldo.'));return;}
       el.append(row(type==='Keluar'?'Pengeluaran':'Pemasukan',(type==='Keluar'?'− ':'+ ')+formatRupiah(amount)),row(locationLabel(method)+' setelah transaksi',formatRupiah(m.physicalAfter)));
       if(m.pocketBefore!==null)el.append(row('Alokasi '+m.pocketName,formatRupiah(m.pocketBefore)+' → '+formatRupiah(m.pocketAfter)));
@@ -2157,22 +2304,39 @@ function applyLedgerAction(source,action,p,id,today){
     // ADD NEW TEAM MEMBER MODAL HANDLERS
     // =========================================================
     function defaultEffectiveMonth(){return defaultDuesMonth();}
-    function openTeamModal(){if(busy||!onlineReady)return showToast('Data belum siap.','error');const sel=document.getElementById('team-effective');sel.replaceChildren(...MONTHS_FULL.map((m,i)=>new Option(m+' '+duesYear,String(i))),new Option('Setelah Desember '+duesYear,'12'));sel.value=String(defaultEffectiveMonth());document.getElementById('team-default-rate').value=String(DEFAULT_DUES_FEE);document.getElementById('team-pic').value='';document.getElementById('team-bulk').value='';document.getElementById('team-search').value='';const modal=document.getElementById('team-modal');modal.classList.remove('hidden');modal.classList.add('flex');renderTeamList();refreshAllSearchableSelects();queueIcons();}
-    function closeTeamModal(){if(busy)return;const modal=document.getElementById('team-modal');modal.classList.add('hidden');modal.classList.remove('flex');}
+    let teamPage='list', teamFilter='all', teamDraft=null, teamReviewOrigin='add';
+    function teamMonthOptions(includeAfter=false){return MONTHS_FULL.map((m,i)=>new Option(m+' '+duesYear,String(i))).concat(includeAfter?[new Option('Setelah Desember '+duesYear,'12')]:[]);}
+    function teamPeriodLabel(n){return n===12?'Setelah Desember '+duesYear:MONTHS_FULL[n]+' '+duesYear;}
+    function setTeamPage(page){teamPage=page;for(const name of ['list','add','bulk','review']){const el=document.getElementById('team-screen-'+name);el.classList.toggle('hidden',name!==page);el.inert=name!==page;}document.getElementById('team-heading').textContent=({list:'Kelola Tim ICSC',add:'Tambah Anggota',bulk:'Impor Anggota',review:'Konfirmasi Anggota'})[page];document.getElementById('team-back').classList.toggle('hidden',page==='list');document.getElementById('team-scroll').scrollTop=0;if(!document.getElementById('team-modal').classList.contains('hidden'))document.getElementById('team-heading').focus({preventScroll:true});queueIcons();}
+    function openTeamModal(){if(busy||!onlineReady)return showToast('Data belum siap.','error');teamDraft=null;document.getElementById('team-search').value='';setTeamFilter('all');const modal=document.getElementById('team-modal');modal.classList.remove('hidden');modal.classList.add('flex');setTeamPage('list');renderTeamList();}
+    function closeTeamModal(){if(busy)return;teamDraft=null;const modal=document.getElementById('team-modal');modal.classList.add('hidden');modal.classList.remove('flex');}
+    function openTeamForm(page){if(busy||!pinReady||!onlineReady)return showToast('Koneksi dan PIN backend harus siap.','error');teamDraft=null;const ids=page==='add'?['team-name','team-rate','team-add-pic']:['team-bulk','team-default-rate','team-pic'];ids.forEach(id=>document.getElementById(id).value='');const sel=document.getElementById(page==='add'?'team-start':'team-effective');sel.replaceChildren(...teamMonthOptions());sel.value=String(defaultEffectiveMonth());document.getElementById('team-'+page+'-error').textContent='';teamBulkCount();setTeamPage(page);refreshAllSearchableSelects();}
+    function teamBack(){if(busy)return;if(teamPage==='review'){teamDraft=null;setTeamPage(teamReviewOrigin);}else{teamDraft=null;setTeamPage('list');}}
+    function setTeamFilter(filter){teamFilter=filter;document.querySelectorAll('[data-team-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.teamFilter===filter)));renderTeamList();}
+    function teamBulkCount(){document.getElementById('team-bulk-count').textContent=val('team-bulk').split(/\r?\n/).filter(x=>x.trim()).length+' baris terdeteksi';}
+    function teamNameKey(name){return name.trim().replace(/\s+/g,' ').toLowerCase();}
+    function strictTeamRate(raw){const v=String(raw).trim();requireRule(/^\d+$|^\d{1,3}(?:\.\d{3})+$/.test(v),'Tarif harus angka positif, contoh 20000 atau 20.000.');return money(Number(v.replace(/\./g,'')),true);}
+    function validateTeamEntry(name,rate,startMonth,seen){name=textValue(name,'Nama anggota',100).replace(/\s+/g,' ');requireRule(!/[\x00-\x1f\x7f]/.test(name),'Nama mengandung karakter tidak valid.');const key=teamNameKey(name);requireRule(!seen.has(key),'Nama sudah terdaftar / duplikat: '+name);rate=strictTeamRate(rate);requireRule(Number.isInteger(startMonth)&&startMonth>=0&&startMonth<12,'Pilih bulan bergabung.');seen.add(key);return {name,rate,startMonth};}
+    function parseTeamImport(raw,defaultRate,startMonth,existing){const lines=String(raw).split(/\r?\n/).map((v,i)=>({v,i:i+1})).filter(x=>x.v.trim());requireRule(lines.length>0&&lines.length<=200,'Isi 1–200 anggota per impor.');const seen=new Set(existing.map(m=>teamNameKey(m.name))),members=[],errors=[];for(const row of lines){try{const parts=row.v.split(';');requireRule(parts.length<=2,'Format harus nama;nominal.');members.push(validateTeamEntry(parts[0],parts[1]?.trim()||defaultRate,startMonth,seen));}catch(e){errors.push('Baris '+row.i+': '+e.message);}}return {members,errors};}
+    function teamPreflight(payload){requireRule(payload.duesYear===duesYear,'Periode berubah. Buka ulang formulir.');applyLedgerAction(appState,'UPDATE_DUES',payload,'preview-'+Date.now(),todayID());return payload;}
+    function prepareTeamAdd(event){event?.preventDefault();if(busy)return;const err=document.getElementById('team-add-error');err.textContent='';try{const pic=textValue(val('team-add-pic'),'PIC / Bendahara',100),member=validateTeamEntry(val('team-name'),val('team-rate'),Number(val('team-start')),new Set(appState.teamDues.map(m=>teamNameKey(m.name))));showTeamReview(teamPreflight({mode:'addMember',...member,pic,duesYear}),'add');}catch(e){err.textContent=e.message;}}
+    function saveTeamBulk(event){event?.preventDefault();if(busy)return;const err=document.getElementById('team-bulk-error');err.textContent='';try{const pic=textValue(val('team-pic'),'PIC / Bendahara',100),result=parseTeamImport(document.getElementById('team-bulk').value,val('team-default-rate'),Number(val('team-effective')),appState.teamDues);if(result.errors.length){err.textContent=result.errors.join('\n');return;}showTeamReview(teamPreflight({mode:'bulkAdd',members:result.members,pic,duesYear}),'bulk');}catch(e){err.textContent=e.message;}}
+    function showTeamReview(payload,origin){teamDraft=payload;teamReviewOrigin=origin;const members=payload.mode==='bulkAdd'?payload.members:[payload];document.getElementById('team-review-content').innerHTML=`<div class="team-note"><strong>${members.length} anggota · ${payload.duesYear}</strong><p>PIC: ${escapeHTML(payload.pic)}</p></div>`+members.map(m=>`<div class="team-row"><p class="font-bold">${escapeHTML(m.name)}</p><p class="text-sm text-slate-600">${formatRupiah(m.rate)} / bulan</p><p class="text-xs text-slate-600">Mulai ${escapeHTML(teamPeriodLabel(m.startMonth))}</p></div>`).join('');document.getElementById('team-review-error').textContent='';setTeamPage('review');}
+    async function commitTeamReview(){if(busy||!teamDraft)return;const err=document.getElementById('team-review-error');try{teamPreflight(teamDraft);if(await mutate('UPDATE_DUES',teamDraft)){teamDraft=null;setTeamPage('list');renderTeamList();}}catch(e){err.textContent=e.message;}}
     function editDialog(title,description,fields,read,submit='Lanjut ke PIN'){
       return new Promise(resolve=>{const d=document.getElementById('edit-dialog'),f=document.getElementById('edit-form'),area=document.getElementById('edit-fields'),err=document.getElementById('edit-error');if(d.open){resolve(null);return;}let result=null;document.getElementById('edit-title').textContent=title;document.getElementById('edit-description').textContent=description;document.getElementById('edit-submit').textContent=submit;area.innerHTML=fields;err.textContent='';document.getElementById('edit-x').onclick=document.getElementById('edit-cancel').onclick=()=>d.close();f.onsubmit=e=>{e.preventDefault();try{result=read();d.close();}catch(error){err.textContent=error.message;}};d.onclose=()=>{for(const select of area.querySelectorAll('select'))searchableRegistry.delete(select);area.replaceChildren();d.onclose=null;f.onsubmit=null;resolve(result);};d.showModal();queueIcons();});
     }
     function askConfirm(title,description,submit='Lanjut'){return editDialog(title,description,'',()=>true,submit);}
     const editInputClass='mt-1 w-full border border-slate-200 rounded-xl p-3 text-sm font-bold focus:outline-none focus:border-blue-600';
-    function editMoney(id,label,value){return `<label class="block text-xs font-bold text-slate-700">${label}<input id="${id}" inputmode="numeric" required class="${editInputClass}" value="${escapeHTML(Number(value).toLocaleString('id-ID'))}" oninput="if(this.value!=='0')handleCurrencyInput(this)"></label>`;}
-    function readEditMoney(id,positive=false){requireRule(/^\d[\d.]*$/.test(val(id)),'Nominal wajib diisi dengan angka.');return money(amt(id),positive);}
+    function editMoney(id,label,value){return `<label class="block text-xs font-bold text-slate-700">${label}<input id="${id}" inputmode="numeric" required class="${editInputClass}" value="${escapeHTML(Number(value).toLocaleString('id-ID'))}" oninput="handleCurrencyInput(this)"></label>`;}
+    function readEditMoney(id,positive=false){requireRule(val(id)!==''&&Number.isFinite(amt(id)),'Nominal wajib diisi dengan angka rupiah yang valid.');return money(amt(id),positive);}
     function correctionPreview(){const a=document.getElementById('edit-amount');if(!a)return;const old=Number(a.dataset.previous),delta=amt('edit-amount')-old,cash=document.querySelector('input[name="correction-kind"]:checked').value==='cash',fields=document.getElementById('correction-cash-fields');fields.classList.toggle('hidden',!cash);fields.inert=!cash;const b=ledgerTotals(appState);document.getElementById('correction-delta').textContent=(cash?(delta>0?'+':'')+formatRupiah(delta):'Rp 0');document.getElementById('correction-total').textContent=formatRupiah(b.totalSaldo+(cash?delta:0));const p=appState.pockets.find(x=>x.id===val('correction-pocket'));document.getElementById('correction-note').textContent=cash&&p&&delta<0&&-delta>p.current?'Alokasi kantong tidak mencukupi; selisih dibebankan ke kas umum.':cash?'Pastikan lokasi dan alokasi sesuai catatan dana yang dikoreksi.':'Hanya matriks iuran berubah; uang fisik tetap.';}
     async function openTeamFromMigration(){if(!await askConfirm('Kelola Tim','Tutup draft migrasi yang belum disimpan dan kelola daftar anggota?'))return;closeMigrationModal();openTeamModal();}
     function openMigrationFromTeam(){closeTeamModal();openMigrationModal();}
-    function renderTeamList(){const q=val('team-search').toLowerCase(),list=document.getElementById('team-list');document.getElementById('team-active-count').textContent=appState.teamDues.filter(memberActive).length;document.getElementById('team-inactive-count').textContent=appState.teamDues.filter(m=>!memberActive(m)).length;list.replaceChildren();appState.teamDues.forEach((m,i)=>{if(!m.name.toLowerCase().includes(q))return;const active=memberActive(m),r=document.createElement('div');r.className='team-row flex flex-wrap justify-between gap-2 items-center border border-stone-200 rounded-xl p-3';r.innerHTML=`<div class="min-w-0 flex-1"><p class="font-bold text-sm">${escapeHTML(m.name)}</p><p class="text-xs text-slate-600">${formatRupiah(m.rate)} / bulan · ${active?'Aktif':'Nonaktif'}</p></div><div class="flex gap-1 flex-wrap"><button onclick="editTeamRate(${i})" class="border border-stone-200 rounded-lg p-2 text-xs font-bold">Ubah tarif</button><button onclick="changeTeamStatus(${i})" class="rounded-lg p-2 text-xs font-bold ${active?'bg-rose-50 text-rose-700':'bg-blue-50 text-blue-700'}">${active?'Nonaktifkan':'Aktifkan'}</button></div>`;list.append(r);});if(!list.children.length)list.textContent='Belum ada anggota yang cocok.';}
-    async function saveTeamBulk(){if(busy)return;try{const startMonth=Number(val('team-effective')),rate=amt('team-default-rate');const members=val('team-bulk').split(/\r?\n/).filter(x=>x.trim()).map(line=>{const parts=line.split(';');requireRule(parts.length<=2,'Format harus nama;nominal.');const name=textValue(parts[0],'Nama anggota',100);const raw=parts[1]?.trim();requireRule(!raw||/^\d[\d.]*$/.test(raw),'Tarif tidak valid: '+name);return {name,rate:raw?parseRupiahInput(raw):rate,startMonth};});if(await mutate('UPDATE_DUES',{mode:'bulkAdd',members,pic:val('team-pic')})){document.getElementById('team-bulk').value='';renderTeamList();}}catch(e){showToast(e.message,'error');}}
-    async function changeTeamStatus(i){if(busy)return;const m=appState.teamDues[i];if(!m)return;const memberStatus=memberActive(m)?'Inactive':'Active',effectiveMonth=Number(val('team-effective'));if(!await askConfirm('Ubah status anggota',(memberStatus==='Inactive'?'Nonaktifkan ':'Aktifkan ')+m.name+' mulai '+(effectiveMonth===12?'setelah '+duesYear:MONTHS_FULL[effectiveMonth]+' '+duesYear)+'? Histori pembayaran tetap disimpan.','Lanjut ke PIN'))return;await mutate('UPDATE_DUES',{mode:'setMemberStatus',name:m.name,memberStatus,effectiveMonth,pic:val('team-pic')});}
-    async function editTeamRate(i){if(busy)return;const m=appState.teamDues[i];if(!m)return;const rate=await editDialog('Ubah Tarif Iuran',m.name+' · Setoran lama tidak berubah.',editMoney('edit-rate','Tarif baru (Rp)',m.rate),()=>readEditMoney('edit-rate',true));if(rate===null)return;await mutate('UPDATE_DUES',{mode:'setRate',name:m.name,rate,pic:val('team-pic')});}
+    function renderTeamList(){const q=val('team-search').toLowerCase(),list=document.getElementById('team-list');document.getElementById('team-active-count').textContent=appState.teamDues.filter(memberActive).length;document.getElementById('team-inactive-count').textContent=appState.teamDues.filter(m=>!memberActive(m)).length;list.replaceChildren();appState.teamDues.forEach((m,i)=>{const active=memberActive(m);if(!m.name.toLowerCase().includes(q)||(teamFilter!=='all'&&active!==(teamFilter==='active')))return;const r=document.createElement('article');r.className='team-row space-y-3';r.innerHTML=`<div class="flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-blue-50 text-blue-700 flex items-center justify-center shrink-0"><i data-lucide="user-round" class="w-5 h-5"></i></span><div class="min-w-0 flex-1"><p class="font-bold text-sm">${escapeHTML(m.name)}</p><p class="text-xs text-slate-600">${formatRupiah(m.rate)} / bulan</p><p class="text-xs font-semibold ${active?'text-blue-700':'text-slate-500'}">${active?'Aktif':'Nonaktif'}</p></div></div><div class="team-actions"><button type="button" onclick="editTeamRate(${i})" class="team-secondary">Ubah tarif</button><button type="button" onclick="changeTeamStatus(${i})" class="team-secondary ${active?'text-rose-700':''}">${active?'Nonaktifkan':'Aktifkan kembali'}</button></div>`;list.append(r);});if(!list.children.length)list.textContent='Belum ada anggota yang cocok.';queueIcons();}
+    function teamActionPicField(){return `<label class="block text-sm font-bold">PIC / Bendahara *<input id="team-action-pic" list="icsc-members-datalist" maxlength="100" required class="${editInputClass}" placeholder="Nama bendahara"></label>`;}
+    async function changeTeamStatus(i){if(busy||!onlineReady||!pinReady)return showToast('Koneksi dan PIN backend harus siap.','error');const m=appState.teamDues[i];if(!m)return;const memberStatus=memberActive(m)?'Inactive':'Active';const label=memberStatus==='Inactive'?'Nonaktifkan':'Aktifkan kembali';const options=MONTHS_FULL.map((v,j)=>`<option value="${j}">${v} ${duesYear}</option>`).join('')+'<option value="12">Setelah Desember '+duesYear+'</option>';const promise=editDialog(label+' anggota',m.name+' · Periode '+duesYear+'. Histori setoran tetap tersimpan. Perubahan tidak menimpa tahun lain yang sudah tersimpan.',`<label class="block text-sm font-bold">Bulan efektif<select id="team-action-month" data-searchable="true" class="${editInputClass}">${options}</select></label>${teamActionPicField()}`,()=>teamPreflight({mode:'setMemberStatus',name:m.name,memberStatus,effectiveMonth:Number(val('team-action-month')),pic:textValue(val('team-action-pic'),'PIC / Bendahara',100),duesYear}));const select=document.getElementById('team-action-month');if(select){select.value=String(defaultEffectiveMonth());refreshAllSearchableSelects();}const payload=await promise;if(payload)await mutate('UPDATE_DUES',payload);}
+    async function editTeamRate(i){if(busy||!onlineReady||!pinReady)return showToast('Koneksi dan PIN backend harus siap.','error');const m=appState.teamDues[i];if(!m)return;const payload=await editDialog('Ubah Tarif Iuran',m.name+' · Tarif pada periode '+duesYear+'. Nominal setoran historis tidak berubah.',`<label class="block text-sm font-bold">Tarif baru (Rp) *<input id="team-action-rate" inputmode="numeric" required class="${editInputClass}" value="${escapeHTML(String(m.rate))}"></label>${teamActionPicField()}`,()=>{const rate=strictTeamRate(val('team-action-rate'));requireRule(rate!==m.rate,'Tarif baru masih sama.');return teamPreflight({mode:'setRate',name:m.name,rate,pic:textValue(val('team-action-pic'),'PIC / Bendahara',100),duesYear});});if(payload)await mutate('UPDATE_DUES',payload);}
 
     // =========================================================
     // HISTORICAL MIGRATION & BULK CHECK MODAL
@@ -2253,6 +2417,7 @@ function applyLedgerAction(source,action,p,id,today){
       const previewEl = document.getElementById('mig-kas-utama-preview');
       if (!previewEl) return;
 
+      if(!Number.isFinite(sisaKasUtama)){previewEl.className='text-xs font-bold text-rose-700';previewEl.textContent='Periksa nominal rupiah yang tidak valid.';return;}
       if (sisaKasUtama < 0) {
         previewEl.className = 'text-[11px] font-extrabold text-rose-600 tabular-nums';
         previewEl.textContent = `Peringatan: alokasi melebihi kas (${formatRupiah(sisaKasUtama)})`;
@@ -2327,14 +2492,14 @@ function applyLedgerAction(source,action,p,id,today){
     async function applyMigrationSetup() {
       const mode=document.querySelector('input[name="migration-mode"]:checked').value,applyBalance=mode!=='dues',applyDues=mode!=='balance';
       const pockets=Array.from(document.querySelectorAll('.mig-pocket-input')).map(inp=>({id:inp.dataset.pocketId,current:parseRupiahInput(inp.value)}));
-      if(await mutate('SAVE_MIGRATION',{pic:val('migration-pic'),applyBalance,applyDues,tunai:amt('mig-tunai'),rekening:amt('mig-rekening'),pockets,dues:migrationDraftDues})) closeMigrationModal();
+      const payload={pic:val('migration-pic'),applyBalance,applyDues,tunai:amt('mig-tunai'),rekening:amt('mig-rekening'),pockets,dues:migrationDraftDues};if(!formPreflight('SAVE_MIGRATION',payload))return;if(await mutate('SAVE_MIGRATION',payload)) closeMigrationModal();
     }
 
     // =========================================================
-    // IURAN MATRIX & WHATSAPP GROUP BLAST GENERATOR
+    // IURAN MATRIX & WHATSAPP GROUP SHARE GENERATOR
     // =========================================================
     function renderDuesMatrix() {
-      const tbody = document.getElementById('dues-matrix-body');
+      const tbody = document.getElementById('dues-matrix-body'), desktop = !duesMobile();
       tbody.innerHTML = '';
 
       let totalSlots = 0;
@@ -2346,8 +2511,8 @@ function applyLedgerAction(source,action,p,id,today){
         let memberPaidTotal = 0;
         if (summaryMonth<=cutoff && memberEligible(member,summaryMonth) && !(member.status[summaryMonth]>0)) decUnpaidCount++;
 
-        const tr = document.createElement('tr');
-        tr.className = 'hover:bg-stone-50/80 transition';
+        const tr = desktop ? document.createElement('tr') : null;
+        if(tr)tr.className = 'hover:bg-stone-50/80 transition';
 
         let cellsHtml = `
           <td class="py-3 px-4 sticky left-0 bg-white z-10 font-bold text-slate-900 border-r border-stone-200 whitespace-nowrap">
@@ -2384,8 +2549,7 @@ function applyLedgerAction(source,action,p,id,today){
           </td>
         `;
 
-        tr.innerHTML = cellsHtml;
-        tbody.appendChild(tr);
+        if(tr){tr.innerHTML = cellsHtml;tbody.appendChild(tr);}
       });
 
       const pct = totalSlots > 0 ? Math.round((paidSlots / totalSlots) * 100) : 0;
@@ -2409,6 +2573,7 @@ function applyLedgerAction(source,action,p,id,today){
     function setMemberFilter(f){memberFilter=f;memberLimit=12;renderMemberOverview();}
     function renderMemberOverview(){
       const list=document.getElementById('member-list'),q=val('member-search').toLowerCase();list.replaceChildren();
+      if(duesMobile()){if(selectedMemberName!==null)renderMemberProfile();return;}
       document.getElementById('member-active').textContent=appState.teamDues.filter(memberActive).length;document.getElementById('member-inactive').textContent=appState.teamDues.filter(m=>!memberActive(m)).length;
       document.querySelectorAll('[data-member-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.memberFilter===memberFilter)));
       const items=appState.teamDues.map((m,i)=>({m,i})).filter(({m})=>m.name.toLowerCase().includes(q)&&(memberFilter==='all'||memberActive(m)===(memberFilter==='active')));
@@ -2418,28 +2583,38 @@ function applyLedgerAction(source,action,p,id,today){
       if(selectedMemberName!==null)renderMemberProfile();
     }
     function openMemberProfile(i){const m=appState.teamDues[i];if(!m)return;selectedMemberName=m.name;renderMemberProfile();document.getElementById('member-profile').scrollIntoView({block:'start'});document.getElementById('member-back').focus({preventScroll:true});}
-    function closeMemberProfile(){selectedMemberName=null;const el=document.getElementById('member-profile');el.classList.add('hidden');el.replaceChildren();document.getElementById('member-overview').classList.remove('hidden');}
+    function closeMemberProfile(){selectedMemberName=null;const el=document.getElementById('member-profile');el.classList.add('hidden');el.replaceChildren();document.getElementById('member-overview').classList.remove('hidden');document.getElementById('dues-workspace').hidden=false;}
     function renderMemberProfile(){
       const i=appState.teamDues.findIndex(m=>m.name===selectedMemberName);if(i<0){closeMemberProfile();return;}const m=appState.teamDues[i],v=memberProfileModel(m,duesCutoff(todayID())),el=document.getElementById('member-profile');
-      document.getElementById('member-overview').classList.add('hidden');el.classList.remove('hidden');
-      el.innerHTML=`<button id="member-back" type="button" class="pk-btn outline" onclick="closeMemberProfile()"><i data-lucide="chevron-left" class="w-4 h-4"></i> Semua anggota</button><div class="pk-hero space-y-3"><div class="flex items-center gap-3"><i data-lucide="user-round" class="w-8 h-8 shrink-0"></i><div class="min-w-0"><small>Profil anggota · ${memberActive(m)?'Aktif':'Nonaktif'}</small><h2 class="text-xl font-extrabold break-words">${escapeHTML(m.name)}</h2></div></div><div><small>Total setoran tercatat ${duesYear}</small><div class="pk-amount">${formatRupiah(v.total)}</div></div><div class="grid grid-cols-2 gap-3"><div><small>Tarif saat ini / bulan</small><p class="font-bold">${formatRupiah(m.rate)}</p></div><div><small>Bulan belum ada setoran</small><p class="font-bold">${v.unpaid}</p></div></div></div><div class="pk-panel space-y-2"><h3 class="font-extrabold">Riwayat iuran ${duesYear}</h3><p class="pk-note">Nominal aktual, bukan target. Setoran fleksibel. Bulan tidak wajib dan bulan mendatang tidak dihitung sebagai belum bayar. Tarif sekarang bukan tarif historis.</p><div id="member-months" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div></div><div class="pk-panel flex flex-wrap items-center justify-between gap-2"><p class="pk-note">Koreksi pembayaran atau tarif memerlukan PIN bendahara.</p><button type="button" class="pk-btn outline" onclick="editTeamRate(${i})">Ubah tarif</button></div>`;
+      document.getElementById('member-overview').classList.add('hidden');document.getElementById('dues-workspace').hidden=true;el.classList.remove('hidden');
+      el.innerHTML=`<button id="member-back" type="button" class="pk-btn outline" onclick="backToDuesList()"><i data-lucide="chevron-left" class="w-4 h-4"></i> Semua anggota</button><div class="pk-hero space-y-3"><div class="flex items-center gap-3"><i data-lucide="user-round" class="w-8 h-8 shrink-0"></i><div class="min-w-0"><small>Profil anggota · ${memberActive(m)?'Aktif':'Nonaktif'}</small><h2 class="text-xl font-extrabold break-words">${escapeHTML(m.name)}</h2></div></div><div><small>Total setoran tercatat ${duesYear}</small><div class="pk-amount">${formatRupiah(v.total)}</div></div><div class="grid grid-cols-2 gap-3"><div><small>Tarif saat ini / bulan</small><p class="font-bold">${formatRupiah(m.rate)}</p></div><div><small>Bulan belum ada setoran</small><p class="font-bold">${v.unpaid}</p></div></div></div><div class="pk-panel space-y-2"><h3 class="font-extrabold">Riwayat iuran ${duesYear}</h3><p class="pk-note">Nominal aktual, bukan target. Setoran fleksibel. Bulan tidak wajib dan bulan mendatang tidak dihitung sebagai belum bayar. Tarif sekarang bukan tarif historis.</p><div id="member-months" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div></div><div class="pk-panel flex flex-wrap items-center justify-between gap-2"><p class="pk-note">Koreksi pembayaran atau tarif memerlukan PIN bendahara.</p><button type="button" class="pk-btn outline" onclick="editTeamRate(${i})">Ubah tarif</button></div>`;
       const list=document.getElementById('member-months'),labels={recorded:'Ada setoran',exempt:'Tidak wajib',future:'Belum waktunya',unpaid:'Belum ada setoran'};
       for(const x of v.months){const b=document.createElement('button');b.type='button';b.className='pk-panel flex items-center justify-between text-left gap-2 w-full';b.onclick=()=>toggleDuesStatus(i,x.month);b.innerHTML=`<span class="min-w-0"><strong class="block">${MONTHS_FULL[x.month]}</strong><span class="text-xs ${x.state==='unpaid'?'text-rose-700':x.state==='recorded'?'text-blue-700':'text-slate-500'}">${labels[x.state]}</span></span><span class="flex items-center gap-2"><strong class="text-sm">${formatRupiah(x.amount)}</strong><i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i></span>`;list.append(b);}queueIcons();
     }
 
-    // View controls only: do not alter dues, member indices, or aggregate totals.
-    let duesMonthView = window.matchMedia('(max-width:767px)').matches ? defaultDuesMonth() : -1;
+    // Compact mobile dues; desktop table and yearly totals remain unchanged.
+    function duesMobile(){return window.matchMedia('(max-width:767px)').matches;}
+    let duesMonthView = duesMobile() ? defaultDuesMonth() : -1;
+    const duesExpanded=new Set();
+    const duesLabels={recorded:'Ada setoran',exempt:'Tidak wajib',future:'Mendatang',unpaid:'Belum ada setoran'};
+    const duesMarks={recorded:'✓',exempt:'—',future:'…',unpaid:'○'};
+    function duesPeriodModel(members,month,cutoff){let total=0,recorded=0,unpaid=0;for(const m of members){for(const x of memberProfileModel(m,cutoff).months){if(month>=0&&x.month!==month)continue;total+=x.amount;if(x.state==='recorded')recorded++;if(x.state==='unpaid')unpaid++;}}return {total,recorded,unpaid};}
+    function updateDuesPeriod(){const v=duesPeriodModel(appState.teamDues,duesMonthView,duesCutoff(todayID())),yearly=duesMonthView<0;document.getElementById('dues-period-caption').textContent='Total setoran '+(yearly?duesYear:MONTHS_FULL[duesMonthView]+' '+duesYear);document.getElementById('dues-period-total').textContent=formatRupiah(v.total);document.getElementById('dues-period-status').textContent=v.recorded+(yearly?' setoran bulanan tercatat':' anggota ada setoran');document.getElementById('dues-period-unpaid').textContent=v.unpaid+(yearly?' bulan anggota belum setor':' anggota belum setor')+' · seluruh tim';}
+    function backToDuesList(){const name=selectedMemberName;closeMemberProfile();const i=appState.teamDues.findIndex(m=>m.name===name);const target=duesMobile()?document.querySelector('#dues-card-list [data-member-index="'+i+'"]'):document.querySelector('#dues-matrix-body tr:nth-child('+(i+1)+') button');(target||document.getElementById('dues-search')).focus();}
     function applyDuesView(){
-      const table=document.getElementById('dues-table'), q=document.getElementById('dues-search').value.trim().toLowerCase();
-      let shown=0;Array.from(table.tBodies[0].rows).forEach((row,i)=>{const match=String(appState.teamDues[i]?.name||'').toLowerCase().includes(q);row.hidden=!match;if(match)shown++;});
+      const table=document.getElementById('dues-table'),q=val('dues-search').toLowerCase(),mobile=duesMobile();let shown=0;
+      Array.from(table.tBodies[0].rows).forEach((row,i)=>{const match=String(appState.teamDues[i]?.name||'').toLowerCase().includes(q);row.hidden=!match;if(match)shown++;});
       Array.from(table.rows).forEach(row=>Array.from(row.cells).forEach((cell,i)=>{cell.hidden=duesMonthView>=0&&i>=1&&i<=12&&i!==duesMonthView+1;}));
       document.getElementById('dues-month-label').textContent=duesMonthView<0?'Semua bulan':MONTHS_FULL[duesMonthView]+' '+duesYear;
       document.getElementById('dues-prev').disabled=duesMonthView===0;document.getElementById('dues-next').disabled=duesMonthView===11;
       document.getElementById('dues-view-toggle').textContent=duesMonthView<0?'Per bulan':'Setahun';
-      renderDuesCards(q);if(window.matchMedia('(max-width:767px)').matches){shown=document.querySelectorAll('#dues-card-list article').length;}document.getElementById('dues-view-info').textContent=shown+' dari '+appState.teamDues.length+' anggota · '+(window.matchMedia('(max-width:767px)').matches?'Ketuk nominal untuk koreksi atau nama untuk profil.':duesMonthView<0?'Geser tabel untuk melihat bulan lain.':'Ketuk nominal untuk koreksi. Total Setor tetap setahun.');
-      table.classList.toggle('month-only',duesMonthView>=0);
+      if(mobile){renderDuesCards(q);shown=document.querySelectorAll('#dues-card-list article').length;}else document.getElementById('dues-card-list').replaceChildren();
+      document.getElementById('dues-view-info').textContent=shown+' dari '+appState.teamDues.length+' anggota · '+(mobile?'Ketuk nama untuk profil atau bulan untuk koreksi.':duesMonthView<0?'Geser tabel untuk melihat bulan lain.':'Ketuk nominal untuk koreksi. Total Setor tetap setahun.');
+      table.classList.toggle('month-only',duesMonthView>=0);updateDuesPeriod();
     }
-    function renderDuesCards(q){const list=document.getElementById('dues-card-list');list.replaceChildren();const cutoff=duesCutoff(todayID());for(const [i,m] of appState.teamDues.entries()){const status=val('dues-card-status');if(!m.name.toLowerCase().includes(q)||(status!=='all'&&memberActive(m)!==(status==='active')))continue;const model=memberProfileModel(m,cutoff),months=duesMonthView<0?model.months:[model.months[duesMonthView]];const card=document.createElement('article');card.className='dues-member-card';card.innerHTML=`<button class="dues-card-heading" type="button" onclick="openMemberProfile(${i})"><span><strong>${escapeHTML(m.name)}</strong><small>${memberActive(m)?'Aktif':'Nonaktif'} · ${formatRupiah(m.rate)}/bulan</small></span><span aria-hidden="true">›</span></button><div class="dues-card-months ${duesMonthView<0?'year-grid':''}">${months.map(v=>{const labels={recorded:'Ada setoran',exempt:'Tidak wajib',future:'Mendatang',unpaid:'Belum bayar'};return `<button type="button" class="dues-month-card ${v.state}" onclick="toggleDuesStatus(${i},${v.month})" aria-label="${escapeHTML(m.name)} ${MONTHS_FULL[v.month]} ${duesYear}, ${formatRupiah(v.amount)}, koreksi"><span>${duesMonthView<0?MONTHS_SHORT[v.month]:MONTHS_FULL[v.month]}</span><strong>${formatRupiah(v.amount)}</strong><small>${labels[v.state]}</small></button>`}).join('')}</div><div class="dues-card-total"><span>Total setoran ${duesYear}</span><strong>${formatRupiah(model.total)}</strong></div>`;list.append(card);}if(!list.children.length){const msg=document.createElement('p');msg.className='pk-empty';msg.textContent='Tidak ada anggota yang cocok.';list.append(msg);}}
+    function duesMonthButton(i,m,v){return `<button type="button" class="dues-month-card ${v.state}" onclick="toggleDuesStatus(${i},${v.month})" aria-label="${escapeHTML(m.name)} ${MONTHS_FULL[v.month]} ${duesYear}, ${formatRupiah(v.amount)}, koreksi"><span>${MONTHS_FULL[v.month]}<small>${duesLabels[v.state]}</small></span><strong>${formatRupiah(v.amount)}</strong></button>`;}
+    function renderDuesCards(q){const list=document.getElementById('dues-card-list');list.replaceChildren();const cutoff=duesCutoff(todayID()),status=val('dues-card-status');for(const [i,m] of appState.teamDues.entries()){if(!m.name.toLowerCase().includes(q)||(status!=='all'&&memberActive(m)!==(status==='active')))continue;const model=memberProfileModel(m,cutoff),key=duesYear+':'+m.name,expanded=duesExpanded.has(key),yearly=duesMonthView<0;const card=document.createElement('article');card.className='dues-member-card';card.innerHTML=`<button class="dues-card-heading" data-member-index="${i}" type="button" onclick="openMemberProfile(${i})"><span><strong>${escapeHTML(m.name)}</strong><small>${memberActive(m)?'Aktif':'Nonaktif'} · ${formatRupiah(m.rate)}/bulan</small></span><span aria-hidden="true">›</span></button><div class="dues-card-total"><span>Total setoran ${duesYear}</span><strong>${formatRupiah(model.total)}</strong></div>${yearly?`<div class="dues-indicators">${model.months.map(v=>`<button type="button" class="dues-indicator ${v.state}" onclick="toggleDuesStatus(${i},${v.month})" aria-label="${escapeHTML(m.name)} ${MONTHS_FULL[v.month]} ${duesLabels[v.state]} ${formatRupiah(v.amount)}, koreksi"><span>${MONTHS_SHORT[v.month]}</span><b aria-hidden="true">${duesMarks[v.state]}</b></button>`).join('')}</div><button type="button" class="dues-expand" aria-expanded="${expanded}" aria-controls="dues-details-${i}" onclick="toggleDuesDetails(${i},this)">${expanded?'Sembunyikan rincian':'Lihat rincian iuran'} ${expanded?'−':'+'}</button><div id="dues-details-${i}" ${expanded?'':'hidden'}>${expanded?`<div class="dues-detail-list">${model.months.map(v=>duesMonthButton(i,m,v)).join('')}</div>`:''}</div>`:duesMonthButton(i,m,model.months[duesMonthView])}`;list.append(card);}if(!list.children.length){const msg=document.createElement('p');msg.className='pk-empty';msg.textContent='Tidak ada anggota yang cocok.';list.append(msg);}}
+    function toggleDuesDetails(i,button){const m=appState.teamDues[i];if(!m)return;const key=duesYear+':'+m.name,expanded=!duesExpanded.has(key),el=document.getElementById('dues-details-'+i);if(!el)return;if(expanded){duesExpanded.add(key);el.innerHTML='<div class="dues-detail-list">'+memberProfileModel(m,duesCutoff(todayID())).months.map(v=>duesMonthButton(i,m,v)).join('')+'</div>';}else{duesExpanded.delete(key);el.replaceChildren();}el.hidden=!expanded;button.setAttribute('aria-expanded',String(expanded));button.textContent=expanded?'Sembunyikan rincian −':'Lihat rincian iuran +';}
     function moveDuesMonth(step){duesMonthView=duesMonthView<0?defaultDuesMonth():Math.max(0,Math.min(11,duesMonthView+step));applyDuesView();}
     function toggleDuesView(){duesMonthView=duesMonthView<0?defaultDuesMonth():-1;applyDuesView();}
     function clearLedgerFilters(){document.getElementById('filter-search').value='';document.getElementById('filter-category').value='ALL';refreshAllSearchableSelects();setTypeFilter('ALL');}
@@ -2531,13 +2706,13 @@ ${future?'Periode mendatang, belum jatuh tempo.':'Mohon anggota yang belum memba
       textarea.select();
       textarea.setSelectionRange(0, 99999);
       document.execCommand('copy');
-      showToast('Teks laporan & tagihan WA berhasil disalin!', 'success');
+      showToast('Pesan grup WhatsApp berhasil disalin!', 'success');
     }
 
     function sendDirectToWhatsApp() {
       const text = document.getElementById('blast-wa-textarea').value;
       const encoded = encodeURIComponent(text);
-      window.open(`https://wa.me/?text=${encoded}`, '_blank');
+      window.open(`https://wa.me/?text=${encoded}`, '_blank', 'noopener,noreferrer');
     }
 
     // =========================================================
@@ -2565,6 +2740,7 @@ ${future?'Periode mendatang, belum jatuh tempo.':'Mohon anggota yang belum memba
       const diffLabel = document.getElementById('opname-diff-label');
       const diffIcon = document.getElementById('opname-diff-icon');
 
+      if(!Number.isFinite(diff)){diffBox.className='p-4 rounded-2xl border bg-rose-50 border-rose-200 flex items-center justify-between';diffIcon.className='w-10 h-10 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0';diffIcon.innerHTML='<i data-lucide="alert-circle" class="w-5 h-5"></i>';diffLabel.className='text-xs font-bold text-rose-800';diffLabel.textContent='Nominal belum valid';diffAmountEl.textContent='—';queueIcons();return;}
       if (diff === 0) {
         diffBox.className = 'p-4 rounded-2xl border bg-blue-50 border-blue-200 flex items-center justify-between';
         diffIcon.className = 'w-10 h-10 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0';
@@ -2586,7 +2762,7 @@ ${future?'Periode mendatang, belum jatuh tempo.':'Mohon anggota yang belum memba
     }
 
     async function saveOpnameLog(e) {
-      e.preventDefault(); if(await mutate('SAVE_OPNAME',{physicalCash:amt('opname-input-tunai'),bankBalance:amt('opname-input-rekening'),pic:val('opname-pic-manual'),note:val('opname-note')})) {document.getElementById('opname-note').value='';document.getElementById('opname-pic').value='OTHER';document.getElementById('opname-pic-manual').value='';updateOpnamePic();refreshAllSearchableSelects();}
+      e.preventDefault(); if(busy)return;const payload={physicalCash:amt('opname-input-tunai'),bankBalance:amt('opname-input-rekening'),pic:val('opname-pic-manual'),note:val('opname-note')};if(!formPreflight('SAVE_OPNAME',payload))return;if(await mutate('SAVE_OPNAME',payload)) {document.getElementById('opname-note').value='';document.getElementById('opname-pic').value='OTHER';document.getElementById('opname-pic-manual').value='';updateOpnamePic();refreshAllSearchableSelects();}
     }
 
     function renderOpnameLogs() {
@@ -2995,14 +3171,14 @@ ${future?'Periode mendatang, belum jatuh tempo.':'Mohon anggota yang belum memba
       showToast('File PDF laporan kas berhasil diunduh!', 'success');
     }
 
-    function showToast(message, type = 'success') {
+    function showToast(message, type = 'success', result = '') {
       const container=document.getElementById('toast-container'),toast=document.createElement('div');
-      const error=type==='error';toast.className='motion-toast';toast.dataset.type=error?'error':'success';
-      toast.innerHTML=`<i data-lucide="${error?'alert-circle':'check-circle-2'}" class="toast-symbol w-5 h-5" aria-hidden="true"></i><div class="toast-copy" role="${error?'alert':'status'}"><strong>${error?'Perhatian':'Informasi'}</strong><span></span></div><button type="button" class="toast-close" aria-label="Tutup notifikasi"><i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i></button>`;
+      const error=type==='error', config={saved:['Berhasil disimpan','check-circle-2'],failed:['Gagal menyimpan','x-circle'],unknown:['Penyimpanan belum terkonfirmasi','alert-triangle'],refresh:['Data perlu dimuat ulang','refresh-cw']}[result];toast.className='motion-toast';toast.dataset.type=error?'error':'success';if(config)toast.dataset.result=result;
+      toast.innerHTML=`<span class="toast-symbol w-5 h-5" aria-hidden="true"><i data-lucide="${config?config[1]:error?'alert-circle':'check-circle-2'}" class="w-5 h-5"></i></span><div class="toast-copy" role="${error?'alert':'status'}"><strong>${config?config[0]:error?'Perhatian':'Informasi'}</strong><span></span></div><button type="button" class="toast-close" aria-label="Tutup notifikasi"><i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i></button>`;
       toast.querySelector('.toast-copy span').textContent=String(message);
       toast.querySelector('button').onclick=()=>toast.remove();container.appendChild(toast);queueIcons();
       // Errors stay visible until dismissed; success does not steal focus.
-      if(!error)setTimeout(()=>{if(!toast.matches(':focus-within'))toast.remove();},6000);
+      if(!error)setTimeout(()=>{if(!toast.matches(':focus-within'))toast.remove();},result==='saved'?8000:6000);
       while(container.children.length>4)container.firstElementChild.remove();
     }
 
@@ -3017,7 +3193,7 @@ ${future?'Periode mendatang, belum jatuh tempo.':'Mohon anggota yang belum memba
     function syncYearUI(){const sel=document.getElementById('dues-year-select'),current=Number(todayID().slice(0,4));if(!sel.options.length)for(let y=2026;y<=Math.max(2026,current+1);y++)sel.add(new Option(String(y),String(y)));sel.value=String(duesYear);document.getElementById('dues-title-year').textContent=duesYear;document.getElementById('dues-progress-year').textContent=duesYear;document.querySelectorAll('.dues-period-label').forEach(e=>e.textContent=duesYear);for(const id of ['trx-dues-month','blast-month-select']){const el=document.getElementById(id);Array.from(el.options).forEach((o,i)=>o.textContent=MONTHS_FULL[i]+' '+duesYear);if(el.dataset.year!==String(duesYear)){el.value=String(defaultDuesMonth());el.dataset.year=String(duesYear);}}
       document.getElementById('dues-year-note').textContent=appState.duesInherited?'Daftar tim dibawa dari tahun sebelumnya; setoran baru Rp0. Saldo kas tetap gabungan.':'Saldo kas gabungan seluruh tahun. Iuran mengikuti periode terpilih.';
     }
-    async function changeDuesYear(v){if(busy||exportBusy||!REMOTE||document.querySelector('dialog[open], [id$="-modal"]:not(.hidden)')){syncYearUI();refreshAllSearchableSelects();return;}const y=Number(v);if(!Number.isInteger(y)||y<2026||y>Number(todayID().slice(0,4))+1||y===duesYear)return;duesYear=y;selectedMemberName=null;closeMemberProfile();duesMonthView=window.matchMedia('(max-width:767px)').matches?defaultDuesMonth():-1;appState={...appState,teamDues:[],duesInherited:false};syncYearUI();renderDuesMatrix();renderMemberOverview();await loadRemote();}
+    async function changeDuesYear(v){if(busy||exportBusy||!REMOTE||document.querySelector('dialog[open], [id$="-modal"]:not(.hidden)')){syncYearUI();refreshAllSearchableSelects();return;}const y=Number(v);if(!Number.isInteger(y)||y<2026||y>Number(todayID().slice(0,4))+1||y===duesYear)return;duesYear=y;duesExpanded.clear();selectedMemberName=null;closeMemberProfile();duesMonthView=window.matchMedia('(max-width:767px)').matches?defaultDuesMonth():-1;appState={...appState,teamDues:[],duesInherited:false};syncYearUI();renderDuesMatrix();renderMemberOverview();await loadRemote();}
     function refreshAllUI() {
       syncYearUI();
       syncCategories();syncLocationLabels();
@@ -3051,13 +3227,15 @@ ${future?'Periode mendatang, belum jatuh tempo.':'Mohon anggota yang belum memba
     let savingInert=[],savingFocus=null;
     function setSavingUI(active,message){const layer=document.getElementById('saving-overlay');if(active){if(layer.classList.contains('hidden')){savingFocus=document.activeElement;savingInert=Array.from(document.body.children).filter(el=>el!==layer&&el.id!=='toast-container'&&el.tagName!=='SCRIPT'&&el.tagName!=='DATALIST').map(el=>[el,el.inert]);savingInert.forEach(([el])=>el.inert=true);layer.classList.remove('hidden');layer.classList.add('flex');layer.focus();}document.getElementById('saving-message').textContent=message||'Sedang mengirim perubahan ke database. Jangan tutup halaman.';}else{layer.classList.add('hidden');layer.classList.remove('flex');savingInert.forEach(([el,prior])=>el.inert=prior);savingInert=[];if(savingFocus&&savingFocus.isConnected)savingFocus.focus();savingFocus=null;}}
     window.addEventListener('beforeunload',e=>{if(busy&& !document.getElementById('saving-overlay').classList.contains('hidden')){e.preventDefault();e.returnValue='';}});
-    function pinSummary(action,p){const labels={ADD_TRANSACTION:p.type==='Masuk'?'Uang masuk':'Pengeluaran',SAVE_POCKET:'Perubahan kantong',DELETE_POCKET:'Hapus kantong',UPDATE_DUES:'Perubahan anggota / iuran',SAVE_MIGRATION:'Migrasi saldo / iuran',SAVE_OPNAME:'Simpan cash opname',SAVE_LOCATIONS:'Ubah nama lokasi dana',CHANGE_PIN:'Ganti PIN bendahara'};const lines=[labels[action]||action];if(action==='UPDATE_DUES'||action==='SAVE_MIGRATION'||p.duesMember)lines.push('Periode iuran: '+duesYear);if(p.amount!==undefined)lines.push('Rp '+Number(p.amount).toLocaleString('id-ID'));if(p.description)lines.push(p.description);if(action==='ADD_TRANSACTION'){lines.push('Tanggal: '+formatDateID(p.date));lines.push('Kategori: '+p.category);if(p.duesMember)lines.push('Iuran: '+p.duesMember+' • '+MONTHS_FULL[p.duesMonth]+' '+duesYear);}if(p.method)lines.push(locationLabel(p.method));if(action==='SAVE_LOCATIONS')lines.push(p.cash+' / '+p.bank);if(p.pocketId){const k=appState.pockets.find(x=>x.id===p.pocketId);lines.push((action==='ADD_TRANSACTION'?(p.type==='Keluar'?'Sumber alokasi: ':'Tujuan alokasi: '):'Kantong: ')+(k?k.name:'Umum / Operasional'));if(action==='ADD_TRANSACTION'&&p.type==='Keluar'&&k){const used=Math.min(k.current,p.amount);lines.push('Alokasi terpakai: '+formatRupiah(used));if(p.amount>used)lines.push('Dari kas umum: '+formatRupiah(p.amount-used));}}if(p.name)lines.push(p.name);if(p.pic)lines.push('PIC: '+p.pic);if(action==='UPDATE_DUES'&&p.mode==='setMonthReconcile'){lines.push('Iuran: '+formatRupiah(p.previous)+' → '+formatRupiah(p.amount));lines.push('Perubahan kas: '+formatRupiah(p.correction==='cash'?p.amount-p.previous:0));lines.push(p.reason);}if(action==='SAVE_MIGRATION')lines.push(p.applyBalance?(p.applyDues?'Saldo dan iuran':'Saldo saja'):'Iuran saja — kas tidak berubah');return lines.join('\n');}
+    function pinSummary(action,p){const labels={ADD_TRANSACTION:p.type==='Masuk'?'Uang masuk':'Pengeluaran',SAVE_POCKET:'Perubahan kantong',DELETE_POCKET:'Hapus kantong',UPDATE_DUES:'Perubahan anggota / iuran',SAVE_MIGRATION:'Migrasi saldo / iuran',SAVE_OPNAME:'Simpan cash opname',SAVE_LOCATIONS:'Ubah nama lokasi dana',CHANGE_PIN:'Ganti PIN bendahara'};const lines=[labels[action]||action];if(action==='UPDATE_DUES'||action==='SAVE_MIGRATION'||p.duesMember)lines.push('Periode iuran: '+duesYear);if(p.amount!==undefined)lines.push('Rp '+Number(p.amount).toLocaleString('id-ID'));if(p.description)lines.push(p.description);if(action==='ADD_TRANSACTION'){lines.push('Tanggal: '+formatDateID(p.date));lines.push('Kategori: '+p.category);if(p.duesMember)lines.push('Iuran: '+p.duesMember+' • '+MONTHS_FULL[p.duesMonth]+' '+duesYear);}if(p.method)lines.push(locationLabel(p.method));if(action==='SAVE_LOCATIONS')lines.push(p.cash+' / '+p.bank);if(p.pocketId){const k=appState.pockets.find(x=>x.id===p.pocketId);lines.push((action==='ADD_TRANSACTION'?(p.type==='Keluar'?'Sumber alokasi: ':'Tujuan alokasi: '):'Kantong: ')+(k?k.name:'Umum / Operasional'));if(action==='ADD_TRANSACTION'&&p.type==='Keluar'&&k){const used=Math.min(k.current,p.amount);lines.push('Alokasi terpakai: '+formatRupiah(used));if(p.amount>used)lines.push('Dari kas umum: '+formatRupiah(p.amount-used));}}if(p.name)lines.push(p.name);if(action==='UPDATE_DUES'){if(p.mode==='bulkAdd'){lines.push('Impor '+p.members.length+' anggota');lines.push('Mulai: '+teamPeriodLabel(p.members[0].startMonth));lines.push(p.members.slice(0,5).map(m=>m.name+' · '+formatRupiah(m.rate)).join('\n')+(p.members.length>5?'\n… dan '+(p.members.length-5)+' anggota lain':''));}if(p.mode==='addMember'){lines.push('Tarif: '+formatRupiah(p.rate)+'/bulan');lines.push('Mulai: '+teamPeriodLabel(p.startMonth));}if(p.mode==='setRate')lines.push('Tarif baru: '+formatRupiah(p.rate)+'/bulan');if(p.mode==='setMemberStatus')lines.push((p.memberStatus==='Active'?'Aktifkan kembali':'Nonaktifkan')+' mulai '+teamPeriodLabel(p.effectiveMonth));}if(p.pic)lines.push('PIC: '+p.pic);if(action==='UPDATE_DUES'&&p.mode==='setMonthReconcile'){lines.push('Iuran: '+formatRupiah(p.previous)+' → '+formatRupiah(p.amount));lines.push('Perubahan kas: '+formatRupiah(p.correction==='cash'?p.amount-p.previous:0));lines.push(p.reason);}if(action==='SAVE_MIGRATION')lines.push(p.applyBalance?(p.applyDues?'Saldo dan iuran':'Saldo saja'):'Iuran saja — kas tidak berubah');return lines.join('\n');}
     function askTreasurerPIN(action,payload){return new Promise(resolve=>{const dialog=document.getElementById('pin-dialog'),form=document.getElementById('pin-form'),input=document.getElementById('pin-input'),newPin=document.getElementById('pin-new'),confirmPin=document.getElementById('pin-confirm'),message=document.getElementById('pin-message'),changing=action==='CHANGE_PIN';form.reset();message.textContent='';document.getElementById('pin-summary').textContent=pinSummary(action,payload);document.getElementById('pin-new-fields').classList.toggle('hidden',!changing);newPin.required=confirmPin.required=changing;newPin.disabled=confirmPin.disabled=!changing;let result=null;const syncDots=()=>{input.value=input.value.replace(/[^0-9]/g,'').slice(0,6);document.querySelectorAll('#pin-dots span').forEach((d,i)=>d.classList.toggle('filled',i<input.value.length));document.getElementById('pin-count').textContent=input.value.length+' / 6 digit';};input.oninput=syncDots;syncDots();const keypad=document.getElementById('pin-keypad');keypad.replaceChildren();for(const n of ['1','2','3','4','5','6','7','8','9','Clear','0','⌫']){const b=document.createElement('button');b.type='button';b.className='pin-key bg-slate-50 hover:bg-blue-50 rounded-xl font-bold';b.textContent=n;b.setAttribute('aria-label',n==='Clear'?'Hapus semua digit':n==='⌫'?'Hapus digit terakhir':'Digit '+n);b.onclick=()=>{input.value=n==='Clear'?'':n==='⌫'?input.value.slice(0,-1):(input.value+n).slice(0,6);syncDots();};keypad.append(b);}form.onsubmit=e=>{e.preventDefault();if(!/^\d{6}$/.test(input.value)){message.textContent='Masukkan 6 digit PIN.';return;}if(changing&&(!/^\d{6}$/.test(newPin.value)||newPin.value!==confirmPin.value)){message.textContent='PIN baru harus 6 digit dan kedua isian sama.';return;}result={pin:input.value,...(changing?{newPin:newPin.value}:{})};dialog.close();};document.getElementById('pin-cancel').onclick=()=>dialog.close();dialog.onclose=()=>{form.reset();input.value=newPin.value=confirmPin.value='';syncDots();input.oninput=null;form.onsubmit=null;dialog.onclose=null;resolve(result);};dialog.showModal();input.focus();});}
     async function changeTreasurerPIN(){await mutate('CHANGE_PIN',{});}
-    async function mutate(action,payload,file){if(busy||!onlineReady||!REMOTE||!pinReady){showToast('Perubahan diblokir. Koneksi dan PIN backend harus siap.','error');return false;}busy=true;let sent=false,auth=null;const id=globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+    function saveSuccessMessage(action,p){if(action==='UPDATE_DUES'){if(p.mode==='addMember')return 'Anggota baru berhasil ditambahkan.';if(p.mode==='bulkAdd')return p.members.length+' anggota berhasil ditambahkan.';if(p.mode==='setRate')return 'Tarif iuran berhasil diperbarui.';if(p.mode==='setMemberStatus')return 'Status anggota berhasil diperbarui.';return 'Data iuran berhasil diperbarui.';}return ({ADD_TRANSACTION:'Transaksi berhasil dicatat.',SAVE_POCKET:'Kantong dana berhasil diperbarui.',DELETE_POCKET:'Kantong dana berhasil dihapus.',SAVE_MIGRATION:'Migrasi berhasil disimpan.',CHANGE_PIN:'PIN berhasil diganti.',SAVE_LOCATIONS:'Lokasi dana berhasil diperbarui.',SAVE_OPNAME:'Cash opname berhasil disimpan.'})[action]||'Data berhasil disimpan.';}
+    function classifySaveFailure(sent,code,confirmed){if(confirmed)return 'refresh';if(!sent)return 'failed';if(code==='CONFLICT')return 'refresh';return ['ERROR','PIN_REQUIRED','PIN_INVALID','PIN_LOCKED','PIN_NOT_CONFIGURED'].includes(code)?'failed':'unknown';}
+    async function mutate(action,payload,file){if(busy||!onlineReady||!REMOTE||!pinReady){showToast('Perubahan diblokir. Koneksi dan PIN backend harus siap.','error','failed');return false;}busy=true;let sent=false,confirmed=false,auth=null;const id=globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
       try{auth=await askTreasurerPIN(action,payload);if(!auth)return false;statusText('Menyimpan…');setSavingUI(true,file?'Menyiapkan lampiran bukti…':'Memproses perubahan…');await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));if(file)payload.receipt=await readReceipt(file);if(action==='CHANGE_PIN')payload.newPin=auth.newPin;
-        setSavingUI(true,'Mengirim data dan menunggu konfirmasi Google Sheets…');sent=true;const r=await apiCall(action,payload,id,auth.pin);if(r.security?.protocol!==PIN_PROTOCOL||r.security.multiYear!==true||r.state.duesYear!==duesYear)throw new Error('Backend tidak mendukung otorisasi PIN.');appState=r.state;revisionToken=r.revision;pinReady=r.security.configured===true&&r.security.locations===true&&r.security.duesReconciliation===true&&r.security.multiYear===true&&r.state.duesYear===duesYear;refreshAllUI();statusText('Online • Google Sheets • tersimpan • PIN Protected');showToast(action==='CHANGE_PIN'?'PIN berhasil diganti.':'Data berhasil disimpan.');return true;
-      }catch(e){if(sent&&!['ERROR','PIN_REQUIRED','PIN_INVALID','PIN_LOCKED','PIN_NOT_CONFIGURED'].includes(e.code)){onlineReady=false;statusText('Status belum terkonfirmasi / data berubah • muat ulang sebelum mengulangi.');}else{if(e.code==='PIN_NOT_CONFIGURED'){pinReady=false;document.getElementById('pin-change-btn').classList.add('hidden');}statusText('Online • perubahan ditolak');}showToast(e.message,'error');return false;}finally{if(auth){auth.pin='';auth.newPin='';}delete payload.newPin;busy=false;setSavingUI(false);}}
+        setSavingUI(true,'Mengirim data dan menunggu konfirmasi Google Sheets…');sent=true;const r=await apiCall(action,payload,id,auth.pin);confirmed=true;if(r.security?.protocol!==PIN_PROTOCOL||r.security.multiYear!==true||r.state.duesYear!==duesYear)throw new Error('Backend tidak mendukung otorisasi PIN.');appState=r.state;revisionToken=r.revision;pinReady=r.security.configured===true&&r.security.locations===true&&r.security.duesReconciliation===true&&r.security.multiYear===true&&r.state.duesYear===duesYear;refreshAllUI();statusText('Online • Google Sheets • tersimpan • PIN Protected');showToast(saveSuccessMessage(action,payload),'success','saved');return true;
+      }catch(e){const result=classifySaveFailure(sent,e.code,confirmed);if(result==='unknown'||result==='refresh'){onlineReady=false;statusText('Perlu muat ulang dan periksa data sebelum mengulangi.');}else{if(e.code==='PIN_NOT_CONFIGURED'){pinReady=false;document.getElementById('pin-change-btn').classList.add('hidden');}statusText('Online • perubahan ditolak');}const message=confirmed?'Server mengonfirmasi penyimpanan, tetapi tampilan belum berhasil diperbarui. Muat ulang data.':result==='unknown'?'Jangan ulangi transaksi. Muat ulang dan periksa riwayat terlebih dahulu. '+(e.message||''):result==='refresh'?'Data telah berubah. Muat ulang dan periksa sebelum mencoba lagi.':(e.message||'Perubahan tidak tersimpan. Periksa data dan coba kembali.');showToast(message,'error',result);return confirmed;}finally{if(auth){auth.pin='';auth.newPin='';}delete payload.newPin;busy=false;setSavingUI(false);}}
     function setupAccessibleModals(){
       const modals=[...document.querySelectorAll('[id$="-modal"]')].filter(m=>m.id!=='transaction-modal');
       let active=null;const returnFocus=new Map();
@@ -3081,6 +3259,8 @@ ${future?'Periode mendatang, belum jatuh tempo.':'Mohon anggota yang belum memba
     }
     window.addEventListener('DOMContentLoaded', () => {
       setupAccessibleModals();
+      setupFormConsistency();
+      window.matchMedia('(max-width:767px)').addEventListener('change',()=>{renderDuesMatrix();renderMemberOverview();});
       for(const id of ['desk-nav-home','mob-nav-home'])document.getElementById(id)?.setAttribute('aria-current','page');
       const settings=document.getElementById('settings-menu');document.addEventListener('click',e=>{if(settings.open&&!settings.contains(e.target))settings.open=false;});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&settings.open){settings.open=false;settings.querySelector('summary').focus();}});
       refreshAllUI();

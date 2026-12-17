@@ -280,29 +280,12 @@ input[aria-invalid="true"]{border-color:#be123c!important;outline:2px solid #fec
 }
 
 
-/* V1.6.1.1 Smart Reminder */
-.reminder-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.reminder-summary>div{border:1px solid #b5c5d5;border-radius:12px;padding:10px;background:#f3f7fc;min-width:0}
-.reminder-summary small{display:block;font-size:12px;color:#53677b;line-height:1.4}
-.reminder-summary strong{display:block;font-size:15px;color:#00376d;overflow-wrap:anywhere;margin-top:3px}
-#reminder-person-wrap[hidden],#reminder-send[hidden]{display:none!important}
-
-#share-financial[hidden],#share-custom-dates[hidden],#share-dues-wrap[hidden],#share-error[hidden],#share-dues-summary[hidden]{display:none!important}
-.share-config{background:#f3f7fc;border:1px solid #c8d8e7;border-radius:16px;padding:12px;display:grid;gap:12px;min-width:0}
-.share-config h4{font-size:14px;color:#002d62;font-weight:800;margin:0}
-.share-config label{font-size:13px;color:#263e56;font-weight:600;line-height:1.4;min-width:0}
-.share-config select,.share-config input[type=date]{width:100%;min-width:0;min-height:44px;border:1px solid #a8bbcd;border-radius:11px;background:white;padding:8px 10px;color:#132c46;font-size:16px}
-.share-range-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.share-checks{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.share-checks label{display:flex;align-items:center;gap:9px;min-height:44px;border:1px solid #b8cbdc;border-radius:10px;background:white;padding:8px;overflow-wrap:normal;word-break:normal}
-.share-checks input{flex:0 0 auto;width:17px;height:17px;accent-color:#005ca9}
+/* V1.6.7.4 — Direct compact WhatsApp report */
+#share-error[hidden]{display:none!important}
 #share-error{color:#a51d40;font-size:13px;line-height:1.5}
-#blast-wa-modal .share-preview-button{width:100%;min-height:44px;white-space:normal}
 #blast-wa-modal .share-action-row>button{min-width:0;min-height:44px;overflow-wrap:normal;word-break:normal}
-@media(max-width:360px){.share-checks,.share-range-grid{grid-template-columns:1fr}}
-
-#blast-wa-textarea{font-size:14px;line-height:1.55;font-family:inherit;resize:vertical}
-@media(max-width:767px){#blast-wa-textarea{font-size:16px}#reminder-kind,#reminder-person{font-size:16px;min-height:44px}}
+#blast-wa-textarea{font-size:14px;line-height:1.55;font-family:inherit;resize:vertical;min-height:220px;height:min(49vh,460px);width:100%;box-sizing:border-box}
+@media(max-width:767px){#blast-wa-textarea{font-size:16px}}
 
 /* V1.6.2 — Digital Receipt: local rendering, no external export library. */
 #receipt-modal .receipt-shell{display:flex;flex-direction:column;max-width:460px;overflow:hidden;border:1px solid #cbdbe9;box-shadow:0 18px 60px #002d6240}
@@ -450,7 +433,7 @@ html[data-launch="splash"]{background:#002d62}html[data-launch="splash"] body{ba
   <div id="launch-root" aria-label="Pembukaan ICSC Pocket">
     <div id="launch-splash">
       <div aria-hidden="true"></div><div class="launch-brand-center"><img src="./icon-192.png?v=16042" alt="Logo ICSC Pocket" width="100" height="100" fetchpriority="high"><h1 class="launch-wordmark">ICSC <span>Pocket</span></h1><p class="launch-tag">Simple. Secure. Transparent.</p></div>
-      <div class="launch-bottom"><div class="launch-progress" aria-hidden="true"><span></span></div><div role="status">Menyiapkan buku kas Anda...</div><div class="launch-footer">ICSC TEAM<span class="launch-version">V1.6.7.3</span></div></div>
+      <div class="launch-bottom"><div class="launch-progress" aria-hidden="true"><span></span></div><div role="status">Menyiapkan buku kas Anda...</div><div class="launch-footer">ICSC TEAM<span class="launch-version">V1.6.7.4</span></div></div>
     </div>
     <div id="launch-skeleton" aria-label="Memuat dashboard" aria-busy="true">
       <div class="launch-skel-head"><img src="./icon-192.png?v=16042" alt="" width="40" height="40"><strong>ICSC Pocket</strong><div class="launch-head-ghosts" aria-hidden="true"><i class="launch-ghost"></i><i class="launch-ghost"></i><i class="launch-ghost"></i><i class="launch-ghost"></i></div></div>
@@ -1374,7 +1357,7 @@ html[data-launch="splash"]{background:#002d62}html[data-launch="splash"] body{ba
           </div>
           <div>
             <h3 class="text-base font-extrabold text-slate-900">Bagikan ke Grup WhatsApp</h3>
-            <p class="text-xs text-slate-500">Rekap kas, pengingat iuran dan pesan personal</p>
+            <p class="text-xs text-slate-500">Saldo terkini, arus kas dan pengingat iuran</p>
           </div>
         </div>
         <button onclick="closeBlastWAModal()" class="p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-stone-200/60 cursor-pointer">
@@ -1383,73 +1366,14 @@ html[data-launch="splash"]{background:#002d62}html[data-launch="splash"] body{ba
       </div>
 
       <div class="p-5 space-y-4 overflow-y-auto">
-        <div class="space-y-3">
-          <label for="reminder-kind" class="block text-xs font-bold text-slate-700">Jenis pesan</label>
-          <select id="reminder-kind" onchange="generateBlastWAMessage()" class="w-full px-3 py-3 rounded-xl border border-slate-300 bg-white text-sm font-bold">
-            <option value="recap">Update kas &amp; iuran (grup)</option><option value="reminder">Pengingat iuran (grup)</option><option value="personal">Pesan personal (salin saja)</option>
-          </select>
-          <section id="share-financial" class="share-config" aria-label="Pengaturan laporan kas">
-            <h4>Periode transaksi</h4>
-            <select id="share-range" onchange="generateBlastWAMessage()" aria-label="Periode transaksi">
-              <option value="today">Hari ini</option><option value="week">7 hari terakhir</option><option value="month" selected>Bulan ini</option><option value="custom">Rentang tanggal khusus</option>
-            </select>
-            <div id="share-custom-dates" class="share-range-grid" hidden>
-              <label>Dari tanggal<input id="share-from" type="date" onchange="generateBlastWAMessage()"></label>
-              <label>Sampai tanggal<input id="share-to" type="date" onchange="generateBlastWAMessage()"></label>
-            </div>
-            <p id="share-range-label" class="text-xs text-slate-600"></p>
-            <h4>Informasi yang ditampilkan</h4>
-            <div class="share-checks">
-              <label><input id="share-balance" type="checkbox" checked onchange="generateBlastWAMessage()">Posisi saldo kas terkini</label>
-              <label><input id="share-locations" type="checkbox" checked onchange="generateBlastWAMessage()">Tunai dan rekening</label>
-              <label><input id="share-pockets" type="checkbox" checked onchange="generateBlastWAMessage()">Saldo setiap kantong</label>
-              <label><input id="share-income" type="checkbox" checked onchange="generateBlastWAMessage()">Rincian uang masuk</label>
-              <label><input id="share-expense" type="checkbox" checked onchange="generateBlastWAMessage()">Rincian uang keluar</label>
-              <label><input id="share-summary" type="checkbox" checked onchange="generateBlastWAMessage()">Ringkasan kas periode</label>
-              <label><input id="share-dues" type="checkbox" checked onchange="generateBlastWAMessage()">Daftar anggota belum bayar</label>
-            </div>
-            <p class="text-xs text-slate-600">Saldo terkini terpisah dari rentang transaksi. Periode iuran mengikuti tahun yang dipilih di aplikasi.</p>
-            <p id="share-error" role="alert" hidden></p>
-          </section>
-          <div id="share-dues-wrap" class="space-y-2">
-          <label for="blast-month-select" class="block text-xs font-bold text-slate-700">Periode iuran</label>
-            <select id="blast-month-select" data-searchable="true" data-search-placeholder="Cari bulan..." onchange="generateBlastWAMessage()" class="w-full px-3.5 py-2 rounded-xl border border-stone-200 bg-stone-50 text-xs font-extrabold text-slate-900 focus:outline-none focus:border-blue-600">
-              <option value="0">Januari 2026</option>
-              <option value="1">Februari 2026</option>
-              <option value="2">Maret 2026</option>
-              <option value="3">April 2026</option>
-              <option value="4">Mei 2026</option>
-              <option value="5">Juni 2026</option>
-              <option value="6">Juli 2026</option>
-              <option value="7">Agustus 2026</option>
-              <option value="8">September 2026</option>
-              <option value="9">Oktober 2026</option>
-              <option value="10">November 2026</option>
-              <option value="11" selected>Desember 2026</option>
-            </select>
-          </div>
-          <div id="reminder-person-wrap" hidden>
-            <label for="reminder-person" class="block text-xs font-bold text-slate-700 mb-1">Pilih anggota</label>
-            <select id="reminder-person" onchange="generateBlastWAMessage()" class="w-full px-3 py-3 rounded-xl border border-slate-300 bg-white text-sm"></select>
-            <p class="text-xs text-slate-600 mt-1">Salin untuk chat pribadi. Tidak untuk grup.</p>
-          </div>
-          <div id="share-dues-summary" class="reminder-summary" aria-live="polite">
-            <div><small>Setoran tercatat</small><strong id="reminder-total">—</strong></div>
-            <div><small>Anggota ada setoran (wajib)</small><strong id="reminder-recorded">—</strong></div>
-            <div><small id="reminder-pending-label">Belum ada setoran</small><strong id="blast-unpaid-pill">—</strong></div>
-            <div><small>Tidak wajib bulan ini</small><strong id="reminder-exempt">—</strong></div>
-          </div>
-          <p id="reminder-period-note" class="text-xs text-slate-600" role="status"></p>
-        </div>
-
+        <p id="share-report-period" class="text-xs text-slate-600 font-semibold" aria-live="polite"></p>
+        <p id="share-error" role="alert" hidden></p>
         <div>
           <label for="blast-wa-textarea" class="block text-[11px] font-bold text-slate-600 mb-1">Preview pesan (bisa diedit)</label>
           <textarea id="blast-wa-textarea" rows="11" class="w-full p-3.5 rounded-2xl border border-stone-200 bg-stone-50/70 text-xs font-mono text-slate-800 leading-relaxed focus:outline-none focus:border-blue-600"></textarea>
         </div>
 
-        <p class="text-xs text-slate-600">Mengubah pilihan atau menekan Perbarui Preview akan mengganti edit manual. Saldo menggunakan data terakhir yang tersinkron. Waktu pesan otomatis diperbarui saat dibagikan apabila preview belum diedit. Edit manual dipertahankan.</p>
-        <button type="button" class="pk-btn outline share-preview-button" onclick="generateBlastWAMessage()"><i data-lucide="refresh-cw" class="w-4 h-4"></i> Perbarui Preview</button>
-        <p id="reminder-share-note" class="text-xs text-slate-600 leading-relaxed">Pilih grup ICSC di WhatsApp, lalu tekan Kirim. Pesan tidak dikirim otomatis.</p>
+        <p id="reminder-share-note" class="text-xs text-slate-600 leading-relaxed">Periksa pesan, lalu pilih grup ICSC di WhatsApp. Pesan tidak dikirim otomatis.</p>
         <div class="icsc-dialog-footer share-action-row flex flex-col sm:flex-row gap-2.5 pt-1">
           <button id="reminder-copy" type="button" onclick="copyBlastWAText()" class="flex-1 py-3 px-4 rounded-2xl border border-stone-200 bg-white hover:bg-stone-50 text-slate-800 text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer">
             <i data-lucide="copy" class="w-4 h-4 text-slate-600"></i>
@@ -3027,9 +2951,7 @@ function batchDuesApply(source,p,id,today,y){const original=source.teamDues.find
       return {income,expense};
     }
     let sharePreviewSnapshot=null;
-    const SHARE_OPTIONS=['balance','locations','pockets','income','expense','summary','dues'];
-    const SHARE_FOOTER='📱 Pantau saldo kas, riwayat transaksi, dan status iuran secara langsung melalui *ICSC Pocket*:\nhttps://icsc-pocket.vercel.app/';
-    const SHARE_SEPARATOR='━━━━━━━━━━━━━━━━━━━━';
+    const SHARE_FOOTER='📱 Pantau saldo kas & iuran di *ICSC Pocket*:\nhttps://icsc-pocket.vercel.app/';
     const shareClean=x=>String(x??'').replace(/[\r\n*_~`\u2028\u2029]/g,' ').replace(/\s+/g,' ').trim();
     function shareRange(mode,today,from,to){
       validDate(today);
@@ -3052,78 +2974,55 @@ function batchDuesApply(source,p,id,today,y){const original=source.teamDues.find
       requireRule([...incoming.values()].reduce((a,b)=>a+b,0)===flow.income&&[...outgoing.values()].reduce((a,b)=>a+b,0)===flow.expense,'Rincian arus kas tidak seimbang.');
       return {...statement,...flow,incoming:[...incoming],outgoing:[...outgoing]};
     }
-    function shareGroupDues(s,model,period,month,today){
-      const key=mpKey(duesYear,month),future=key>today.slice(0,7),groups=new Map(),out=['📋 *PENGINGAT IURAN '+period.toUpperCase()+'*'];
-      if((s.teamDues||[]).length){out.push('','*Iuran Umum (arsip)*',future?'Periode mendatang — bukan tunggakan.':model.eligible===0?'Tidak ada peserta wajib.':model.pending?model.pendingMembers.map((m,i)=>(i+1)+'. '+shareClean(m.name)).join('\n'):'✅ Seluruh peserta sudah memiliki setoran.');}
+    function shareGroupDues(s,model,period,month,today,year=duesYear){
+      const key=mpKey(year,month),future=key>today.slice(0,7),groups=new Map(),out=['📋 *BELUM BAYAR IURAN — '+period+'*'];
+      const legacyYear=Number(s.duesYear??duesYear);
+      const legacyLoaded=legacyYear===year;
+      const legacy=legacyLoaded&&(s.teamDues||[]).length;
+      const names=list=>list.map((m,i)=>(i+1)+'. '+shareClean(m.name)).join('\n');
+      const allPaid='✅ Semua peserta sudah setor.';
+      if(legacy){out.push('*Iuran Umum (arsip)*',future?'Periode mendatang — bukan tunggakan.':model.eligible===0?'Tidak ada peserta wajib.':model.pending?names(model.pendingMembers):allPaid);}
       for(const d of (s.duesPrograms||[])){if(mpStatus(d,key)!=='active')continue;if(!groups.has(d.pocketId))groups.set(d.pocketId,[]);groups.get(d.pocketId).push(d);}
-      for(const list of groups.values()){const pending=list.filter(d=>!(Number(mpValues(d)[key]?.amount)>0));out.push('','*'+shareClean(list[0].pocketName)+'*',future?'Periode mendatang — bukan tunggakan.':pending.length?pending.map((d,i)=>(i+1)+'. '+shareClean(d.name)).join('\n'):'✅ Seluruh peserta sudah memiliki setoran.');}
-      if(!groups.size&&!(s.teamDues||[]).length)out.push('Tidak ada peserta program pada periode ini.');
+      for(const list of groups.values()){const pending=list.filter(d=>!(Number(mpValues(d)[key]?.amount)>0));out.push('*'+shareClean(list[0].pocketName)+'*',future?'Periode mendatang — bukan tunggakan.':pending.length?names(pending):allPaid);}
+      if(!groups.size&&!legacy)out.push('Tidak ada peserta program pada periode ini.');
+      if(!legacyLoaded)out.push('Arsip Iuran Umum belum diperiksa untuk '+year+'.');
       return out.join('\n');
     }
-    function shareFinancialMessage(s,stats,flow,flags,stamp,duesText,today){
+    function shareFinancialMessage(s,stats,flow,stamp,duesText,today){
       const rp=formatRupiah,sections=[],range=formatDateID(flow.from)+' – '+formatDateID(flow.to);
       const header='📊 *UPDATE KAS ICSC*\nPer '+stamp;
-      if(flags.balance||flags.locations||flags.pockets){const part=['💰 *POSISI SALDO KAS*'];if(flags.balance)part.push('*Total Saldo: '+rp(stats.totalSaldo)+'*');if(flags.locations)part.push('','Lokasi Dana:','• Tunai Fisik: '+rp(stats.tunai),'• Saldo Rekening: '+rp(stats.rekening));if(flags.pockets)part.push('','Alokasi Dana:','• Kas Utama: '+rp(stats.kasUtama),...(s.pockets||[]).map(p=>'• '+shareClean(p.name)+': '+rp(p.current)));if((s.transactions||[]).some(t=>t.date>today&&t.category!=='Alokasi Kantong'))part.push('','Catatan: posisi buku mencakup transaksi bertanggal mendatang yang sudah tercatat.');sections.push(part.join('\n'));}
-      const breakdown=(title,rows,total)=>[title+' — '+range,...(rows.length?rows.map(([label,value],i)=>(i+1)+'. '+label+'\n    '+rp(value)):['Tidak ada transaksi.']),'','*Total '+(title.includes('MASUK')?'Masuk':'Keluar')+': '+rp(total)+'*'].join('\n');
-      if(flags.income)sections.push(breakdown('📥 *UANG MASUK*',flow.incoming,flow.income));
-      if(flags.expense)sections.push(breakdown('📤 *UANG KELUAR*',flow.outgoing,flow.expense));
-      if(flags.summary){const part=['📒 *RINGKASAN KAS PERIODE*','Periode: '+range,'Saldo Awal: '+rp(flow.opening),'Uang Masuk: +'+rp(flow.income),'Uang Keluar: −'+rp(flow.expense)];if(flow.adjustment)part.push('Penyesuaian saldo awal: '+(flow.adjustment>0?'+':'−')+rp(Math.abs(flow.adjustment)));part.push('*Saldo Akhir: '+rp(flow.closing)+'*');sections.push(part.join('\n'));}
-      if(flags.dues)sections.push(duesText,'Apabila sudah melakukan pembayaran tetapi belum tercatat, mohon konfirmasi kepada bendahara.');
-      return [header,...sections,'Terima kasih atas kerja samanya. 🙏',SHARE_FOOTER].filter(Boolean).join('\n\n'+SHARE_SEPARATOR+'\n\n');
-    }
-    function reminderMessage(kind,model,period,date,stats,pockets,flow,person,omitLegacy=false){
-      const url='https://icsc-pocket.vercel.app/';
-      const contact='Jika sudah membayar tetapi belum tercatat, mohon kirim bukti pembayaran atau konfirmasi ke bendahara. Pencatatan dilakukan oleh bendahara melalui ICSC Pocket.';
-      const status=model.eligible===0?'Tidak ada anggota yang wajib iuran pada periode ini.':model.pending===0?'Terima kasih, seluruh anggota yang wajib iuran sudah memiliki setoran tercatat.':model.future?'Periode ini masih mendatang (bukan tunggakan); belum perlu menagih pembayaran. Daftar di atas hanya informasi.':'Mohon rekan-rekan yang belum membayar dapat melakukan transfer atau setor tunai kepada bendahara. Terima kasih atas kerja samanya. 🙏';
-      if(kind==='personal'){
-        if(!person)return '';
-        const name=String(person.name).replace(/[\r\n*_~`]/g,' ').trim();
-        const info=person.amount>0?'Setoran yang tercatat untuk periode ini: '+formatRupiah(person.amount)+'. Terima kasih.':!person.eligible?'Pada periode ini tidak ada kewajiban iuran.':model.future?'Periode ini masih mendatang; ini hanya informasi, bukan penagihan.':'Saat ini belum ada setoran tercatat untuk periode tersebut. Jika berkenan, silakan berkoordinasi dengan bendahara sesuai waktu yang nyaman.';
-        return `Halo ${name}, izin menyampaikan informasi iuran ICSC periode ${period}.\n\n${info}\n\n${contact}\n\nTerima kasih 🙏\n\n📱 Pantau saldo kas melalui *ICSC Pocket*:\n${url}`;
-      }
-      const names=model.pendingMembers.map((m,i)=>`${i+1}. ${String(m.name).replace(/[\r\n*_~`\u2028\u2029]/g,' ').replace(/\s+/g,' ').trim()}`).join('\n');
-      const list=model.pending>0?`\n\n*${model.future?'Daftar belum setor (periode mendatang)':'Daftar belum bayar'} (${model.pending} orang):*\n${names}`:'';
-      const summary=`🔔 *IURAN ${period.toUpperCase()}*${list}\n\n${status}`;
-      return `📊 *PENGINGAT IURAN TIM ICSC*\nPeriode: *${period}*\n━━━━━━━━━━━━━━━━━━━━\n\n${omitLegacy?'':summary+'\n\n'}${contact}\n\n📱 Pantau saldo kas melalui *ICSC Pocket*:\n${url}`;
+      const position=['💰 *POSISI SALDO KAS*','*Total Saldo: '+rp(stats.totalSaldo)+'*','Tunai: '+rp(stats.tunai)+' | Rekening: '+rp(stats.rekening),'Alokasi:','• Kas Utama: '+rp(stats.kasUtama),...(s.pockets||[]).map(p=>'• '+shareClean(p.name)+': '+rp(p.current))];
+      if((s.transactions||[]).some(t=>t.date>today&&t.category!=='Alokasi Kantong'))position.push('Catatan: saldo buku mencakup transaksi bertanggal mendatang.');
+      sections.push(position.join('\n'));
+      const part=['📒 *ARUS KAS* — '+range,'Saldo Awal: '+rp(flow.opening),'📥 *Masuk: '+rp(flow.income)+'*',...(flow.incoming.length?flow.incoming.map(([label,value])=>'• '+label+': '+rp(value)):['• Tidak ada transaksi.']),'📤 *Keluar: '+rp(flow.expense)+'*',...(flow.outgoing.length?flow.outgoing.map(([label,value])=>'• '+label+': '+rp(value)):['• Tidak ada transaksi.'])];
+      if(flow.adjustment)part.push('Penyesuaian saldo awal: '+(flow.adjustment>0?'+':'−')+rp(Math.abs(flow.adjustment)));
+      if(flow.closing!==stats.totalSaldo||flow.to!==today)part.push('*Saldo Akhir Periode: '+rp(flow.closing)+'*');
+      sections.push(part.join('\n'),duesText,'Jika sudah bayar tetapi belum tercatat, mohon konfirmasi ke bendahara. Terima kasih 🙏');
+      return [header,...sections,SHARE_FOOTER].filter(Boolean).join('\n\n');
     }
     function openBlastWAModal() {
       if(busy||!onlineReady)return showToast('Data belum siap.','error');
-      document.getElementById('reminder-kind').value='recap';
-      const today=todayID();document.getElementById('share-range').value='month';document.getElementById('share-from').value=today.slice(0,7)+'-01';document.getElementById('share-to').value=today;document.getElementById('share-from').max=today;document.getElementById('share-to').max=today;for(const k of SHARE_OPTIONS)document.getElementById('share-'+k).checked=true;
-      const month=document.getElementById('blast-month-select');month.value=String(duesMonthView>=0?duesMonthView:defaultDuesMonth());
-      const person=document.getElementById('reminder-person');person.replaceChildren(new Option('Pilih anggota...',''),...appState.teamDues.map((m,i)=>new Option(m.name,String(i))),...Array.from(new Set(programList().map(d=>d.name))).filter(n=>!appState.teamDues.some(m=>m.name===n)).map(n=>new Option(n,'pg:'+n)));
-      generateBlastWAMessage();refreshAllSearchableSelects();
+      generateBlastWAMessage();
       const modal=document.getElementById('blast-wa-modal');modal.classList.remove('hidden');modal.classList.add('flex');queueIcons();
     }
     function closeBlastWAModal(){const modal=document.getElementById('blast-wa-modal');modal.classList.add('hidden');modal.classList.remove('flex');}
     function generateBlastWAMessage(){
-      const month=Number(document.getElementById('blast-month-select').value),kind=document.getElementById('reminder-kind').value;
-      const model=reminderModel(appState.teamDues,month,duesCutoff(todayID())),period=MONTHS_FULL[month]+' '+duesYear;
-      const personal=kind==='personal',idx=document.getElementById('reminder-person').value;
-      document.getElementById('reminder-person-wrap').hidden=!personal;
-      document.getElementById('reminder-send').hidden=personal;
-      document.getElementById('reminder-share-note').textContent=personal?'Salin pesan dan tempel hanya pada chat pribadi anggota. Pesan tidak dikirim otomatis.':'Periksa daftar nama, pilih grup ICSC di WhatsApp, lalu tekan Kirim. Pesan tidak dikirim otomatis.';
-      const pg=programList().filter(d=>mpStatus(d,mpKey(duesYear,month))==='active'),pgAmounts=pg.map(d=>mpValues(d)[mpKey(duesYear,month)]?.amount||0);document.getElementById('reminder-total').textContent=formatRupiah(model.total+pgAmounts.reduce((a,b)=>a+b,0));
-      document.getElementById('reminder-recorded').textContent=(model.recorded+pgAmounts.filter(n=>n>0).length)+' / '+(model.eligible+pg.length);
-      document.getElementById('blast-unpaid-pill').textContent=String(model.pending+pgAmounts.filter(n=>n===0).length);
-      document.getElementById('reminder-exempt').textContent=String(model.exempt);
-      document.getElementById('reminder-pending-label').textContent=model.future?'Belum setor (mendatang)':'Belum bayar (belum tercatat)';
-      document.getElementById('reminder-period-note').textContent=model.future?'Periode mendatang — bukan tunggakan.':personal?'Pesan personal hanya untuk chat pribadi.':(pg.length?'Ringkasan menghitung keikutsertaan per program (satu anggota bisa terhitung lebih dari sekali). Daftar nama dipisah per kantong.':'Daftar belum bayar hanya berisi anggota yang wajib iuran dan belum memiliki setoran. Periksa nama sebelum membagikan.');
+      const get=id=>document.getElementById(id),today=todayID(),year=Number(today.slice(0,4)),month=Number(today.slice(5,7))-1,period=MONTHS_FULL[month]+' '+year;
       sharePreviewSnapshot=null;
-      const get=id=>document.getElementById(id),recap=kind==='recap',flags=Object.fromEntries(SHARE_OPTIONS.map(k=>[k,get('share-'+k).checked]));
-      get('share-financial').hidden=!recap;get('share-custom-dates').hidden=get('share-range').value!=='custom';get('share-dues-wrap').hidden=recap&&!flags.dues;get('share-dues-summary').hidden=recap&&!flags.dues;get('reminder-period-note').hidden=recap&&!flags.dues;
       get('share-error').hidden=true;get('share-error').textContent='';get('reminder-copy').disabled=false;get('reminder-send').disabled=false;
-      try{if(recap){const today=todayID(),[from,to]=shareRange(get('share-range').value,today,get('share-from').value,get('share-to').value);get('share-range-label').textContent=formatDateID(from)+' – '+formatDateID(to);requireRule(SHARE_OPTIONS.some(k=>flags[k]),'Pilih minimal satu informasi untuk dibagikan.');const flow=shareFinancialModel(appState,from,to);get('blast-wa-textarea').value=shareFinancialMessage(appState,calculateBalances(),flow,flags,shareTimestamp(),flags.dues?shareGroupDues(appState,model,period,month,today):'',today);sharePreviewSnapshot={text:get('blast-wa-textarea').value,today,state:appState};}
-      else get('blast-wa-textarea').value=programReminderAppend(reminderMessage(kind,model,period,formatDateID(todayID()),null,null,null,idx===''?null:model.rows[Number(idx)],!personal&&!appState.teamDues.length&&pg.length>0),kind,month,idx);
-      }catch(e){get('blast-wa-textarea').value='';get('share-range-label').textContent='';get('share-error').hidden=false;get('share-error').textContent=e.message||'Laporan belum dapat dibuat.';get('reminder-copy').disabled=true;get('reminder-send').disabled=true;}
+      get('share-report-period').textContent='Otomatis • '+period+' • transaksi sampai '+formatDateID(today);
+      try{
+        const model=reminderModel(Number(appState.duesYear??duesYear)===year?appState.teamDues||[]:[],month,month),[from,to]=shareRange('month',today),flow=shareFinancialModel(appState,from,to);
+        get('blast-wa-textarea').value=shareFinancialMessage(appState,calculateBalances(),flow,shareTimestamp(),shareGroupDues(appState,model,period,month,today,year),today);
+        sharePreviewSnapshot={text:get('blast-wa-textarea').value,today,state:appState};
+      }catch(e){get('blast-wa-textarea').value='';get('share-error').hidden=false;get('share-error').textContent=e.message||'Laporan belum dapat dibuat.';get('reminder-copy').disabled=true;get('reminder-send').disabled=true;}
     }
     function shareTextForAction(){
       const textarea=document.getElementById('blast-wa-textarea');
       if(busy||!onlineReady){showToast('Muat ulang data sebelum membagikan laporan.','error');return null;}
-      if(document.getElementById('reminder-kind').value==='recap'&&sharePreviewSnapshot){
-        if(sharePreviewSnapshot.state!==appState||sharePreviewSnapshot.today!==todayID()){showToast('Data atau tanggal telah berubah. Perbarui Preview terlebih dahulu.','error');return null;}
-        if(textarea.value===sharePreviewSnapshot.text){textarea.value=textarea.value.replace(/^Per [^\n]+/m,'Per '+shareTimestamp());sharePreviewSnapshot.text=textarea.value;}
-      }
+      if(!sharePreviewSnapshot){showToast('Laporan belum siap. Tutup dan buka kembali Bagikan.','error');return null;}
+      if(sharePreviewSnapshot.state!==appState||sharePreviewSnapshot.today!==todayID()){showToast('Data atau tanggal berubah. Tutup dan buka kembali Bagikan.','error');return null;}
+      if(textarea.value===sharePreviewSnapshot.text){textarea.value=textarea.value.replace(/^Per [^\n]+/m,'Per '+shareTimestamp());sharePreviewSnapshot.text=textarea.value;}
       return textarea.value;
     }
     async function copyBlastWAText(){
@@ -3134,7 +3033,6 @@ function batchDuesApply(source,p,id,today,y){const original=source.teamDues.find
       catch(_){showToast('Tidak dapat menyalin otomatis. Pilih dan salin teks secara manual.','error');}
     }
     function sendDirectToWhatsApp() {
-      if(document.getElementById('reminder-kind').value==='personal')return showToast('Pesan personal hanya untuk chat pribadi. Gunakan Salin Teks.','error');
       const text=shareTextForAction();
       if(text===null)return;
       if(!text.trim())return showToast('Buat preview pesan terlebih dahulu.','error');
@@ -3672,7 +3570,7 @@ function batchDuesApply(source,p,id,today,y){const original=source.teamDues.find
     const BASE_CATEGORIES=['Iuran Rutin','Dana Perusahaan','Konsumsi Rapat','Perlengkapan ATK','Dana Sosial','Operasional Lainnya'];
     function syncCategories(){const list=[...new Set([...BASE_CATEGORIES,...appState.transactions.map(t=>t.category)])];for(const id of ['filter-category','trx-category']){const sel=document.getElementById(id),old=sel.value,filter=id==='filter-category';const options=filter?['ALL',...list,'Saldo Awal','Alokasi Kantong'] : list.filter(x=>!['Saldo Awal','Alokasi Kantong','Koreksi Iuran Anggota','Pemindahan Dana'].includes(x));sel.replaceChildren(...(filter?[]:[new Option('Pilih kategori…','')]),...[...new Set(options)].map(x=>new Option(x==='ALL'?'Semua Kategori':x,x)));if(Array.from(sel.options).some(o=>o.value===old))sel.value=old;}refreshAllSearchableSelects();}
     function defaultDuesMonth(){const current=Number(todayID().slice(0,4));return duesYear<current?11:duesYear>current?0:Number(todayID().slice(5,7))-1;}
-    function syncYearUI(){const sel=document.getElementById('dues-year-select'),current=Number(todayID().slice(0,4));const maxYear=Math.max(2027,current+1);if(sel.options.length!==maxYear-2025+1||sel.options[0]?.value!=='2025'){sel.replaceChildren();for(let y=2025;y<=maxYear;y++)sel.add(new Option(String(y),String(y)));}sel.value=String(duesYear);document.getElementById('dues-title-year').textContent=duesYear;document.getElementById('dues-progress-year').textContent=duesYear;document.querySelectorAll('.dues-period-label').forEach(e=>e.textContent=duesYear);for(const id of ['trx-dues-month','blast-month-select']){const el=document.getElementById(id);Array.from(el.options).forEach(o=>{if(o.value!=='')o.textContent=MONTHS_FULL[Number(o.value)]+' '+duesYear;});if(el.dataset.year!==String(duesYear)){el.value=id==='trx-dues-month'?'':String(defaultDuesMonth());el.dataset.year=String(duesYear);}}
+    function syncYearUI(){const sel=document.getElementById('dues-year-select'),current=Number(todayID().slice(0,4));const maxYear=Math.max(2027,current+1);if(sel.options.length!==maxYear-2025+1||sel.options[0]?.value!=='2025'){sel.replaceChildren();for(let y=2025;y<=maxYear;y++)sel.add(new Option(String(y),String(y)));}sel.value=String(duesYear);document.getElementById('dues-title-year').textContent=duesYear;document.getElementById('dues-progress-year').textContent=duesYear;document.querySelectorAll('.dues-period-label').forEach(e=>e.textContent=duesYear);for(const id of ['trx-dues-month']){const el=document.getElementById(id);Array.from(el.options).forEach(o=>{if(o.value!=='')o.textContent=MONTHS_FULL[Number(o.value)]+' '+duesYear;});if(el.dataset.year!==String(duesYear)){el.value=id==='trx-dues-month'?'':String(defaultDuesMonth());el.dataset.year=String(duesYear);}}
       document.getElementById('dues-year-note').textContent=appState.duesYear===duesYear&&!appState.teamDues.length&&!programList().some(d=>d.start.slice(0,4)<=String(duesYear))?'Belum ada data anggota untuk '+duesYear+'. Saldo kas tetap gabungan.':'Saldo kas gabungan seluruh tahun. Iuran mengikuti periode terpilih.';
     }
     async function changeDuesYear(v){if(busy||exportBusy||!REMOTE||document.querySelector('dialog[open], [id$="-modal"]:not(.hidden)')){syncYearUI();refreshAllSearchableSelects();return;}const y=Number(v);if(!Number.isInteger(y)||y<2025||y>Math.max(2027,Number(todayID().slice(0,4))+1)||y===duesYear)return;duesYear=y;duesExpanded.clear();selectedMemberName=null;closeMemberProfile();duesMonthView=window.matchMedia('(max-width:767px)').matches?defaultDuesMonth():-1;appState={...appState,teamDues:[],duesInherited:false};syncYearUI();syncLegacyArchive();updateDuesBadge();renderProgramCenter();await loadRemote();}
@@ -3915,41 +3813,6 @@ function batchDuesApply(source,p,id,today,y){const original=source.teamDues.find
     function mpSelectAll(){mpClearPayConfirm();const d=programList().find(x=>x.id===mpPayment.programId);mpPayment.periods=[...new Set([...mpPayment.periods,...Array.from({length:12},(_,i)=>mpKey(mpPayment.payYear||duesYear,i)).filter(p=>mpPeriodAvailable(d,p))])];renderProgramProfile();}
     function mpPayTotal(){const n=(Number(mpPayment.amount.replace(/\./g,''))||0)*mpPayment.periods.length;mpSplitHint(mpPayment,n,'mp-split-pay');document.getElementById('mp-pay-total').innerHTML=`<strong>${mpPayment.periods.length} bulan · ${mpMoney(n)}</strong><span class="mp-note">${[...new Set(mpPayment.periods.map(p=>p.slice(0,4)))].sort().map(y=>y+': '+mpPayment.periods.filter(p=>p.startsWith(y+'-')).length+' bln').join(' · ')}</span><span class="mp-note">Tambahan kas: ${mpPayment.recordMode==='cash'?mpMoney(n):'Rp0'}</span>`;}
     async function saveProgramDraft(){if(busy)return;if(mpManage)return saveProgramManagement();const err=document.getElementById('mp-error');try{let p;if(mpPayment){p={...mpPayment,mode:'programPayment',amount:strictTeamRate(mpPayment.amount),pic:textValue(mpPayment.pic,'PIC',100)};requireRule(p.periods.length&&p.confirm&&['status','cash'].includes(p.recordMode),'Pilih bulan, metode dan konfirmasi.');const d=programList().find(x=>x.id===p.programId);requireRule(d&&p.periods.every(k=>mpPeriodAvailable(d,k)),'Bulan tidak tersedia atau sudah memiliki setoran.');if(p.recordMode==='cash'){requireRule(['Tunai','Transfer','Split'].includes(p.method)&&p.date<=todayID(),'Pilih lokasi dan tanggal penerimaan.');Object.assign(p,mpSplitPayload(mpPayment,p.amount*p.periods.length));}}else p=mpEntryPayload();err.textContent='';const summary=p.mode==='programEnroll'?mpDraft.length+' anggota · '+mpDraft.reduce((a,m)=>a+m.programs.length,0)+' program. Total histori '+mpMoney(mpDraft.reduce((a,m)=>a+m.programs.reduce((n,d)=>n+mpTotal(d),0),0))+'. Tambahan kas '+mpMoney(mpDraft.reduce((a,m)=>a+m.programs.filter(d=>d.recordMode==='cash').reduce((n,d)=>n+mpTotal(d),0),0))+'.':p.periods.length+' bulan ('+[...p.periods].sort().map(mpPeriodLabel).join(', ')+') · '+mpMoney(p.amount*p.periods.length)+'. Tambahan kas '+mpMoney(p.recordMode==='cash'?p.amount*p.periods.length:0)+'.';if(!await askConfirm('Periksa sebelum menyimpan',summary+' Pastikan periode, kantong, dan histori telah benar.','Konfirmasi & Simpan'))return;if(await mutate('UPDATE_DUES',p))closeProgramModal();}catch(e){err.textContent=e.message;}}
-    function programReminderAppend(base,kind,month,idx){
-      const all=programList(),period=mpKey(duesYear,month);
-      if(!all.length)return base;
-      const clean=x=>String(x).replace(/[\r\n*_~`\u2028\u2029]/g,' ').replace(/\s+/g,' ').trim();
-      const footer='\n\n📱 Pantau saldo kas melalui *ICSC Pocket*:\nhttps://icsc-pocket.vercel.app/';
-      const contact='Jika sudah membayar tetapi belum tercatat, mohon kirim bukti pembayaran atau konfirmasi ke bendahara. Pencatatan dilakukan oleh bendahara melalui ICSC Pocket.';
-      // Insert program information before the closing notice, never after the link.
-      function append(text,section){
-        let body=text.endsWith(footer)?text.slice(0,-footer.length):text;
-        const pos=body.lastIndexOf('\n\n'+contact);
-        if(pos>=0)body=body.slice(0,pos)+section+body.slice(pos);
-        else body=body+section;
-        return body.trimEnd()+footer;
-      }
-      if(kind==='personal'){
-        const name=idx.startsWith('pg:')?idx.slice(3):appState.teamDues[Number(idx)]?.name;
-        if(!name)return base;
-        const list=all.filter(d=>d.name===name&&mpStatus(d,period)==='active');
-        if(!list.length)return base;
-        return append(base||'Halo '+clean(name)+', berikut informasi iuran '+mpPeriodLabel(period)+'.','\n\n*Program Iuran*\n'+list.map(d=>`${clean(d.pocketName)}: ${mpValues(d)[period]?mpMoney(mpValues(d)[period].amount):period>todayID().slice(0,7)?'Periode mendatang':'Belum ada setoran'}`).join('\n'));
-      }
-      const groups=new Map();
-      for(const d of all.filter(d=>mpStatus(d,period)==='active')){
-        if(!groups.has(d.pocketId))groups.set(d.pocketId,[]);
-        groups.get(d.pocketId).push(d);
-      }
-      if(!groups.size)return base;
-      const future=period>todayID().slice(0,7);
-      const section='\n\n*IURAN PER KANTONG — '+mpPeriodLabel(period)+'*\n'+[...groups.values()].map(list=>{
-        const pending=list.filter(d=>!mpValues(d)[period]);
-        return '\n*'+clean(list[0].pocketName)+'*\n'+(future?'Periode mendatang — bukan tunggakan.':pending.length?'Belum bayar:\n'+pending.map((d,i)=>(i+1)+'. '+clean(d.name)).join('\n'):'Tidak ada anggota yang belum bayar.');
-      }).join('\n');
-      return append(base.replace('*IURAN '+mpPeriodLabel(period).toUpperCase()+'*','*ARSIP IURAN '+mpPeriodLabel(period).toUpperCase()+'*'),section);
-    }
-
     window.addEventListener('DOMContentLoaded', () => {
       setupAccessibleModals();
       setupInAppNavigation();

@@ -435,7 +435,7 @@ html[data-launch="splash"]{background:#002d62}html[data-launch="splash"] body{ba
   <div id="launch-root" aria-label="Pembukaan ICSC Pocket">
     <div id="launch-splash">
       <div aria-hidden="true"></div><div class="launch-brand-center"><img src="./icon-192.png?v=16042" alt="Logo ICSC Pocket" width="100" height="100" fetchpriority="high"><h1 class="launch-wordmark">ICSC <span>Pocket</span></h1><p class="launch-tag">Simple. Secure. Transparent.</p></div>
-      <div class="launch-bottom"><div class="launch-progress" aria-hidden="true"><span></span></div><div role="status">Menyiapkan buku kas Anda...</div><div class="launch-footer">ICSC TEAM<span class="launch-version">V1.6.7.1</span></div></div>
+      <div class="launch-bottom"><div class="launch-progress" aria-hidden="true"><span></span></div><div role="status">Menyiapkan buku kas Anda...</div><div class="launch-footer">ICSC TEAM<span class="launch-version">V1.6.7.2</span></div></div>
     </div>
     <div id="launch-skeleton" aria-label="Memuat dashboard" aria-busy="true">
       <div class="launch-skel-head"><img src="./icon-192.png?v=16042" alt="" width="40" height="40"><strong>ICSC Pocket</strong><div class="launch-head-ghosts" aria-hidden="true"><i class="launch-ghost"></i><i class="launch-ghost"></i><i class="launch-ghost"></i><i class="launch-ghost"></i></div></div>
@@ -2987,23 +2987,22 @@ function batchDuesApply(source,p,id,today,y){const original=source.teamDues.find
     function reminderMessage(kind,model,period,date,stats,pockets,flow,person,omitLegacy=false){
       const url='https://icsc-pocket.vercel.app/';
       const contact='Jika sudah membayar tetapi belum tercatat, mohon kirim bukti pembayaran atau konfirmasi ke bendahara. Pencatatan dilakukan oleh bendahara melalui ICSC Pocket.';
-      const pendingText=model.future?'Belum ada setoran (periode mendatang, bukan tunggakan)':'Belum bayar (belum tercatat)';
-      const status=model.eligible===0?'Tidak ada anggota yang wajib iuran pada periode ini.':model.pending===0?'Terima kasih, seluruh anggota yang wajib iuran sudah memiliki setoran tercatat.':model.future?'Periode ini masih mendatang; belum perlu menagih pembayaran. Daftar di atas hanya informasi.':'Mohon rekan-rekan yang belum membayar dapat melakukan transfer atau setor tunai kepada bendahara. Terima kasih atas kerja samanya. 🙏';
+      const status=model.eligible===0?'Tidak ada anggota yang wajib iuran pada periode ini.':model.pending===0?'Terima kasih, seluruh anggota yang wajib iuran sudah memiliki setoran tercatat.':model.future?'Periode ini masih mendatang (bukan tunggakan); belum perlu menagih pembayaran. Daftar di atas hanya informasi.':'Mohon rekan-rekan yang belum membayar dapat melakukan transfer atau setor tunai kepada bendahara. Terima kasih atas kerja samanya. 🙏';
       if(kind==='personal'){
         if(!person)return '';
         const name=String(person.name).replace(/[\r\n*_~`]/g,' ').trim();
         const info=person.amount>0?'Setoran yang tercatat untuk periode ini: '+formatRupiah(person.amount)+'. Terima kasih.':!person.eligible?'Pada periode ini tidak ada kewajiban iuran.':model.future?'Periode ini masih mendatang; ini hanya informasi, bukan penagihan.':'Saat ini belum ada setoran tercatat untuk periode tersebut. Jika berkenan, silakan berkoordinasi dengan bendahara sesuai waktu yang nyaman.';
-        return `Halo ${name}, izin menyampaikan informasi iuran ICSC periode ${period}.\n\n${info}\n\n${contact}\n\nTerima kasih 🙏\n${url}`;
+        return `Halo ${name}, izin menyampaikan informasi iuran ICSC periode ${period}.\n\n${info}\n\n${contact}\n\nTerima kasih 🙏\n\n📱 Pantau saldo kas melalui *ICSC Pocket*:\n${url}`;
       }
       const names=model.pendingMembers.map((m,i)=>`${i+1}. ${String(m.name).replace(/[\r\n*_~`\u2028\u2029]/g,' ').replace(/\s+/g,' ').trim()}`).join('\n');
       const list=model.pending>0?`\n\n*${model.future?'Daftar belum setor (periode mendatang)':'Daftar belum bayar'} (${model.pending} orang):*\n${names}`:'';
-      const summary=`🔔 *IURAN ${period.toUpperCase()}*\n• Total setoran tercatat: *${formatRupiah(model.total)}*\n• Sudah ada setoran: ${model.recorded}/${model.eligible} anggota\n• ${pendingText}: ${model.pending} anggota\n• Tidak wajib bulan ini: ${model.exempt}${list}\n\n${status}`;
+      const summary=`🔔 *IURAN ${period.toUpperCase()}*${list}\n\n${status}`;
       const cash=kind==='recap'?`💰 *POSISI SALDO SAAT INI (${date})*\n• Total saldo kas: ${formatRupiah(stats.totalSaldo)}\n• Kas Utama: ${formatRupiah(stats.kasUtama)}\n• Total Kantong Dana: ${formatRupiah(stats.totalKantong)}\n${pockets.map(p=>'  • '+p.name+': '+formatRupiah(p.current)).join('\n')||'Belum ada kantong.'}\n\n*ARUS KAS ${period.toUpperCase()}*\n• Pemasukan: +${formatRupiah(flow.income)}\n• Pengeluaran: -${formatRupiah(flow.expense)}\n\n`:'';
-      return `📊 *${kind==='recap'?'UPDATE KAS & IURAN TIM ICSC':'PENGINGAT IURAN TIM ICSC'}*\nPeriode: *${period}*\n━━━━━━━━━━━━━━━━━━━━\n\n${cash}${omitLegacy?'':summary+'\n\n'}${contact}\n\n📱 Pantau saldo kas, mutasi, kantong dan iuran melalui *ICSC Pocket*:\n${url}`;
+      return `📊 *${kind==='recap'?'UPDATE KAS & IURAN TIM ICSC':'PENGINGAT IURAN TIM ICSC'}*\nPeriode: *${period}*\n━━━━━━━━━━━━━━━━━━━━\n\n${cash}${omitLegacy?'':summary+'\n\n'}${contact}\n\n📱 Pantau saldo kas melalui *ICSC Pocket*:\n${url}`;
     }
     function openBlastWAModal() {
       if(busy||!onlineReady)return showToast('Data belum siap.','error');
-      document.getElementById('reminder-kind').value='recap';
+      document.getElementById('reminder-kind').value='reminder';
       const month=document.getElementById('blast-month-select');month.value=String(duesMonthView>=0?duesMonthView:defaultDuesMonth());
       const person=document.getElementById('reminder-person');person.replaceChildren(new Option('Pilih anggota...',''),...appState.teamDues.map((m,i)=>new Option(m.name,String(i))),...Array.from(new Set(programList().map(d=>d.name))).filter(n=>!appState.teamDues.some(m=>m.name===n)).map(n=>new Option(n,'pg:'+n)));
       generateBlastWAMessage();refreshAllSearchableSelects();
@@ -3812,7 +3811,40 @@ function batchDuesApply(source,p,id,today,y){const original=source.teamDues.find
     function mpSelectAll(){mpClearPayConfirm();const d=programList().find(x=>x.id===mpPayment.programId);mpPayment.periods=[...new Set([...mpPayment.periods,...Array.from({length:12},(_,i)=>mpKey(mpPayment.payYear||duesYear,i)).filter(p=>mpPeriodAvailable(d,p))])];renderProgramProfile();}
     function mpPayTotal(){const n=(Number(mpPayment.amount.replace(/\./g,''))||0)*mpPayment.periods.length;mpSplitHint(mpPayment,n,'mp-split-pay');document.getElementById('mp-pay-total').innerHTML=`<strong>${mpPayment.periods.length} bulan · ${mpMoney(n)}</strong><span class="mp-note">${[...new Set(mpPayment.periods.map(p=>p.slice(0,4)))].sort().map(y=>y+': '+mpPayment.periods.filter(p=>p.startsWith(y+'-')).length+' bln').join(' · ')}</span><span class="mp-note">Tambahan kas: ${mpPayment.recordMode==='cash'?mpMoney(n):'Rp0'}</span>`;}
     async function saveProgramDraft(){if(busy)return;if(mpManage)return saveProgramManagement();const err=document.getElementById('mp-error');try{let p;if(mpPayment){p={...mpPayment,mode:'programPayment',amount:strictTeamRate(mpPayment.amount),pic:textValue(mpPayment.pic,'PIC',100)};requireRule(p.periods.length&&p.confirm&&['status','cash'].includes(p.recordMode),'Pilih bulan, metode dan konfirmasi.');const d=programList().find(x=>x.id===p.programId);requireRule(d&&p.periods.every(k=>mpPeriodAvailable(d,k)),'Bulan tidak tersedia atau sudah memiliki setoran.');if(p.recordMode==='cash'){requireRule(['Tunai','Transfer','Split'].includes(p.method)&&p.date<=todayID(),'Pilih lokasi dan tanggal penerimaan.');Object.assign(p,mpSplitPayload(mpPayment,p.amount*p.periods.length));}}else p=mpEntryPayload();err.textContent='';const summary=p.mode==='programEnroll'?mpDraft.length+' anggota · '+mpDraft.reduce((a,m)=>a+m.programs.length,0)+' program. Total histori '+mpMoney(mpDraft.reduce((a,m)=>a+m.programs.reduce((n,d)=>n+mpTotal(d),0),0))+'. Tambahan kas '+mpMoney(mpDraft.reduce((a,m)=>a+m.programs.filter(d=>d.recordMode==='cash').reduce((n,d)=>n+mpTotal(d),0),0))+'.':p.periods.length+' bulan ('+[...p.periods].sort().map(mpPeriodLabel).join(', ')+') · '+mpMoney(p.amount*p.periods.length)+'. Tambahan kas '+mpMoney(p.recordMode==='cash'?p.amount*p.periods.length:0)+'.';if(!await askConfirm('Periksa sebelum menyimpan',summary+' Pastikan periode, kantong, dan histori telah benar.','Konfirmasi & Simpan'))return;if(await mutate('UPDATE_DUES',p))closeProgramModal();}catch(e){err.textContent=e.message;}}
-    function programReminderAppend(base,kind,month,idx){const all=programList(),period=mpKey(duesYear,month);if(!all.length)return base;const clean=x=>String(x).replace(/[\r\n*_~`]/g,' ').trim();if(kind==='personal'){const name=idx.startsWith('pg:')?idx.slice(3):appState.teamDues[Number(idx)]?.name;if(!name)return base;const list=all.filter(d=>d.name===name&&mpStatus(d,period)==='active');if(!list.length)return base;return (base||'Halo '+clean(name)+', berikut informasi iuran '+mpPeriodLabel(period)+'.')+'\n\n*Program Iuran*\n'+list.map(d=>`${clean(d.pocketName)}: ${mpValues(d)[period]?mpMoney(mpValues(d)[period].amount):period>todayID().slice(0,7)?'Periode mendatang':'Belum ada setoran'}`).join('\n');}const groups=new Map();for(const d of all.filter(d=>mpStatus(d,period)==='active')){if(!groups.has(d.pocketId))groups.set(d.pocketId,[]);groups.get(d.pocketId).push(d);}if(!groups.size)return base;return base.replace('*IURAN '+mpPeriodLabel(period).toUpperCase()+'*','*ARSIP IURAN '+mpPeriodLabel(period).toUpperCase()+'*')+'\n\n*IURAN PER KANTONG — '+mpPeriodLabel(period)+'*\n'+[...groups.values()].map(list=>{const pending=list.filter(d=>!mpValues(d)[period]),total=list.reduce((n,d)=>n+(mpValues(d)[period]?.amount||0),0);return '\n*'+clean(list[0].pocketName)+'*\nTotal setoran: '+mpMoney(total)+'\n'+(period>todayID().slice(0,7)?'Periode mendatang — bukan tunggakan.':pending.length?'Belum bayar:\n'+pending.map((d,i)=>(i+1)+'. '+clean(d.name)).join('\n'):'Semua anggota sudah memiliki setoran.');}).join('\n');}
+    function programReminderAppend(base,kind,month,idx){
+      const all=programList(),period=mpKey(duesYear,month);
+      if(!all.length)return base;
+      const clean=x=>String(x).replace(/[\r\n*_~`\u2028\u2029]/g,' ').replace(/\s+/g,' ').trim();
+      const footer='\n\n📱 Pantau saldo kas melalui *ICSC Pocket*:\nhttps://icsc-pocket.vercel.app/';
+      const contact='Jika sudah membayar tetapi belum tercatat, mohon kirim bukti pembayaran atau konfirmasi ke bendahara. Pencatatan dilakukan oleh bendahara melalui ICSC Pocket.';
+      // Insert program information before the closing notice, never after the link.
+      function append(text,section){
+        let body=text.endsWith(footer)?text.slice(0,-footer.length):text;
+        const pos=body.lastIndexOf('\n\n'+contact);
+        if(pos>=0)body=body.slice(0,pos)+section+body.slice(pos);
+        else body=body+section;
+        return body.trimEnd()+footer;
+      }
+      if(kind==='personal'){
+        const name=idx.startsWith('pg:')?idx.slice(3):appState.teamDues[Number(idx)]?.name;
+        if(!name)return base;
+        const list=all.filter(d=>d.name===name&&mpStatus(d,period)==='active');
+        if(!list.length)return base;
+        return append(base||'Halo '+clean(name)+', berikut informasi iuran '+mpPeriodLabel(period)+'.','\n\n*Program Iuran*\n'+list.map(d=>`${clean(d.pocketName)}: ${mpValues(d)[period]?mpMoney(mpValues(d)[period].amount):period>todayID().slice(0,7)?'Periode mendatang':'Belum ada setoran'}`).join('\n'));
+      }
+      const groups=new Map();
+      for(const d of all.filter(d=>mpStatus(d,period)==='active')){
+        if(!groups.has(d.pocketId))groups.set(d.pocketId,[]);
+        groups.get(d.pocketId).push(d);
+      }
+      if(!groups.size)return base;
+      const future=period>todayID().slice(0,7);
+      const section='\n\n*IURAN PER KANTONG — '+mpPeriodLabel(period)+'*\n'+[...groups.values()].map(list=>{
+        const pending=list.filter(d=>!mpValues(d)[period]);
+        return '\n*'+clean(list[0].pocketName)+'*\n'+(future?'Periode mendatang — bukan tunggakan.':pending.length?'Belum bayar:\n'+pending.map((d,i)=>(i+1)+'. '+clean(d.name)).join('\n'):'Tidak ada anggota yang belum bayar.');
+      }).join('\n');
+      return append(base.replace('*IURAN '+mpPeriodLabel(period).toUpperCase()+'*','*ARSIP IURAN '+mpPeriodLabel(period).toUpperCase()+'*'),section);
+    }
 
     window.addEventListener('DOMContentLoaded', () => {
       setupAccessibleModals();

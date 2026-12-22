@@ -463,7 +463,7 @@ html[data-launch="splash"]{background:#002d62}html[data-launch="splash"] body{ba
   <div id="launch-root" aria-label="Pembukaan ICSC Pocket">
     <div id="launch-splash">
       <div aria-hidden="true"></div><div class="launch-brand-center"><img src="./icon-192.png?v=16042" alt="Logo ICSC Pocket" width="100" height="100" fetchpriority="high"><h1 class="launch-wordmark">ICSC <span>Pocket</span></h1><p class="launch-tag">Simple. Secure. Transparent.</p></div>
-      <div class="launch-bottom"><div class="launch-progress" aria-hidden="true"><span></span></div><div role="status">Menyiapkan buku kas Anda...</div><div class="launch-footer">ICSC TEAM<span class="launch-version">V1.6.8.8</span></div></div>
+      <div class="launch-bottom"><div class="launch-progress" aria-hidden="true"><span></span></div><div role="status">Menyiapkan buku kas Anda...</div><div class="launch-footer">ICSC TEAM<span class="launch-version">V1.6.8.9</span></div></div>
     </div>
     <div id="launch-skeleton" aria-label="Memuat dashboard" aria-busy="true">
       <div class="launch-skel-head"><img src="./icon-192.png?v=16042" alt="" width="40" height="40"><strong>ICSC Pocket</strong><div class="launch-head-ghosts" aria-hidden="true"><i class="launch-ghost"></i><i class="launch-ghost"></i><i class="launch-ghost"></i><i class="launch-ghost"></i></div></div>
@@ -4207,7 +4207,7 @@ function smartCorrection_(source,p,id,today){
     btn.addEventListener('click', async () => { if(installed()) return sync(); if(!deferred) return help(); const event=deferred; deferred=null; try { await event.prompt(); await event.userChoice; } catch(e){ help(); } });
     document.getElementById('pwa-close').addEventListener('click',()=>dialog.close());
     if('serviceWorker' in navigator && window.isSecureContext && /^https?:$/.test(location.protocol)) {
-      window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('PWA service worker belum aktif',e)));
+      window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(e=>console.warn('PWA service worker belum aktif',e)));
     }
   })();
 </script>

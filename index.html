@@ -370,6 +370,10 @@ html[data-launch="splash"]{background:#002d62}html[data-launch="splash"] body{ba
 @media(max-width:767px){.hero-bank-card .balance-split{margin-top:14px;padding-top:12px;gap:8px}.hero-bank-card .balance-split>.balance-cell{padding:10px;min-height:70px}}
 /* V1.6.8.11 — collection panel */
 .sr-panel{border:1px solid #c8d7e7;border-radius:14px;min-width:0;background:#f6faff}.sr-panel>summary{cursor:pointer;list-style:none;font-weight:800;color:#075493;display:flex;justify-content:space-between;padding:13px;min-height:44px;align-items:center}.sr-panel>summary::-webkit-details-marker{display:none}.sr-panel[open]>summary span{transform:rotate(90deg)}.sr-content{padding:0 12px 12px;display:grid;gap:10px;min-width:0}.sr-row{display:grid;gap:7px;border:1px solid #d4e0eb;border-left:4px solid var(--mp-accent,#075493);background:white;border-radius:12px;padding:12px;min-width:0;overflow-wrap:anywhere}.sr-row header{display:flex;justify-content:space-between;align-items:start;gap:8px;flex-wrap:wrap}.sr-row strong{font-size:15px}.sr-row .sr-amount{color:#9a3412;font-weight:800}.sr-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sr-actions button{min-height:44px;white-space:normal}.sr-list-grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}.sr-message{width:100%;min-height:180px;resize:vertical;border:1px solid #c8d7e7;border-radius:10px;padding:12px;font:inherit}.sr-content [hidden]{display:none!important}
+/* Search: native dialog, same brand and spacing, no extra tab. */
+.qs-trigger{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #9eb8cf;border-radius:13px;background:#f1f7fc;color:#075493;flex:none}.qs-trigger svg{width:21px;height:21px}.qs-trigger:hover{background:#e4f0fc}
+#qs-dialog{position:fixed;inset:0;margin:auto;width:min(94vw,600px);max-height:88dvh;overflow:auto;background:#fff;color:#142e49;border:1px solid #c8d7e7;border-radius:19px;padding:0;box-shadow:0 18px 55px #12355735}#qs-dialog::backdrop{background:#102c4970}.qs-shell{display:grid;gap:12px;padding:16px;min-width:0}.qs-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.qs-head h2{font-size:20px;font-weight:800;color:#002d62}.qs-close,.qs-quick-grid button,#qs-paging button{min-height:44px;border:1px solid #b7cede;border-radius:10px;padding:8px 12px;background:#f5f9fd;color:#075493;font-weight:700}.qs-close{width:44px;font-size:23px}.qs-controls{display:grid;gap:5px;min-width:0}.qs-controls label{font-size:13px;font-weight:700}.qs-controls input,.qs-controls select{min-width:0;width:100%;min-height:44px;border:1px solid #a9bed0;border-radius:11px;padding:10px 12px;background:#fff;color:#142e49;font-size:16px}.qs-controls label:not(:first-child){margin-top:5px}#qs-count,#qs-quick p{font-size:12px;color:#506477;line-height:1.5}#qs-quick h3{font-size:14px;font-weight:800;margin-bottom:8px}.qs-quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.qs-quick-grid button{overflow-wrap:anywhere}#qs-quick p{margin-top:9px}#qs-results{display:grid;gap:7px}.qs-result{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;min-width:0;width:100%;min-height:64px;border:1px solid #d4e0eb;background:white;border-radius:12px;padding:10px 12px;color:#142e49}.qs-result:hover{background:#f0f7fd}.qs-result-main{min-width:0;display:grid;gap:3px;overflow-wrap:anywhere}.qs-result-main small{font-size:11px;color:#075493;font-weight:750}.qs-result-main strong{font-size:14px}.qs-result-main>span{font-size:12px;color:#506477}.qs-result-action{font-size:12px;font-weight:750;color:#075493;flex-shrink:0;max-width:32%;overflow-wrap:anywhere}#qs-paging{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px}#qs-dialog [hidden]{display:none!important}#qs-paging button:disabled{opacity:.45}#qs-dialog :focus-visible,.qs-trigger:focus-visible{outline:2px solid #005ca9;outline-offset:2px}@media(max-width:360px){.qs-shell{padding:12px}.app-header .icsc-header-actions .qs-trigger{width:40px;min-width:40px;height:44px}.app-header .icsc-brand>div:nth-child(2)>div>span:first-child{font-size:14px}.app-header .icsc-header-layout{padding-inline:10px}.qs-result{padding:9px;gap:6px}}
+.mp-page-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 0;color:#475569;font-size:.82rem}.mp-page-nav>div{display:flex;gap:8px;flex-wrap:wrap}.mp-page-nav button:disabled{opacity:.5;cursor:not-allowed}
 </style>
 
 <style id="multi-pocket-style">
@@ -459,13 +463,59 @@ html[data-launch="splash"]{background:#002d62}html[data-launch="splash"] body{ba
 </style>
 <style id="member-management-79-style">
 .mp-unified-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin-top:8px}.mp-unified-card{display:flex!important;flex-direction:column;align-items:flex-start!important;gap:5px;text-align:left;min-width:0;white-space:normal!important;overflow-wrap:anywhere;min-height:96px}.mp-unified-card small,.mp-unified-card span{font-size:.78rem;line-height:1.4}.mp-unified-card.mp-current{background:#e6f2ff!important;border:2px solid #005ca9!important;color:#002d62!important}.mp-unified-card.mp-inactive-card{background:#f1f3f5!important;color:#55616d!important;border-color:#9da7b0!important}.mp-rate-line{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #dbe5ef}.mp-rate-line small{display:block;font-size:.75rem;color:#526a7b}.mp-rate-line input{width:100%;min-width:0;padding:10px;border:1px solid #9aafc2;border-radius:10px;background:white;color:#142c43}.mp-rate-review{min-width:0}.mp-unified .mp-note{overflow-wrap:anywhere}@media(max-width:767px){.mp-profile-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mp-profile-actions .mp-btn{min-height:44px;overflow-wrap:normal;word-break:normal}}
+</style>
+<style id="icsc-uiux-1690">
+/* Keep the existing routing, modal IDs and responsive ledger; restyle the shell. */
+body{background:#f3f6fa}
+.app-header{background:#fff}
+#app-main{padding-top:16px}
+#app-main .home-overview{gap:16px}
+.home-primary,.home-secondary{gap:12px}
+.hero-bank-card{border-radius:20px;background:linear-gradient(125deg,#063866,#005da8);box-shadow:0 4px 12px #0638661a}
+.quick-actions{border-radius:16px;background:#fff;padding:10px;gap:4px;border:1px solid #dce6f0}
+.quick-actions button{background:transparent;border:0;box-shadow:none;min-width:0;padding:8px 3px}
+.quick-actions button>div{border-radius:12px;width:40px;height:40px;background:#e9f3ff;color:#005ca9}
+.quick-actions button:nth-child(2)>div{background:#fff0f2;color:#a61d42}
+.quick-actions button>span{color:#17344f;font-size:11px;font-weight:700;word-break:normal;overflow-wrap:normal}
+.home-kpis>div{border-radius:16px;box-shadow:none}
+.app-status,.period-picker{border-radius:14px}
+@media(min-width:1200px){
+ body{padding-left:218px}
+ .app-header{margin-left:-218px;width:calc(100% + 218px);backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ .app-header .icsc-header-layout{max-width:none;min-height:70px;grid-template-rows:auto;padding:10px 24px}
+ .app-header .icsc-desktop-nav{position:fixed;left:0;top:70px;bottom:0;width:218px;display:flex!important;flex-direction:column;align-items:stretch;justify-content:flex-start;background:white;border:0;border-right:1px solid #dce6f0;border-radius:0;padding:18px 12px;gap:6px;overflow:auto}
+ .app-header .desk-nav-btn{justify-content:flex-start;min-height:48px;padding:10px 12px;font-size:13px;font-weight:650}
+ .app-header .desk-nav-btn[aria-current=page]{background:#e6f1fc;color:#005ca9;box-shadow:none}
+ .app-header .desk-nav-btn[aria-current=page]>span:first-child{background:#d4e7fb;color:#005ca9}
+}
+@media(max-width:767px){
+ #app-main{padding-top:12px!important}
+ #app-main .home-overview{gap:10px}
+ .hero-bank-card{padding:16px 14px;flex:none}
+ .quick-actions{padding:7px 4px}
+ .quick-actions button{min-height:68px}
+ .quick-actions button>span{font-size:10.5px}
+ .mp-toolbar,.mp-actions{gap:8px}
+}
+/* Outcome status is non-blocking, not a second transaction confirmation. */
+.motion-toast[data-result]{border-radius:16px;align-items:flex-start;border-left-width:4px}
+.motion-toast[data-result] .toast-symbol{width:48px;height:48px;flex:none;position:relative;animation:icsc-result-pop .36s ease-out both}
+.motion-toast[data-result] .toast-copy strong,.motion-toast[data-result] .toast-copy span{display:block}
+.motion-toast[data-result] .toast-copy span{margin-top:4px}
+.motion-toast[data-result] .toast-copy .toast-amount{font-size:20px;font-weight:800;color:#146c48;line-height:1.25;margin-top:7px;font-variant-numeric:tabular-nums}
+.motion-toast .toast-receipt{display:inline-flex;align-items:center;min-height:44px;color:#005ca9;background:#eef6ff;border:1px solid #b5d2ee;border-radius:10px;font-size:12px;font-weight:750;padding:8px 12px;margin-top:9px}
+.motion-toast[data-result=saved] .outcome-stroke,.motion-toast[data-result=failed] .outcome-stroke{stroke-dasharray:44;stroke-dashoffset:44;animation:icsc-outcome-draw .46s .12s ease-out forwards}
+@keyframes icsc-outcome-draw{to{stroke-dashoffset:0}}
+#saving-overlay>div{border-radius:20px;padding:26px 22px}
+#saving-overlay .icsc-spinner{width:49px;height:49px;margin-bottom:14px}
+@media(prefers-reduced-motion:reduce){.motion-toast .outcome-stroke{animation:none!important;stroke-dashoffset:0!important}.motion-toast[data-result] .toast-symbol{animation:none!important}}
 </style></head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-sky-200 selection:text-blue-950">
   <!-- Initial loading UI: rendered before external scripts; never displays unverified balances. -->
   <div id="launch-root" aria-label="Pembukaan ICSC Pocket">
     <div id="launch-splash">
       <div aria-hidden="true"></div><div class="launch-brand-center"><img src="./icon-192.png?v=16042" alt="Logo ICSC Pocket" width="100" height="100" fetchpriority="high"><h1 class="launch-wordmark">ICSC <span>Pocket</span></h1><p class="launch-tag">Simple. Secure. Transparent.</p></div>
-      <div class="launch-bottom"><div class="launch-progress" aria-hidden="true"><span></span></div><div role="status">Menyiapkan buku kas Anda...</div><div class="launch-footer">ICSC TEAM<span class="launch-version">V1.6.8.11</span></div></div>
+      <div class="launch-bottom"><div class="launch-progress" aria-hidden="true"><span></span></div><div role="status">Menyiapkan buku kas Anda...</div><div class="launch-footer">ICSC TEAM<span class="launch-version">V1.6.9.0</span></div></div>
     </div>
     <div id="launch-skeleton" aria-label="Memuat dashboard" aria-busy="true">
       <div class="launch-skel-head"><img src="./icon-192.png?v=16042" alt="" width="40" height="40"><strong>ICSC Pocket</strong><div class="launch-head-ghosts" aria-hidden="true"><i class="launch-ghost"></i><i class="launch-ghost"></i><i class="launch-ghost"></i><i class="launch-ghost"></i></div></div>
@@ -587,7 +637,7 @@ html[data-launch="splash"]{background:#002d62}html[data-launch="splash"] body{ba
       </nav>
 
       <!-- Top Right Actions -->
-      <div class="flex items-center gap-2 icsc-header-actions">
+      <div class="flex items-center gap-2 icsc-header-actions"><button id="qs-trigger" type="button" onclick="openQuickSearch()" class="qs-trigger" aria-label="Cari anggota, kantong atau transaksi" title="Cari"><i data-lucide="search" aria-hidden="true"></i></button>
         <button onclick="openMigrationModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-slate-700 text-xs font-bold transition cursor-pointer" title="Setup Saldo Awal & Centang Iuran Lalu">
           <i data-lucide="database-backup" class="w-3.5 h-3.5 text-blue-700"></i>
           <span>Migrasi Awal</span>
@@ -603,6 +653,7 @@ html[data-launch="splash"]{background:#002d62}html[data-launch="splash"] body{ba
       </div>
     </div>
   </header>
+<dialog id="qs-dialog" aria-labelledby="qs-title" onclose="qsClear()"><div class="qs-shell"><header class="qs-head"><h2 id="qs-title">Pencarian</h2><button class="qs-close" type="button" onclick="qsClose()" aria-label="Tutup pencarian">×</button></header><div class="qs-controls"><label for="qs-input">Cari anggota, kantong, transaksi atau struk</label><input id="qs-input" type="search" maxlength="120" placeholder="Nama, tanggal, nominal, ID…" oninput="qsRender(true)" autocomplete="off"><label for="qs-kind">Kategori</label><select id="qs-kind" onchange="qsRender(true)"><option value="all">Semua</option><option value="member">Anggota</option><option value="pocket">Kantong</option><option value="transaction">Transaksi / Struk</option></select></div><p id="qs-count" role="status" tabindex="-1"></p><div id="qs-quick"><h3>Akses cepat</h3><div class="qs-quick-grid"><button type="button" onclick="qsQuick('income')">Catat uang masuk</button><button type="button" onclick="qsQuick('expense')">Catat pengeluaran</button><button type="button" onclick="qsQuick('dues')">Program iuran</button><button type="button" onclick="qsQuick('statement')">Laporan kas</button></div><p>Arsip iuran mengikuti tahun yang sedang dimuat. Transaksi mencakup data kas yang telah dimuat.</p></div><div id="qs-results"></div><div id="qs-paging" hidden><button type="button" id="qs-prev" onclick="qsChangePage(-1)">Sebelumnya</button><span id="qs-page"></span><button type="button" id="qs-next" onclick="qsChangePage(1)">Berikutnya</button></div></div></dialog>
 
   <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-2"><div class="year-strip period-picker"><div class="period-identity"><span class="period-icon" aria-hidden="true"><i data-lucide="calendar-days"></i></span><div class="period-copy"><label for="dues-year-select">Periode</label><span>Pilih tahun pencatatan anggota</span></div></div><div class="period-select-wrap"><select id="dues-year-select" onchange="changeDuesYear(this.value)" aria-label="Tahun iuran" aria-describedby="dues-year-note"><option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option></select><i data-lucide="chevron-down" aria-hidden="true"></i></div><div class="period-note"><i data-lucide="info" aria-hidden="true"></i><span id="dues-year-note" role="status">Saldo kas gabungan seluruh tahun. Iuran mengikuti periode terpilih.</span></div></div></div>
   <!-- ========================================================= -->
@@ -668,17 +719,13 @@ html[data-launch="splash"]{background:#002d62}html[data-launch="splash"] body{ba
               </div>
               <span class="text-[10px] font-bold text-white">Pengeluaran</span>
             </button>
-            <button onclick="openBlastWAModal()" aria-label="Bagikan laporan ke grup WhatsApp" title="Bagikan ke Grup WhatsApp" class="flex flex-col items-center gap-1.5 py-2 rounded-2xl bg-white/10 hover:bg-white/20 transition cursor-pointer">
-              <div class="w-8 h-8 rounded-full bg-[#087C43] text-white flex items-center justify-center">
-                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-brand-icon="whatsapp"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.768.966-.942 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.174.198-.298.297-.497.1-.198.05-.372-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.009-.372-.011-.57-.011-.198 0-.52.074-.793.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.199 2.096 3.2 5.078 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26C2.17 6.44 6.6 2.01 12.054 2.01a9.82 9.82 0 0 1 6.988 2.9 9.825 9.825 0 0 1 2.893 6.994c-.003 5.448-4.437 9.881-9.885 9.881M20.463 3.488A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.143 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.684 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.481-8.413Z"/></svg>
-              </div>
-              <span class="text-[10px] font-bold text-white">Bagikan</span>
+            <button type="button" onclick="openFundTransfer()" class="flex flex-col items-center gap-1.5 rounded-2xl cursor-pointer">
+              <div class="flex items-center justify-center"><i data-lucide="arrow-left-right" class="w-5 h-5"></i></div>
+              <span>Pindahkan Dana</span>
             </button>
-            <button onclick="openMigrationModal()" class="flex flex-col items-center gap-1.5 py-2 rounded-2xl bg-white/10 hover:bg-white/20 transition cursor-pointer">
-              <div class="w-8 h-8 rounded-full bg-white/15 text-sky-200 flex items-center justify-center">
-                <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
-              </div>
-              <span class="text-[10px] font-bold text-white">Setup Awal</span>
+            <button type="button" onclick="openStatement()" class="flex flex-col items-center gap-1.5 rounded-2xl cursor-pointer">
+              <div class="flex items-center justify-center"><i data-lucide="file-text" class="w-5 h-5"></i></div>
+              <span>Laporan Kas</span>
             </button>
           </div>
         </div>
@@ -2783,7 +2830,7 @@ function applyLedgerActionCore_(source,action,p,id,today){
           if(!await askConfirm('Konfirmasi pembayaran',d.name+' · '+d.pocketName+' · '+p.periods.map(mpPeriodLabel).join(', ')+' · '+formatRupiah(total)+'. Pastikan seluruh uang sudah diterima.','Lanjut ke PIN'))return;
           if(rev!==revisionToken)return showToast('Data berubah. Tutup form dan buka kembali sebelum menyimpan.','error');
           const file=document.getElementById('trx-receipt-file').files[0];if((file||p.adjustReason)&&!programReceiptReady)return showToast('Perbarui backend untuk lampiran atau penyesuaian program.','error');
-          if(await mutate('UPDATE_DUES',p,file)){lastTransactionPIC=p.pic;closeTransactionModal();const ref=lastCommittedRequest,first=appState.transactions.find(t=>t.duesProgramId===p.programId&&programReceiptRef_(t)===ref);if(ref&&first)openReceiptModal(first.id);}
+          if(await mutate('UPDATE_DUES',p,file)){lastTransactionPIC=p.pic;closeTransactionModal();}
         }catch(ex){showToast(ex.message,'error');}return;
       }
       if(type==='Masuk'&&trxIsDues&&!member){const trigger=document.getElementById('ss-trigger-trx-dues-member');trigger?.setAttribute('aria-invalid','true');trigger?.focus({preventScroll:false});return showToast('Pilih anggota pembayar iuran terlebih dahulu.','error');}
@@ -2795,7 +2842,7 @@ function applyLedgerActionCore_(source,action,p,id,today){
       const file=document.getElementById('trx-receipt-file').files[0];
       if(payload.type==='Masuk'&&!payload.duesMember&&similarIncome_(appState.transactions,payload)&&!await askConfirm('Pemasukan serupa sudah tercatat','Periksa riwayat. Lanjutkan hanya jika ini penerimaan uang yang benar-benar berbeda.','Tetap catat'))return;
       if(currentRevision!==revisionToken)return showToast('Data berubah. Buka ulang form.','error');
-      if(await mutate('ADD_TRANSACTION',payload,file)){lastTransactionPIC=payload.pic;closeTransactionModal();const ref=lastCommittedRequest,row=appState.transactions.find(t=>t.id==='TRX-'+ref||t.splitGroup==='TRX-'+ref);if(ref&&row)openReceiptModal(row.id);}
+      if(await mutate('ADD_TRANSACTION',payload,file)){lastTransactionPIC=payload.pic;closeTransactionModal();}
     }
 
     // =========================================================
@@ -3509,6 +3556,7 @@ function batchDuesApply(source,p,id,today,y){const original=source.teamDues.find
         }
       });
 
+      if(tabName==='iuran')renderProgramCenter();
       const activeView=document.getElementById('view-'+tabName);if(activeView){activeView.classList.remove('motion-view-in');if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){void activeView.offsetWidth;activeView.classList.add('motion-view-in');}}
       if (tabName === 'opname') initOpnameDefaults();
       window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth' });
@@ -3739,14 +3787,26 @@ function batchDuesApply(source,p,id,today,y){const original=source.teamDues.find
       showToast('File PDF laporan kas berhasil diunduh!', 'success');
     }
 
-    function showToast(message, type = 'success', result = '') {
+    function showToast(message, type = 'success', result = '', receipt = null) {
       const container=document.getElementById('toast-container'),toast=document.createElement('div');
       const error=type==='error', config={saved:['Berhasil disimpan','check-circle-2'],failed:['Gagal menyimpan','x-circle'],unknown:['Penyimpanan belum terkonfirmasi','alert-triangle'],refresh:['Data perlu dimuat ulang','refresh-cw']}[result];toast.className='motion-toast';toast.dataset.type=error?'error':'success';if(config)toast.dataset.result=result;
       toast.innerHTML=`<span class="toast-symbol w-5 h-5" aria-hidden="true"><i data-lucide="${config?config[1]:error?'alert-circle':'check-circle-2'}" class="w-5 h-5"></i></span><div class="toast-copy" role="${error?'alert':'status'}"><strong>${config?config[0]:error?'Perhatian':'Informasi'}</strong><span></span></div><button type="button" class="toast-close" aria-label="Tutup notifikasi"><i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i></button>`;
       toast.querySelector('.toast-copy span').textContent=String(message);
-      toast.querySelector('button').onclick=()=>toast.remove();container.appendChild(toast);queueIcons();
+      toast.querySelector('button').onclick=()=>toast.remove();
+      if(result==='saved'||result==='failed'){
+        const path=result==='saved'?'<path class="outcome-stroke" d="M5 12l4 4L19 6"/>':'<path class="outcome-stroke" d="M7 7l10 10M17 7L7 17"/>';
+        toast.querySelector('.toast-symbol').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>';
+      }
+      if(result==='saved'&&receipt){
+        const copy=toast.querySelector('.toast-copy'),amount=document.createElement('span'),button=document.createElement('button');
+        amount.className='toast-amount';amount.textContent=receipt.amount;
+        button.type='button';button.className='toast-receipt';button.textContent='Lihat Struk';
+        button.onclick=()=>{if(busy)return;toast.remove();openReceiptModal(receipt.id);};
+        copy.append(amount,button);
+      }
+      container.appendChild(toast);queueIcons();
       // Errors stay visible until dismissed; success does not steal focus.
-      if(!error)setTimeout(()=>{if(!toast.matches(':focus-within'))toast.remove();},result==='saved'?8000:6000);
+      if(!error)setTimeout(()=>{if(!toast.matches(':focus-within'))toast.remove();},receipt?15000:result==='saved'?8000:6000);
       while(container.children.length>4)container.firstElementChild.remove();
     }
 
@@ -3767,7 +3827,7 @@ function batchDuesApply(source,p,id,today,y){const original=source.teamDues.find
     function legacyArchiveOpen(){return document.getElementById('legacy-dues-archive')?.hidden===false;}
     function syncLegacyArchive(){const btn=document.getElementById('legacy-archive-entry');if(btn)btn.hidden=!legacyArchiveAvailable();if(!legacyArchiveAvailable()&&legacyArchiveOpen())closeLegacyArchive();}
     function openLegacyArchive(){if(!onlineReady||!legacyArchiveAvailable())return showToast('Tidak ada arsip iuran pada periode ini.','error');switchTab('iuran');document.getElementById('program-center').hidden=true;document.getElementById('legacy-dues-archive').hidden=false;renderDuesMatrix();renderMemberOverview();queueNavigationArm();document.getElementById('legacy-dues-archive').scrollIntoView({block:'start'});}
-    function closeLegacyArchive(){if(selectedMemberName!==null)closeMemberProfile();document.getElementById('legacy-dues-archive').hidden=true;document.getElementById('program-center').hidden=false;queueNavigationArm();}
+    function closeLegacyArchive(){if(selectedMemberName!==null)closeMemberProfile();document.getElementById('legacy-dues-archive').hidden=true;document.getElementById('program-center').hidden=false;renderProgramCenter();queueNavigationArm();}
     function refreshAllUI() {
       syncLegacyArchive();
       updateDuesBadge();
@@ -3828,9 +3888,23 @@ function batchDuesApply(source,p,id,today,y){const original=source.teamDues.find
     function pendingWrite_(){try{return globalThis.sessionStorage?.getItem(PENDING_WRITE_KEY)||pendingWriteMemory;}catch(e){return pendingWriteMemory;}}
     function setPendingWrite_(id){pendingWriteMemory=id;try{if(id)globalThis.sessionStorage?.setItem(PENDING_WRITE_KEY,id);else globalThis.sessionStorage?.removeItem(PENDING_WRITE_KEY);}catch(e){}}
     function acknowledgePendingWrite_(){const id=pendingWrite_();if(!id)return true;if(!globalThis.confirm?.('Penyimpanan sebelumnya belum pasti (ID '+id+'). Periksa riwayat dan saldo setelah muat ulang. Apakah Anda sudah memeriksanya dan ingin melanjutkan pencatatan baru?'))return false;setPendingWrite_('');return true;}
+    function committedReceipt_(action,p,id,state){
+      try{
+        const rows=state.transactions||[],ref='TRX-'+id;
+        let raw=null;
+        if(action==='ADD_TRANSACTION')raw=rows.find(t=>t.id===ref||t.splitGroup===ref);
+        else if(action==='TRANSFER_FUNDS')raw=rows.find(t=>t.id===ref+'-MOVE-OUT');
+        else if(action==='UPDATE_DUES'&&p.mode==='programPayment')raw=rows.find(t=>t.duesProgramId===p.programId&&programReceiptRef_(t)===id);
+        if(!raw)return null;
+        const identity=linkedIdentity_(raw),program=programReceiptGroup_(state,raw),grouped=logicalHistory_(rows).find(t=>t.id===raw.id||(identity&&t.groupKind===identity.kind&&t.groupRef===identity.ref));
+        const logical=raw.duesProgramId?program:identity?grouped:(grouped||raw);
+        if(!logical||logical.groupIssue||!Number.isSafeInteger(logical.amount)||logical.amount<=0)return null;
+        return {id:raw.id,amount:formatRupiah(logical.amount)};
+      }catch(e){return null;}
+    }
     async function mutate(action,payload,file){lastCommittedRequest='';if(busy||!onlineReady||!REMOTE||!pinReady){showToast('Perubahan diblokir. Koneksi dan PIN backend harus siap.','error','failed');return false;}if(!acknowledgePendingWrite_())return false;busy=true;let sent=false,confirmed=false,auth=null;const id=globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
       try{auth=await askTreasurerPIN(action,payload);if(!auth)return false;statusText('Menyimpan…');setSavingUI(true,file?'Menyiapkan lampiran bukti…':'Memproses perubahan…');await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));if(file)payload.receipt=await readReceipt(file);if(action==='CHANGE_PIN')payload.newPin=auth.newPin;
-        setSavingUI(true,'Mengirim data dan menunggu konfirmasi Google Sheets…');setPendingWrite_(id);sent=true;const r=await apiCall(action,payload,id,auth.pin);confirmed=true;setPendingWrite_('');if(r.security?.protocol!==PIN_PROTOCOL||r.security.multiYear!==true||r.state.duesYear!==duesYear)throw new Error('Backend tidak mendukung otorisasi PIN.');appState=r.state;revisionToken=r.revision;pinReady=r.security.configured===true&&r.security.locations===true&&r.security.duesReconciliation===true&&r.security.multiYear===true&&r.state.duesYear===duesYear;refreshAllUI();lastCommittedRequest=id;statusText('Online • Google Sheets • tersimpan • PIN Protected');showToast(saveSuccessMessage(action,payload),'success','saved');return true;
+        setSavingUI(true,'Mengirim data dan menunggu konfirmasi Google Sheets…');setPendingWrite_(id);sent=true;const r=await apiCall(action,payload,id,auth.pin);confirmed=true;setPendingWrite_('');if(r.security?.protocol!==PIN_PROTOCOL||r.security.multiYear!==true||r.state.duesYear!==duesYear)throw new Error('Backend tidak mendukung otorisasi PIN.');appState=r.state;revisionToken=r.revision;pinReady=r.security.configured===true&&r.security.locations===true&&r.security.duesReconciliation===true&&r.security.multiYear===true&&r.state.duesYear===duesYear;refreshAllUI();lastCommittedRequest=id;statusText('Online • Google Sheets • tersimpan • PIN Protected');showToast(saveSuccessMessage(action,payload),'success','saved',committedReceipt_(action,payload,id,appState));return true;
       }catch(e){const result=classifySaveFailure(sent,e.code,confirmed);if(sent&&result!=='unknown')setPendingWrite_('');if(result==='unknown'||result==='refresh'){onlineReady=false;statusText('Perlu muat ulang dan periksa data sebelum mengulangi.');}else{if(e.code==='PIN_NOT_CONFIGURED'){pinReady=false;document.getElementById('pin-change-btn').classList.add('hidden');}statusText('Online • perubahan ditolak');}const message=confirmed?'Server mengonfirmasi penyimpanan, tetapi tampilan belum berhasil diperbarui. Muat ulang data.':result==='unknown'?'Jangan ulangi transaksi. Muat ulang dan periksa riwayat terlebih dahulu. ID: '+id+'. '+(e.message||''):result==='refresh'?'Data telah berubah. Muat ulang dan periksa sebelum mencoba lagi.':(e.message||'Perubahan tidak tersimpan. Periksa data dan coba kembali.');showToast(message,'error',result);return confirmed;}finally{if(auth){auth.pin='';auth.newPin='';}delete payload.newPin;busy=false;setSavingUI(false);}}
     function setupAccessibleModals(){
       const modals=[...document.querySelectorAll('[id$="-modal"]')].filter(m=>m.id!=='transaction-modal');
@@ -4035,21 +4109,43 @@ function batchDuesApply(source,p,id,today,y){const original=source.teamDues.find
     function mpMatrixIcon(kind){const [mark,label]=({paid:['✓','Ada setoran'],unpaid:['','Belum bayar'],inactive:['—','Tidak wajib / tidak ikut'],future:['…','Belum jatuh tempo']})[kind];return `<span class="mp-mark ${kind}" role="img" aria-label="${label}" title="${label}">${mark}</span>`;}
     function mpMatrixLegend(){return `<div class="mp-matrix-legend" aria-label="Keterangan status iuran">${['paid','unpaid','inactive','future'].map(k=>`<span>${mpMatrixIcon(k)}${({paid:'Ada setoran',unpaid:'Belum bayar',inactive:'Tidak wajib',future:'Mendatang'})[k]}</span>`).join('')}</div>`;}
     function mpMatrixIdentity(d){return `<span class="mp-name">${escapeHTML(d.name)}</span><span class="mp-pocket-tag">${escapeHTML(d.pocketName)}</span><small class="mp-person-meta">${mpMoney(d.rate)}/bln · ${d.status==='stopped'?'Nonaktif (Berhenti)':mpStatusLabel(d.status)}</small>`;}
-    function renderProgramCenter(){
+    // V1.6.8.13: bound DOM work; summaries continue to use all matching rows.
+    const MP_PAGE_SIZE=25;
+    let mpPage=0,mpPageKey='',mpPageState=null;
+    function mpChangePage(delta){
+      mpPage=Math.max(0,mpPage+delta);renderProgramCenter(true);
+      const count=document.getElementById('mp-page-count');
+      if(count){count.focus({preventScroll:true});count.scrollIntoView({block:'nearest',behavior:'auto'});}
+    }
+    function renderProgramCenter(pageOnly=false){
       const root=document.getElementById('program-center');if(!root)return;
       const all=programList(),filter=document.getElementById('mp-filter'),prev=filter.value||'all',groups=new Map();
       for(const d of all)groups.set(d.pocketId,d.pocketName);
       const options=[['all','Semua program'],...groups],optionHTML=options.map(v=>`<option value="${escapeHTML(v[0])}">${escapeHTML(v[1])}</option>`).join('');
       if(filter.innerHTML!==optionHTML)filter.innerHTML=optionHTML;
       filter.value=options.some(v=>v[0]===prev)?prev:'all';
-      const search=document.getElementById('mp-search').value.trim().toLowerCase(),year=duesYear,model=mpMatrixModel_(all,appState.pockets||[],year,filter.value,search,todayID().slice(0,7)),list=model.rows;
+      const el=document.getElementById('mp-results'),overview=document.getElementById('mp-overview');
+      // Keep selector options synchronized, but skip heavy matrix work on hidden tabs.
+      if(root.hidden||document.getElementById('view-iuran')?.classList.contains('hidden')){el.innerHTML='';overview.innerHTML='';mpPageState=null;return;}
+      const search=document.getElementById('mp-search').value.trim().toLowerCase(),year=duesYear,current=todayID().slice(0,7);
+      const key=JSON.stringify([year,filter.value,search,current]);
+      if(mpPageState!==appState||mpPageKey!==key){mpPage=0;mpPageKey=key;mpPageState=appState;}
+      const model=mpMatrixModel_(all,appState.pockets||[],year,filter.value,search,current),list=model.rows;
+      const pages=Math.max(1,Math.ceil(list.length/MP_PAGE_SIZE));
+      mpPage=Math.min(mpPage,pages-1);
+      const visible=list.slice(mpPage*MP_PAGE_SIZE,(mpPage+1)*MP_PAGE_SIZE);
       document.getElementById('mp-overview').innerHTML=`<div class="mp-stat"><div><small>Anggota · ${year}</small><strong>${model.memberCount}</strong></div><div><small>Aktif saat ini / histori</small><strong>${model.active} / ${list.length}</strong></div><div><small>Total setoran · ${year}</small><strong>${mpMoney(model.total)}</strong></div></div>`;
-      const el=document.getElementById('mp-results');
-      if(document.getElementById('sr-panel')?.open)srRender(true);
+      if(pageOnly!==true&&document.getElementById('sr-panel')?.open)srRender(true);
       if(!Array.isArray(appState.duesPrograms)){el.innerHTML='<p class="mp-note">Perbarui backend untuk mengaktifkan Program Iuran.</p>';return;}
       if(!list.length){el.innerHTML='<p class="mp-note">Belum ada program pada periode ini. Tambahkan anggota atau program baru.</p>';return;}
       const mobile=duesMobile();
-      el.innerHTML=mpMatrixLegend()+(mobile?`<div class="mp-mobile-list">${list.map(d=>`<article class="mp-membercard mp-colored ${d.inactive?'mp-person-inactive':''}" style="${d.style}"><div class="mp-line"><div>${mpMatrixIdentity(d)}</div><button class="mp-btn" type="button" onclick="openProgramProfile(${d.index})">Profil ›</button></div><div class="mp-months">${d.marks.map((kind,i)=>`<div class="mp-matrix-month"><span>${MONTHS_FULL[i].slice(0,3)}</span>${mpMatrixIcon(kind)}</div>`).join('')}</div><div class="mp-card-total"><span>Total setoran ${year}</span><strong>${mpMoney(d.total)}</strong></div></article>`).join('')}</div>`:`<div class="mp-table-wrap"><table class="mp-table"><thead><tr><th>Anggota / program</th>${MONTHS_FULL.map(m=>'<th>'+m.slice(0,3)+'</th>').join('')}<th>Total</th></tr></thead><tbody>${list.map(d=>`<tr class="${d.inactive?'mp-person-inactive':''}" style="${d.style}"><td class="mp-person-cell"><button type="button" onclick="openProgramProfile(${d.index})">${mpMatrixIdentity(d)}</button></td>${d.marks.map(kind=>`<td class="mp-matrix-cell">${mpMatrixIcon(kind)}</td>`).join('')}<td class="mp-paid">${mpMoney(d.total)}</td></tr>`).join('')}</tbody></table></div>`);
+      el.innerHTML=mpMatrixLegend()+(mobile?`<div class="mp-mobile-list">${visible.map(d=>`<article class="mp-membercard mp-colored ${d.inactive?'mp-person-inactive':''}" style="${d.style}"><div class="mp-line"><div>${mpMatrixIdentity(d)}</div><button class="mp-btn" type="button" onclick="openProgramProfile(${d.index})">Profil ›</button></div><div class="mp-months">${d.marks.map((kind,i)=>`<div class="mp-matrix-month"><span>${MONTHS_FULL[i].slice(0,3)}</span>${mpMatrixIcon(kind)}</div>`).join('')}</div><div class="mp-card-total"><span>Total setoran ${year}</span><strong>${mpMoney(d.total)}</strong></div></article>`).join('')}</div>`:`<div class="mp-table-wrap"><table class="mp-table"><thead><tr><th>Anggota / program</th>${MONTHS_FULL.map(m=>'<th>'+m.slice(0,3)+'</th>').join('')}<th>Total</th></tr></thead><tbody>${visible.map(d=>`<tr class="${d.inactive?'mp-person-inactive':''}" style="${d.style}"><td class="mp-person-cell"><button type="button" onclick="openProgramProfile(${d.index})">${mpMatrixIdentity(d)}</button></td>${d.marks.map(kind=>`<td class="mp-matrix-cell">${mpMatrixIcon(kind)}</td>`).join('')}<td class="mp-paid">${mpMoney(d.total)}</td></tr>`).join('')}</tbody></table></div>`);
+      if(pages>1){
+        const range=`${mpPage*MP_PAGE_SIZE+1}–${Math.min((mpPage+1)*MP_PAGE_SIZE,list.length)} dari ${list.length} program`;
+        const buttons=`<div><button class="mp-btn" type="button" onclick="mpChangePage(-1)" ${mpPage===0?'disabled':''}>Sebelumnya</button><button class="mp-btn" type="button" onclick="mpChangePage(1)" ${mpPage===pages-1?'disabled':''}>Berikutnya</button></div>`;
+        el.insertAdjacentHTML('afterbegin',`<div class="mp-page-nav" aria-label="Navigasi halaman matrix iuran"><span id="mp-page-count" role="status" tabindex="-1">${range}</span>${buttons}</div>`);
+        el.insertAdjacentHTML('beforeend',`<div class="mp-page-nav" aria-label="Navigasi halaman matrix iuran bagian bawah"><span>${range}</span>${buttons}</div>`);
+      }
     }
     function openProgramModal(title,sub){const e=document.getElementById('program-modal');document.getElementById('mp-modal-title').textContent=title;document.getElementById('mp-modal-sub').textContent=sub;e.classList.remove('hidden');e.classList.add('flex');}
     function closeProgramModal(){if(busy)return;const e=document.getElementById('program-modal');e.classList.add('hidden');e.classList.remove('flex');mpDraft=[];mpPayment=null;mpManage=null;mpRoster=null;}
@@ -4274,6 +4370,90 @@ function smartCorrection_(source,p,id,today){
       openProgramProfile(index);
       if(mpPayment?.programId!==r.id)return;
       mpPayment.periods=r.periods.map(x=>x.period);mpPayment.recordMode='cash';mpPayment.confirm=false;renderProgramProfile();queueNavigationArm();
+    }
+
+    // V1.6.8.12: transient read-only search. No storage, new API, or authorization path.
+    let qsSnapshot=null,qsIndex=[],qsResults=[],qsPage=0;
+    const qsEl=id=>document.getElementById('qs-'+id);
+    function qsNormalize(value){return String(value??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');}
+    function qsBuildIndex(state,year,current){
+      const rows=[],pockets=new Map((state.pockets||[]).map(p=>[p.id,p.name]));
+      const add=(r,fields)=>{r.titleKey=qsNormalize(r.title);r.words=qsNormalize(fields.join(' '));rows.push(r);};
+      // Each program stays separately actionable, even when a member joins multiple pockets.
+      for(const d of state.duesPrograms||[]){
+        const status=mpStatus(d,current),label=mpStatusLabel(status);
+        add({kind:'member',id:d.id,title:d.name,sub:d.pocketName+' · '+label,action:'Lihat profil',rank:status==='active'?0:1},[d.name,d.pocketName,d.id,label,'anggota iuran']);
+      }
+      for(const [i,m] of (state.teamDues||[]).entries()){
+        // Legacy history is scoped to the loaded year, not the entire historical database.
+        add({kind:'legacy',id:i,name:m.name,title:m.name,sub:'Arsip Iuran · '+year,action:'Lihat arsip',rank:2},[m.name,'arsip iuran',year]);
+      }
+      for(const p of state.pockets||[])add({kind:'pocket',id:p.id,title:p.name,sub:formatRupiah(p.current),action:'Lihat kantong',rank:0},[p.name,p.id,'kantong']);
+      // Use the same logical rows as transaction history so valid split and movement pairs
+      // are represented once; retain leg references for exact lookups.
+      const tx=state.transactions||[],aliasMap=new Map();
+      for(const t of tx){const k=linkedIdentity_(t);if(k){const key=k.kind+':'+k.ref;if(!aliasMap.has(key))aliasMap.set(key,[]);aliasMap.get(key).push(t.id,String(t.amount),formatRupiah(t.amount));}}
+      for(const t of logicalHistory_(tx)){
+        const pocket=pockets.get(t.pocketId)||(t.pocketId==='main'?'Kas Utama':t.pocketId||'');
+        const title=t.description||t.category||'Transaksi';
+        const group=t.groupKind?aliasMap.get(t.groupKind+':'+t.groupRef)||[]:[];
+        const programRef=programReceiptRef_(t);
+        const label=t.groupIssue?'Perlu verifikasi':t.duesProgramId?'Catatan iuran':t.category==='Pemindahan Dana'?'Pemindahan dana':t.type==='Masuk'?'Uang masuk':'Pengeluaran';
+        add({kind:'transaction',id:t.id,title,sub:[formatDateID(t.date),label,pocket,formatRupiah(t.amount)].filter(Boolean).join(' · '),note:programRef?'Nominal catatan ini; struk dapat mencakup beberapa bulan.':'',action:'Lihat struk',rank:0,date:t.date||''},[title,t.id,t.category,t.type,label,t.date,formatDateID(t.date),t.amount,formatRupiah(t.amount),pocket,t.duesMember,t.duesYear,t.duesMonth>=0?MONTHS_FULL[t.duesMonth]:'',t.receiptFile,programRef,'transaksi struk',...group]);
+      }
+      return rows;
+    }
+    function qsMatch(rows,query,kind){
+      const q=qsNormalize(query);if(!q)return [];
+      const tokens=q.split(' ');
+      return rows.filter(r=>(kind==='all'||kind===r.kind||(kind==='member'&&r.kind==='legacy'))&&tokens.every(t=>r.words.includes(t)))
+        .map(r=>({r,score:r.titleKey===q?0:r.titleKey.startsWith(q)?1:r.titleKey.includes(q)?2:3}))
+        .sort((a,b)=>a.score-b.score||a.r.rank-b.r.rank||String(b.r.date||'').localeCompare(String(a.r.date||''))||a.r.title.localeCompare(b.r.title,'id',{sensitivity:'base'}))
+        .map(x=>x.r);
+    }
+    function qsFresh(){return !!qsSnapshot&&!busy&&onlineReady&&qsSnapshot.state===appState&&qsSnapshot.rev===revisionToken&&qsSnapshot.year===duesYear&&qsSnapshot.day===todayID();}
+    function qsClear(){qsSnapshot=null;qsIndex=[];qsResults=[];qsPage=0;qsEl('input').value='';qsEl('results').replaceChildren();qsEl('count').textContent='';qsEl('paging').hidden=true;}
+    function openQuickSearch(){
+      if(busy||!onlineReady||document.querySelector('dialog[open], [id$="-modal"]:not(.hidden)'))return showToast('Data belum siap atau ada dialog yang terbuka.','error');
+      const dialog=qsEl('dialog');qsClear();qsEl('kind').value='all';
+      try{qsIndex=qsBuildIndex(appState,duesYear,todayID().slice(0,7));qsSnapshot={state:appState,rev:revisionToken,year:duesYear,day:todayID()};}
+      catch(e){qsClear();return showToast('Pencarian belum siap. Muat ulang data.','error');}
+      dialog.showModal();qsRender(true);qsEl('input').focus();queueNavigationArm();
+    }
+    function qsRender(reset=false){
+      const query=qsEl('input').value,kind=qsEl('kind').value,list=qsEl('results'),count=qsEl('count'),paging=qsEl('paging');
+      list.replaceChildren();paging.hidden=true;qsEl('quick').hidden=!!query.trim();
+      if(!qsFresh()){qsResults=[];count.textContent='Data berubah. Tutup pencarian lalu buka kembali.';qsEl('quick').hidden=true;return;}
+      if(reset)qsPage=0;
+      if(!query.trim()){qsResults=[];count.textContent='Mulai pencarian dengan nama, keterangan, tanggal atau nomor struk.';return;}
+      qsResults=qsMatch(qsIndex,query,kind);
+      const pages=Math.max(1,Math.ceil(qsResults.length/10));qsPage=Math.max(0,Math.min(qsPage,pages-1));
+      count.textContent=qsResults.length?('Menampilkan '+(qsPage*10+1)+'–'+Math.min(qsPage*10+10,qsResults.length)+' dari '+qsResults.length+' hasil'):'Tidak ada hasil yang cocok.';
+      list.innerHTML=qsResults.slice(qsPage*10,qsPage*10+10).map((r,i)=>'<button type="button" class="qs-result" onclick="qsGo('+(i+qsPage*10)+')"><span class="qs-result-main"><small>'+({member:'Anggota',legacy:'Anggota',pocket:'Kantong',transaction:'Transaksi / Struk'}[r.kind])+'</small><strong>'+escapeHTML(r.title)+'</strong><span>'+escapeHTML(r.sub)+'</span>'+(r.note?'<span>'+escapeHTML(r.note)+'</span>':'')+'</span><span class="qs-result-action">'+r.action+' ›</span></button>').join('');
+      paging.hidden=pages<=1;qsEl('prev').disabled=qsPage===0;qsEl('next').disabled=qsPage>=pages-1;qsEl('page').textContent=(qsPage+1)+' / '+pages;
+    }
+    function qsChangePage(n){qsPage+=n;qsRender();qsEl('count').focus({preventScroll:true});}
+    function qsClose(){qsEl('dialog').close();qsClear();}
+    function qsGo(i){
+      if(!qsFresh())return qsRender();
+      const row=qsResults[i];if(!row)return;
+      // Resolve by stable ID against the current state, never interpolate IDs into handlers.
+      const program=(appState.duesPrograms||[]).findIndex(d=>d.id===row.id);
+      if(row.kind==='member'&&program>=0){qsClose();switchTab('iuran');openProgramProfile(program);}
+      else if(row.kind==='legacy'&&appState.teamDues[row.id]?.name===row.name){qsClose();openLegacyArchive();openMemberProfile(row.id);}
+      else if(row.kind==='pocket'&&appState.pockets.some(p=>p.id===row.id)){qsClose();openPocketDetail(row.id);}
+      else if(row.kind==='transaction'&&appState.transactions.some(t=>t.id===row.id)){qsClose();switchTab('home');openReceiptModal(row.id);}
+      else{showToast('Catatan tidak ditemukan. Muat ulang data.','error');qsClose();}
+      queueNavigationArm();
+    }
+    function qsQuick(action){
+      if(!qsFresh())return qsRender();
+      if(!['income','expense','dues','statement'].includes(action))return;
+      qsClose();
+      if(action==='income'||action==='expense')openTransactionModal(action==='income'?'Masuk':'Keluar');
+      else if(action==='dues')switchTab('iuran');
+      else if(action==='statement')openStatement();
+      queueNavigationArm();
     }
 
     window.addEventListener('DOMContentLoaded', () => {

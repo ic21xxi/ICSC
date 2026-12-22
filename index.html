@@ -464,39 +464,111 @@ html[data-launch="splash"]{background:#002d62}html[data-launch="splash"] body{ba
 <style id="member-management-79-style">
 .mp-unified-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin-top:8px}.mp-unified-card{display:flex!important;flex-direction:column;align-items:flex-start!important;gap:5px;text-align:left;min-width:0;white-space:normal!important;overflow-wrap:anywhere;min-height:96px}.mp-unified-card small,.mp-unified-card span{font-size:.78rem;line-height:1.4}.mp-unified-card.mp-current{background:#e6f2ff!important;border:2px solid #005ca9!important;color:#002d62!important}.mp-unified-card.mp-inactive-card{background:#f1f3f5!important;color:#55616d!important;border-color:#9da7b0!important}.mp-rate-line{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #dbe5ef}.mp-rate-line small{display:block;font-size:.75rem;color:#526a7b}.mp-rate-line input{width:100%;min-width:0;padding:10px;border:1px solid #9aafc2;border-radius:10px;background:white;color:#142c43}.mp-rate-review{min-width:0}.mp-unified .mp-note{overflow-wrap:anywhere}@media(max-width:767px){.mp-profile-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mp-profile-actions .mp-btn{min-height:44px;overflow-wrap:normal;word-break:normal}}
 </style>
-<style id="icsc-uiux-1690">
-/* Keep the existing routing, modal IDs and responsive ledger; restyle the shell. */
-body{background:#f3f6fa}
-.app-header{background:#fff}
+<style id="icsc-uiux-1691">
+/* Consumer banking shell: one centered workspace, no side rail. */
+:root{--bank-surface:#fff;--bank-canvas:#f2f6fa;--bank-line:#dce5ef;--bank-navy:#093866;--bank-blue:#005da8}
+body{background:var(--bank-canvas)}
+.app-header{background:var(--bank-surface);border-bottom:1px solid var(--bank-line)}
+.app-header .icsc-header-layout,#app-main,.bank-context-grid,.pwa-tools{width:100%;max-width:1200px;margin-inline:auto}
+.app-header .icsc-header-layout{padding-top:10px;padding-bottom:8px;gap:10px 14px}
+.icsc-brand>div:nth-child(2)>div>span:first-child{color:#102e4a}
+.app-header .icsc-header-actions button{min-height:42px;border-radius:10px}
+.app-header .icsc-header-actions button:last-child{background:var(--bank-blue)}
+.bank-context-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding-top:12px}
+.bank-context-grid>div{min-width:0;max-width:none;margin:0;padding:0}
+.bank-context-grid .period-picker,.bank-context-grid .app-status{height:100%;border:1px solid var(--bank-line);border-radius:14px;box-shadow:none}
+.bank-context-grid .app-status{padding:10px 12px}
+.bank-context-grid .status-info #api-status{font-size:12px}
+.bank-context-grid .status-caption{font-size:11px}
 #app-main{padding-top:16px}
-#app-main .home-overview{gap:16px}
-.home-primary,.home-secondary{gap:12px}
-.hero-bank-card{border-radius:20px;background:linear-gradient(125deg,#063866,#005da8);box-shadow:0 4px 12px #0638661a}
-.quick-actions{border-radius:16px;background:#fff;padding:10px;gap:4px;border:1px solid #dce6f0}
-.quick-actions button{background:transparent;border:0;box-shadow:none;min-width:0;padding:8px 3px}
-.quick-actions button>div{border-radius:12px;width:40px;height:40px;background:#e9f3ff;color:#005ca9}
+#view-home{display:flex;flex-direction:column;gap:14px}
+#view-home[hidden],#view-home.hidden{display:none!important}
+#view-home>div,#view-home>button{margin-top:0!important}
+#app-main .home-overview{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.home-primary,.home-secondary{display:flex;flex-direction:column;gap:12px;min-width:0;grid-column:auto}
+.hero-bank-card{border-radius:20px;background:linear-gradient(125deg,#073666,#005da8);box-shadow:0 5px 16px #0638661a;flex:1;justify-content:space-between;min-height:180px}
+.hero-bank-card .balance-top{align-items:flex-start}
+.hero-bank-card .balance-main>span{letter-spacing:.04em;font-weight:650}
+.hero-bank-card .balance-split{border-top:1px solid #ffffff38}
+.hero-bank-card #hero-total-saldo{font-size:clamp(27px,4vw,40px)}
+.hero-bank-card .balance-split>.balance-cell{background:#ffffff15;border-radius:12px}
+.quick-actions{background:#fff;border:1px solid var(--bank-line);border-radius:16px;padding:10px 8px;gap:6px}
+.quick-actions button{background:transparent;border:0;box-shadow:none;min-width:0;padding:8px 4px;border-radius:12px;min-height:76px;transition:background .15s,transform .15s}
+.quick-actions button:hover{background:#f0f6fc}
+.quick-actions button:active{transform:scale(.97)}
+.quick-actions button>div{border-radius:14px;width:42px;height:42px;background:#e8f3ff;color:#005ca9}
 .quick-actions button:nth-child(2)>div{background:#fff0f2;color:#a61d42}
-.quick-actions button>span{color:#17344f;font-size:11px;font-weight:700;word-break:normal;overflow-wrap:normal}
-.home-kpis>div{border-radius:16px;box-shadow:none}
-.app-status,.period-picker{border-radius:14px}
-@media(min-width:1200px){
- body{padding-left:218px}
- .app-header{margin-left:-218px;width:calc(100% + 218px);backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
- .app-header .icsc-header-layout{max-width:none;min-height:70px;grid-template-rows:auto;padding:10px 24px}
- .app-header .icsc-desktop-nav{position:fixed;left:0;top:70px;bottom:0;width:218px;display:flex!important;flex-direction:column;align-items:stretch;justify-content:flex-start;background:white;border:0;border-right:1px solid #dce6f0;border-radius:0;padding:18px 12px;gap:6px;overflow:auto}
- .app-header .desk-nav-btn{justify-content:flex-start;min-height:48px;padding:10px 12px;font-size:13px;font-weight:650}
- .app-header .desk-nav-btn[aria-current=page]{background:#e6f1fc;color:#005ca9;box-shadow:none}
- .app-header .desk-nav-btn[aria-current=page]>span:first-child{background:#d4e7fb;color:#005ca9}
+.quick-actions button:nth-child(3)>div{background:#e5f4f2;color:#126b62}
+.quick-actions button:nth-child(4)>div{background:#edf1f7;color:#315779}
+.quick-actions button>div svg{width:20px;height:20px}
+.quick-actions button>span{color:#17344f;font-size:12px;font-weight:700;word-break:normal;overflow-wrap:normal}
+.home-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;flex:1}
+.home-kpis>div,.home-pockets{border:1px solid var(--bank-line);border-radius:16px;box-shadow:none}
+.home-kpis .fund-card{grid-column:1/-1;grid-row:1}
+.fund-card .fund-location-balances{gap:10px}
+.fund-card .fund-location-balances>div{background:#f2f6fa;border:0;padding:12px;gap:4px;border-radius:10px}
+.fund-card .fund-location-balances>div>span:first-child{font-size:12px;font-weight:550}
+.fund-card .fund-location-balances>div>span:last-child{font-size:clamp(17px,2vw,21px)}
+.fund-card .fund-transfer-button{min-height:40px;font-size:12px}
+.home-kpis .flow-card{padding:14px 16px}
+.home-kpis .flow-card>div:first-child{font-size:12px}
+.home-kpis .flow-card [id^=kpi-kas]{font-size:clamp(17px,2vw,23px)}
+.home-pockets{padding:16px}
+.home-pockets h2{font-size:15px;font-weight:800}
+.home-pockets #home-kantong-carousel{gap:12px;scrollbar-width:thin;scrollbar-color:#c2d6e6 transparent;padding-bottom:5px}
+.home-pockets #home-kantong-carousel .pk-mini{min-width:175px;max-width:240px;background:#f8fafc;border-color:var(--bank-line);border-radius:12px}
+.home-pockets #home-kantong-carousel .pk-mini:hover{background:#edf5ff;border-color:#9dc3e6}
+#view-home .ledger-card,#view-home .st-launch{border-radius:16px;border-color:var(--bank-line);box-shadow:none}
+@media(min-width:768px){
+ .app-header .icsc-header-layout{padding-top:12px;padding-bottom:0;gap:8px 18px}
+ .app-header .icsc-brand>div:first-child{width:44px;height:44px}
+ .app-header .icsc-brand>div:nth-child(2)>div>span:first-child{font-size:19px}
+ .app-header .icsc-desktop-nav{position:static;grid-row:2;grid-column:1/-1;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;align-items:stretch;gap:4px;background:transparent;border:0;border-radius:0;padding:0;box-shadow:none;overflow:visible}
+ .app-header .desk-nav-btn{position:relative;justify-content:center;min-height:50px;border-radius:7px 7px 0 0;font-size:13px;font-weight:650;gap:8px;color:#53677b;white-space:nowrap;min-width:0;border-bottom:3px solid transparent;background:transparent}
+ .app-header .desk-nav-btn>span:first-child{width:24px;height:24px;border-radius:8px}
+ .app-header .desk-nav-btn:hover{background:#f2f6fa;color:#005ca9}
+ .app-header .desk-nav-btn[aria-current=page]{color:#005ca9;background:#eef5fc;border-bottom-color:#005ca9}
+ .app-header .desk-nav-btn[aria-current=page]>span:first-child{background:#d8e9fa;color:#005ca9}
+ .bank-context-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px}
+ .bank-context-grid .year-strip.period-picker{grid-template-columns:minmax(0,1fr) 112px;gap:7px 10px;padding:10px 14px}
+ .bank-context-grid .period-note{grid-column:1/-1;border:0;border-top:1px solid #e6edf4;padding:6px 0 0}
+ .bank-context-grid .period-icon{width:34px;height:34px;flex-basis:34px}
+ .bank-context-grid .period-copy span{font-size:11px}
+ .bank-context-grid .app-status{padding:12px 16px}
+ .bank-context-grid .status-caption{font-size:11px}
+ .home-pockets #home-kantong-carousel .pk-mini{flex:1 0 195px;max-width:none}
+}
+@media(min-width:900px){
+ #app-main .home-overview{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:stretch;gap:16px}
+ .home-primary,.home-secondary{gap:12px}
+ .hero-bank-card{padding:22px 24px;min-height:210px}
+ .hero-bank-card #hero-total-saldo{font-size:clamp(32px,3.4vw,42px)}
+ .home-pockets{grid-column:1/-1;padding:18px 20px}
+ .quick-actions{padding:10px 12px}
 }
 @media(max-width:767px){
  #app-main{padding-top:12px!important}
- #app-main .home-overview{gap:10px}
- .hero-bank-card{padding:16px 14px;flex:none}
- .quick-actions{padding:7px 4px}
- .quick-actions button{min-height:68px}
- .quick-actions button>span{font-size:10.5px}
- .mp-toolbar,.mp-actions{gap:8px}
+ .app-header .icsc-header-layout{padding-top:9px;padding-bottom:9px}
+ .bank-context-grid{padding-top:9px;gap:8px}
+ .bank-context-grid .period-picker{padding:9px 11px;gap:6px 8px}
+ .bank-context-grid .period-note{padding-top:6px}
+ .bank-context-grid .status-caption{font-size:10px}
+ #view-home,#app-main .home-overview{gap:11px}
+ .home-primary,.home-secondary{gap:10px}
+ .hero-bank-card{padding:17px 14px;flex:none;min-height:0}
+ .hero-bank-card #hero-total-saldo{font-size:clamp(25px,7vw,32px)}
+ .hero-bank-card .balance-split{margin-top:12px;padding-top:10px}
+ .quick-actions{padding:7px 4px;gap:3px}
+ .quick-actions button{min-height:70px;padding:6px 2px}
+ .quick-actions button>div{width:38px;height:38px}
+ .quick-actions button>span{font-size:11px}
+ .home-kpis{gap:9px}
+ .home-kpis .flow-card{padding:12px}
+ .fund-card .fund-location-balances>div{padding:9px}
+ .home-pockets{padding:13px}
 }
+@media(max-width:360px){.quick-actions button>span{font-size:10px}.bank-context-grid .status-caption{font-size:10px}.home-kpis .flow-card{padding:10px}}
+@media(prefers-reduced-motion:reduce){.quick-actions button{transition:none}.quick-actions button:active{transform:none}}
 /* Outcome status is non-blocking, not a second transaction confirmation. */
 .motion-toast[data-result]{border-radius:16px;align-items:flex-start;border-left-width:4px}
 .motion-toast[data-result] .toast-symbol{width:48px;height:48px;flex:none;position:relative;animation:icsc-result-pop .36s ease-out both}
@@ -515,7 +587,7 @@ body{background:#f3f6fa}
   <div id="launch-root" aria-label="Pembukaan ICSC Pocket">
     <div id="launch-splash">
       <div aria-hidden="true"></div><div class="launch-brand-center"><img src="./icon-192.png?v=16042" alt="Logo ICSC Pocket" width="100" height="100" fetchpriority="high"><h1 class="launch-wordmark">ICSC <span>Pocket</span></h1><p class="launch-tag">Simple. Secure. Transparent.</p></div>
-      <div class="launch-bottom"><div class="launch-progress" aria-hidden="true"><span></span></div><div role="status">Menyiapkan buku kas Anda...</div><div class="launch-footer">ICSC TEAM<span class="launch-version">V1.6.9.0</span></div></div>
+      <div class="launch-bottom"><div class="launch-progress" aria-hidden="true"><span></span></div><div role="status">Menyiapkan buku kas Anda...</div><div class="launch-footer">ICSC TEAM<span class="launch-version">V1.6.9.1</span></div></div>
     </div>
     <div id="launch-skeleton" aria-label="Memuat dashboard" aria-busy="true">
       <div class="launch-skel-head"><img src="./icon-192.png?v=16042" alt="" width="40" height="40"><strong>ICSC Pocket</strong><div class="launch-head-ghosts" aria-hidden="true"><i class="launch-ghost"></i><i class="launch-ghost"></i><i class="launch-ghost"></i><i class="launch-ghost"></i></div></div>
@@ -598,7 +670,7 @@ body{background:#f3f6fa}
         <div>
           <div class="flex items-center gap-2">
             <span class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight">ICSC Pocket</span>
-            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
+            <span hidden class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
               <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
               Open Ledger · PIN
             </span>
@@ -638,7 +710,7 @@ body{background:#f3f6fa}
 
       <!-- Top Right Actions -->
       <div class="flex items-center gap-2 icsc-header-actions"><button id="qs-trigger" type="button" onclick="openQuickSearch()" class="qs-trigger" aria-label="Cari anggota, kantong atau transaksi" title="Cari"><i data-lucide="search" aria-hidden="true"></i></button>
-        <button onclick="openMigrationModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-slate-700 text-xs font-bold transition cursor-pointer" title="Setup Saldo Awal & Centang Iuran Lalu">
+        <button onclick="openMigrationModal()" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-slate-700 text-xs font-bold transition cursor-pointer" hidden title="Setup Saldo Awal & Centang Iuran Lalu">
           <i data-lucide="database-backup" class="w-3.5 h-3.5 text-blue-700"></i>
           <span>Migrasi Awal</span>
         </button>
@@ -655,11 +727,12 @@ body{background:#f3f6fa}
   </header>
 <dialog id="qs-dialog" aria-labelledby="qs-title" onclose="qsClear()"><div class="qs-shell"><header class="qs-head"><h2 id="qs-title">Pencarian</h2><button class="qs-close" type="button" onclick="qsClose()" aria-label="Tutup pencarian">×</button></header><div class="qs-controls"><label for="qs-input">Cari anggota, kantong, transaksi atau struk</label><input id="qs-input" type="search" maxlength="120" placeholder="Nama, tanggal, nominal, ID…" oninput="qsRender(true)" autocomplete="off"><label for="qs-kind">Kategori</label><select id="qs-kind" onchange="qsRender(true)"><option value="all">Semua</option><option value="member">Anggota</option><option value="pocket">Kantong</option><option value="transaction">Transaksi / Struk</option></select></div><p id="qs-count" role="status" tabindex="-1"></p><div id="qs-quick"><h3>Akses cepat</h3><div class="qs-quick-grid"><button type="button" onclick="qsQuick('income')">Catat uang masuk</button><button type="button" onclick="qsQuick('expense')">Catat pengeluaran</button><button type="button" onclick="qsQuick('dues')">Program iuran</button><button type="button" onclick="qsQuick('statement')">Laporan kas</button></div><p>Arsip iuran mengikuti tahun yang sedang dimuat. Transaksi mencakup data kas yang telah dimuat.</p></div><div id="qs-results"></div><div id="qs-paging" hidden><button type="button" id="qs-prev" onclick="qsChangePage(-1)">Sebelumnya</button><span id="qs-page"></span><button type="button" id="qs-next" onclick="qsChangePage(1)">Berikutnya</button></div></div></dialog>
 
-  <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-2"><div class="year-strip period-picker"><div class="period-identity"><span class="period-icon" aria-hidden="true"><i data-lucide="calendar-days"></i></span><div class="period-copy"><label for="dues-year-select">Periode</label><span>Pilih tahun pencatatan anggota</span></div></div><div class="period-select-wrap"><select id="dues-year-select" onchange="changeDuesYear(this.value)" aria-label="Tahun iuran" aria-describedby="dues-year-note"><option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option></select><i data-lucide="chevron-down" aria-hidden="true"></i></div><div class="period-note"><i data-lucide="info" aria-hidden="true"></i><span id="dues-year-note" role="status">Saldo kas gabungan seluruh tahun. Iuran mengikuti periode terpilih.</span></div></div></div>
+  <div class="bank-context-grid px-4 sm:px-6"><div class="bank-period-wrap"><div class="year-strip period-picker"><div class="period-identity"><span class="period-icon" aria-hidden="true"><i data-lucide="calendar-days"></i></span><div class="period-copy"><label for="dues-year-select">Periode</label><span>Pilih tahun pencatatan anggota</span></div></div><div class="period-select-wrap"><select id="dues-year-select" onchange="changeDuesYear(this.value)" aria-label="Tahun iuran" aria-describedby="dues-year-note"><option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option></select><i data-lucide="chevron-down" aria-hidden="true"></i></div><div class="period-note"><i data-lucide="info" aria-hidden="true"></i><span id="dues-year-note" role="status">Saldo kas gabungan seluruh tahun. Iuran mengikuti periode terpilih.</span></div></div></div>
   <!-- ========================================================= -->
   <!-- MAIN CONTENT AREA                                         -->
   <!-- ========================================================= -->
-  <div class="app-status-wrap max-w-6xl w-full mx-auto px-4 sm:px-6"><div class="app-status"><div class="status-info"><span id="connection-dot" aria-hidden="true"></span><div><span id="api-status" role="status" class="text-xs font-semibold text-blue-800">Memuat...</span><span class="status-caption">Buku kas terbuka · perubahan dengan PIN</span><span id="api-freshness" class="status-caption" aria-live="polite">Belum diperiksa</span></div></div><div class="status-actions"><button id="api-refresh" type="button" onclick="loadRemote()" class="hidden status-button" aria-label="Muat ulang data" title="Muat ulang data"><i data-lucide="refresh-cw"></i><span class="desktop-action-label">Muat ulang</span></button><details id="settings-menu" class="settings-menu"><summary class="status-button" aria-label="Pengaturan" title="Pengaturan"><i data-lucide="settings-2"></i><span class="desktop-action-label">Pengaturan</span></summary><div class="settings-panel"><p>Pengaturan kas</p><button id="locations-btn" type="button" onclick="document.getElementById('settings-menu').open=false;openLocations()"><i data-lucide="landmark"></i> Lokasi Dana</button><button id="pin-change-btn" type="button" onclick="document.getElementById('settings-menu').open=false;changeTreasurerPIN()" class="hidden"><i data-lucide="lock-keyhole"></i> Ganti PIN</button><button type="button" onclick="document.getElementById('settings-menu').open=false;openProgramRoster()"><i data-lucide="users"></i> Kelola Peserta</button><button id="legacy-archive-entry" type="button" hidden onclick="document.getElementById('settings-menu').open=false;openLegacyArchive()"><i data-lucide="archive"></i> Arsip Iuran</button><button type="button" onclick="document.getElementById('settings-menu').open=false;openIntegrityModal()"><i data-lucide="shield-check"></i> Integrity Center</button><button type="button" onclick="document.getElementById('settings-menu').open=false;openSecurityCenter()"><i data-lucide="lock-keyhole"></i> Security Center</button><button type="button" onclick="document.getElementById('settings-menu').open=false;openBackupModal()"><i data-lucide="database-backup"></i> Backup &amp; Recovery</button><button type="button" class="mp-btn" onclick="openSmartLog()">Riwayat Koreksi</button><button type="button" onclick="document.getElementById('settings-menu').open=false;openMigrationModal()"><i data-lucide="database-backup"></i> Migrasi Awal</button></div></details></div></div></div>
+  <div class="app-status-wrap"><div class="app-status"><div class="status-info"><span id="connection-dot" aria-hidden="true"></span><div><span id="api-status" role="status" class="text-xs font-semibold text-blue-800">Memuat...</span><span class="status-caption">Buku kas terbuka · perubahan dengan PIN</span><span id="api-freshness" class="status-caption" aria-live="polite">Belum diperiksa</span></div></div><div class="status-actions"><button id="api-refresh" type="button" onclick="loadRemote()" class="hidden status-button" aria-label="Muat ulang data" title="Muat ulang data"><i data-lucide="refresh-cw"></i><span class="desktop-action-label">Muat ulang</span></button><details id="settings-menu" class="settings-menu"><summary class="status-button" aria-label="Pengaturan" title="Pengaturan"><i data-lucide="settings-2"></i><span class="desktop-action-label">Pengaturan</span></summary><div class="settings-panel"><p>Pengaturan kas</p><button id="locations-btn" type="button" onclick="document.getElementById('settings-menu').open=false;openLocations()"><i data-lucide="landmark"></i> Lokasi Dana</button><button id="pin-change-btn" type="button" onclick="document.getElementById('settings-menu').open=false;changeTreasurerPIN()" class="hidden"><i data-lucide="lock-keyhole"></i> Ganti PIN</button><button type="button" onclick="document.getElementById('settings-menu').open=false;openProgramRoster()"><i data-lucide="users"></i> Kelola Peserta</button><button id="legacy-archive-entry" type="button" hidden onclick="document.getElementById('settings-menu').open=false;openLegacyArchive()"><i data-lucide="archive"></i> Arsip Iuran</button><button type="button" onclick="document.getElementById('settings-menu').open=false;openIntegrityModal()"><i data-lucide="shield-check"></i> Integrity Center</button><button type="button" onclick="document.getElementById('settings-menu').open=false;openSecurityCenter()"><i data-lucide="lock-keyhole"></i> Security Center</button><button type="button" onclick="document.getElementById('settings-menu').open=false;openBackupModal()"><i data-lucide="database-backup"></i> Backup &amp; Recovery</button><button type="button" class="mp-btn" onclick="openSmartLog()">Riwayat Koreksi</button><button type="button" onclick="document.getElementById('settings-menu').open=false;openMigrationModal()"><i data-lucide="database-backup"></i> Migrasi Awal</button></div></details></div></div></div>
+  </div><!-- bank-context-grid -->
   <div id="pwa-tools" class="pwa-tools" hidden><button type="button" id="pwa-install" class="pwa-install"><span aria-hidden="true">↓</span> Instal Aplikasi</button></div>
   <dialog id="pwa-dialog" aria-labelledby="pwa-dialog-title"><header id="pwa-dialog-title">Instal ICSC Pocket</header><div class="pwa-content"><img src="./icon-192.png?v=16042" alt="" width="68" height="68"><p id="pwa-help"></p><ol id="pwa-steps"></ol><p>Data kas dan PIN tetap menggunakan server yang sama. Internet diperlukan.</p><button id="pwa-close" type="button">Tutup</button></div></dialog>
   <main id="app-main" tabindex="-1" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 pb-safe">
@@ -670,9 +743,9 @@ body{background:#f3f6fa}
     <section id="view-home" class="space-y-6">
 
       <!-- Top Grid: Hero Neo-Bank Card + Monthly KPIs -->
-      <div class="home-overview grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="home-overview">
         <!-- Hero Virtual Cash Card (5 cols) -->
-        <div class="lg:col-span-5 home-primary"><div class="hero-bank-card rounded-3xl p-5 sm:p-6 text-white shadow-lg shadow-blue-950/10 flex flex-col justify-between relative overflow-hidden">
+        <div class="home-primary"><div class="hero-bank-card rounded-3xl p-5 sm:p-6 text-white shadow-lg shadow-blue-950/10 flex flex-col justify-between relative overflow-hidden">
           <div class="balance-top flex items-center justify-between">
             <div class="balance-main">
               <span class="text-[11px] font-bold uppercase tracking-wider text-blue-200">Total Saldo Kas ICSC</span>
@@ -731,9 +804,9 @@ body{background:#f3f6fa}
         </div>
 
         <!-- Right 7 Columns: Cashflow KPIs & Pocket Carousel -->
-        <div class="lg:col-span-7 home-secondary flex flex-col gap-4">
+        <div class="home-secondary">
           <!-- 3 Compact Financial Cards -->
-          <div class="home-kpis grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="home-kpis">
             <div class="flow-card bg-white rounded-2xl border border-stone-200/80 p-4 shadow-2xs">
               <div class="flex items-center justify-between text-xs font-bold text-slate-500">
                 <span>Masuk Bulan Ini</span>
@@ -777,8 +850,9 @@ body{background:#f3f6fa}
             </div>
           </div>
 
-          <!-- Horizontal Swipeable Kantong Dana Preview -->
-          <div class="bg-white rounded-3xl border border-stone-200/80 p-4 shadow-2xs">
+        </div>
+          <!-- Full-width pocket overview; same existing carousel and actions -->
+          <div class="home-pockets bg-white">
             <div class="flex items-center justify-between mb-3">
               <div class="flex items-center gap-2">
                 <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center">
@@ -790,9 +864,8 @@ body{background:#f3f6fa}
                 Kelola Semua ›
               </button>
             </div>
-            <div id="home-kantong-carousel" class="flex items-stretch gap-3 overflow-x-auto no-scrollbar snap-x pb-1"></div>
+            <div id="home-kantong-carousel" class="flex items-stretch gap-3 overflow-x-auto snap-x pb-1"></div>
           </div>
-        </div>
       </div>
 
       <button class="st-launch" type="button" onclick="openStatement()"><i data-lucide="file-text" aria-hidden="true"></i><span><strong>Laporan Keuangan</strong><small>Rekening koran · Debit / Kredit · PDF &amp; Excel</small></span><i data-lucide="chevron-right" aria-hidden="true"></i></button>

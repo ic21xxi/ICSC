@@ -1,5 +1,5 @@
-// ICSC Pocket V1.6.8.9 — public static assets only; no ledger or PIN caching.
-const CACHE = 'icsc-pocket-static-v1689-' + self.registration.scope;
+// ICSC Pocket V1.6.8.11 — public static assets only; no ledger or PIN caching.
+const CACHE = 'icsc-pocket-static-v16811-' + self.registration.scope;
 const ROOT = new URL(self.registration.scope);
 const OFFLINE = new URL('offline.html', ROOT).href;
 const ASSETS = ['offline.html','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'].map(p => new URL(p === 'offline.html' ? p : p + '?v=16042', ROOT).href);

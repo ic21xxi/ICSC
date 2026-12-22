@@ -368,6 +368,8 @@ html[data-launch="splash"]{background:#002d62}html[data-launch="splash"] body{ba
 .hero-bank-card .balance-pocket:hover{background:#ffffff2b!important}
 .hero-bank-card .balance-main>div{flex-wrap:wrap}
 @media(max-width:767px){.hero-bank-card .balance-split{margin-top:14px;padding-top:12px;gap:8px}.hero-bank-card .balance-split>.balance-cell{padding:10px;min-height:70px}}
+/* V1.6.8.11 — collection panel */
+.sr-panel{border:1px solid #c8d7e7;border-radius:14px;min-width:0;background:#f6faff}.sr-panel>summary{cursor:pointer;list-style:none;font-weight:800;color:#075493;display:flex;justify-content:space-between;padding:13px;min-height:44px;align-items:center}.sr-panel>summary::-webkit-details-marker{display:none}.sr-panel[open]>summary span{transform:rotate(90deg)}.sr-content{padding:0 12px 12px;display:grid;gap:10px;min-width:0}.sr-row{display:grid;gap:7px;border:1px solid #d4e0eb;border-left:4px solid var(--mp-accent,#075493);background:white;border-radius:12px;padding:12px;min-width:0;overflow-wrap:anywhere}.sr-row header{display:flex;justify-content:space-between;align-items:start;gap:8px;flex-wrap:wrap}.sr-row strong{font-size:15px}.sr-row .sr-amount{color:#9a3412;font-weight:800}.sr-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sr-actions button{min-height:44px;white-space:normal}.sr-list-grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}.sr-message{width:100%;min-height:180px;resize:vertical;border:1px solid #c8d7e7;border-radius:10px;padding:12px;font:inherit}.sr-content [hidden]{display:none!important}
 </style>
 
 <style id="multi-pocket-style">
@@ -463,7 +465,7 @@ html[data-launch="splash"]{background:#002d62}html[data-launch="splash"] body{ba
   <div id="launch-root" aria-label="Pembukaan ICSC Pocket">
     <div id="launch-splash">
       <div aria-hidden="true"></div><div class="launch-brand-center"><img src="./icon-192.png?v=16042" alt="Logo ICSC Pocket" width="100" height="100" fetchpriority="high"><h1 class="launch-wordmark">ICSC <span>Pocket</span></h1><p class="launch-tag">Simple. Secure. Transparent.</p></div>
-      <div class="launch-bottom"><div class="launch-progress" aria-hidden="true"><span></span></div><div role="status">Menyiapkan buku kas Anda...</div><div class="launch-footer">ICSC TEAM<span class="launch-version">V1.6.8.9</span></div></div>
+      <div class="launch-bottom"><div class="launch-progress" aria-hidden="true"><span></span></div><div role="status">Menyiapkan buku kas Anda...</div><div class="launch-footer">ICSC TEAM<span class="launch-version">V1.6.8.11</span></div></div>
     </div>
     <div id="launch-skeleton" aria-label="Memuat dashboard" aria-busy="true">
       <div class="launch-skel-head"><img src="./icon-192.png?v=16042" alt="" width="40" height="40"><strong>ICSC Pocket</strong><div class="launch-head-ghosts" aria-hidden="true"><i class="launch-ghost"></i><i class="launch-ghost"></i><i class="launch-ghost"></i><i class="launch-ghost"></i></div></div>
@@ -884,7 +886,7 @@ html[data-launch="splash"]{background:#002d62}html[data-launch="splash"] body{ba
     <!-- TAB 3: MATRIKS IURAN ANGGOTA (NOMINAL FLEKSIBEL)        -->
     <!-- ======================================================= -->
     <section id="view-iuran" class="hidden space-y-5">
-      <div id="program-center" class="mp-center" aria-label="Program Iuran"><div class="mp-head"><div><h2>Program Iuran</h2><p>Kelola keikutsertaan anggota, tarif, dan riwayat iuran per kantong.</p></div><div class="mp-actions program-actions"><button type="button" class="pk-btn" onclick="openProgramRoster()"><i data-lucide="users" aria-hidden="true"></i><span>Kelola Peserta</span></button><button type="button" class="pk-btn" onclick="openProgramEntry(false)"><i data-lucide="user-plus" aria-hidden="true"></i><span>Anggota / Program</span></button><button type="button" class="pk-btn primary" onclick="openProgramEntry(true)"><i data-lucide="list-plus" aria-hidden="true"></i><span>Impor Massal</span></button><button type="button" class="pk-btn mp-share" onclick="openBlastWAModal()"><i data-lucide="share-2" aria-hidden="true"></i><span>Bagikan</span></button></div></div><div id="mp-overview"></div><div class="mp-tools"><label>Program<select id="mp-filter" onchange="renderProgramCenter()"><option value="all">Semua program</option></select></label><label>Cari anggota<input id="mp-search" type="search" placeholder="Nama anggota…" oninput="renderProgramCenter()"></label></div><div id="mp-results"></div></div>
+      <div id="program-center" class="mp-center" aria-label="Program Iuran"><div class="mp-head"><div><h2>Program Iuran</h2><p>Kelola keikutsertaan anggota, tarif, dan riwayat iuran per kantong.</p></div><div class="mp-actions program-actions"><button type="button" class="pk-btn" onclick="openProgramRoster()"><i data-lucide="users" aria-hidden="true"></i><span>Kelola Peserta</span></button><button type="button" class="pk-btn" onclick="openProgramEntry(false)"><i data-lucide="user-plus" aria-hidden="true"></i><span>Anggota / Program</span></button><button type="button" class="pk-btn primary" onclick="openProgramEntry(true)"><i data-lucide="list-plus" aria-hidden="true"></i><span>Impor Massal</span></button><button type="button" class="pk-btn mp-share" onclick="openBlastWAModal()"><i data-lucide="share-2" aria-hidden="true"></i><span>Bagikan</span></button></div></div><div id="mp-overview"></div><div class="mp-tools"><label>Program<select id="mp-filter" onchange="renderProgramCenter()"><option value="all">Semua program</option></select></label><label>Cari anggota<input id="mp-search" type="search" placeholder="Nama anggota…" oninput="renderProgramCenter()"></label></div><details id="sr-panel" class="sr-panel" ontoggle="if(this.open)srRender()"><summary>Rekap Tunggakan <span aria-hidden="true">›</span></summary><div class="sr-content"><div class="mp-tools"><label>Hingga bulan<select id="sr-month" onchange="srRender(true)"></select></label><label>Urutkan<select id="sr-sort" onchange="srRender(true)"><option value="amount">Nominal terbesar</option><option value="months">Bulan terbanyak</option><option value="name">Nama A–Z</option></select></label></div><p class="mp-note">Mengikuti tahun, program, dan pencarian di halaman Iuran. Hanya program per kantong; arsip iuran lama tidak termasuk.</p><div id="sr-summary" aria-live="polite"></div><div id="sr-list"></div><button type="button" id="sr-more" class="mp-btn" hidden onclick="srLimit+=10;srRender()">Tampilkan 10 berikutnya</button></div></details><div id="mp-results"></div></div>
       <div id="legacy-dues-archive" hidden><div class="legacy-archive-head"><button type="button" class="pk-btn outline" onclick="closeLegacyArchive()"><i data-lucide="chevron-left"></i> Kembali ke Program Iuran</button><div><strong>Arsip iuran</strong><p>Catatan sebelum sistem program per kantong. Data dan saldo tetap utuh.</p></div></div><div id="member-profile" class="hidden space-y-3" aria-label="Profil iuran anggota"></div>
       <div id="member-overview" class="pk-panel space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2"><div><h2 class="text-lg font-extrabold">Anggota dalam arsip</h2><p class="pk-note">Pilih nama untuk melihat riwayat iuran individual.</p></div><button class="pk-btn outline" type="button" onclick="openTeamModal()"><i data-lucide="users" class="w-4 h-4"></i> Kelola Tim</button></div>
@@ -1182,7 +1184,7 @@ html[data-launch="splash"]{background:#002d62}html[data-launch="splash"] body{ba
           <div>
             <label for="trx-amount" class="block text-xs font-bold text-slate-700 mb-1">Nominal (Rp) <span class="text-rose-500">*</span></label>
             <input type="text" id="trx-amount" autocomplete="off" inputmode="numeric" oninput="handleCurrencyInput(this); updateTransactionAllocationPreview()" placeholder="0" required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-base font-extrabold text-slate-900 tabular-nums focus:outline-none focus:border-blue-600" />
-          <p id="trx-amount-help" class="trx-help" hidden>Otomatis dari tarif setiap bulan. Untuk nominal berbeda atau split, gunakan profil anggota di menu Iuran.</p></div>
+          <p id="trx-amount-help" class="trx-help" hidden>Otomatis dari tarif setiap bulan. Nominal dapat disesuaikan bila diperlukan.</p></div>
           <div>
             <label for="trx-date" class="block text-xs font-bold text-slate-700 mb-1">Tanggal Transaksi <span class="text-rose-500">*</span></label>
             <input type="date" id="trx-date" required class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-200 text-xs font-bold text-slate-800 focus:outline-none focus:border-blue-600" />
@@ -1227,6 +1229,12 @@ html[data-launch="splash"]{background:#002d62}html[data-launch="splash"] body{ba
           </div>
         </div>
 
+        <details id="trx-custom" hidden class="mp-membercard">
+          <summary class="text-sm font-bold cursor-pointer">Sesuaikan nominal (opsional)</summary>
+          <div id="trx-custom-amounts" class="space-y-2 mt-2"></div>
+          <label class="block text-xs font-bold mt-2">Alasan penyesuaian<input id="trx-adjust-reason" maxlength="200" class="w-full px-3 py-2 rounded-xl border border-stone-300 mt-1" placeholder="Alasan perubahan nominal"></label>
+          <p class="trx-help">Tarif program tidak berubah. Pastikan nominal benar-benar diterima.</p>
+        </details>
         <div id="trx-split-fields" hidden class="mp-membercard">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <label class="block text-sm font-bold">Tunai (Rp)<input id="trx-split-cash" inputmode="numeric" class="w-full px-3 py-2 rounded-xl border border-stone-300 mt-1" placeholder="0" oninput="updateTransactionAllocationPreview()"></label>
@@ -1250,7 +1258,7 @@ html[data-launch="splash"]{background:#002d62}html[data-launch="splash"] body{ba
             <input type="file" id="trx-receipt-file" accept="image/jpeg,image/png,image/webp,image/gif,application/pdf" onchange="handleReceiptSelect(this)" class="hidden" />
           </label>
           <div id="trx-receipt-meta" class="trx-receipt-meta" hidden><span id="trx-receipt-size"></span><button type="button" onclick="clearTrxReceipt()">Hapus lampiran</button></div>
-          <p class="trx-help">JPG, PNG, WEBP, GIF, atau PDF · maks. 5 MB</p>
+          <p class="trx-help">JPG, PNG, WEBP, GIF, atau PDF · maks. 5 MB. Bukti dapat dilihat oleh pemegang tautan Drive. Tutupi informasi sensitif sebelum unggah.</p>
         </div>
         <div class="trx-section-label">Ringkasan transaksi</div>
         <div id="trx-allocation-preview" class="trx-preview" aria-live="polite"></div>
@@ -1457,7 +1465,7 @@ html[data-launch="splash"]{background:#002d62}html[data-launch="splash"] body{ba
         <details id="rcpt-audit" class="receipt-attachment" hidden><summary class="font-bold cursor-pointer">Riwayat koreksi transaksi</summary><div id="rcpt-audit-list"></div></details><p class="receipt-export-info" id="rcpt-export-status" role="status" aria-live="polite"></p>
       </div>
       <footer class="receipt-actions"><button id="rcpt-smart" type="button" hidden onclick="openSmartReceipt()"><i data-lucide="file-pen-line"></i> Koreksi / batalkan</button><button id="rcpt-correct" type="button" onclick="openCorrectionModal()" hidden><i data-lucide="pencil"></i> Koreksi transaksi</button><p id="rcpt-correct-hint" hidden></p>
-        <div class="receipt-action-grid"><button id="rcpt-download" type="button" onclick="downloadReceiptPNG()" disabled><i data-lucide="download"></i> Simpan PNG</button><button id="rcpt-share" type="button" onclick="shareReceiptPNG()" hidden disabled><i data-lucide="share-2"></i> Bagikan gambar</button></div>
+        <div class="receipt-action-grid" style="flex-wrap:wrap"><button id="rcpt-download" type="button" onclick="downloadReceiptPNG()" disabled><i data-lucide="download"></i> Simpan PNG</button><button id="rcpt-copy" type="button" onclick="copyReceiptText()"><i data-lucide="copy"></i> Salin teks</button><button id="rcpt-share" type="button" onclick="shareReceiptPNG()" hidden disabled><i data-lucide="share-2"></i> Bagikan gambar</button></div>
         <button id="rcpt-wa" type="button" onclick="shareReceiptWhatsApp()"><svg class="w-3.5 h-3.5 text-[#16A34A] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-brand-icon="whatsapp"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.768.966-.942 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.174.198-.298.297-.497.1-.198.05-.372-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.009-.372-.011-.57-.011-.198 0-.52.074-.793.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.199 2.096 3.2 5.078 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26C2.17 6.44 6.6 2.01 12.054 2.01a9.82 9.82 0 0 1 6.988 2.9 9.825 9.825 0 0 1 2.893 6.994c-.003 5.448-4.437 9.881-9.885 9.881M20.463 3.488A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.143 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.684 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.481-8.413Z"/></svg> Bagikan teks WhatsApp</button>
         <p>Periksa penerima sebelum berbagi. Lampiran asli tidak ikut dibagikan.</p>
       </footer>
@@ -2448,7 +2456,7 @@ function applyLedgerActionCore_(source,action,p,id,today){
       const title=movement?'Pemindahan dana internal':internal?'Perubahan alokasi kantong':opening?'Penyesuaian saldo awal':correction?'Koreksi iuran':trx.type==='Masuk'?'Uang masuk':'Pengeluaran';
       const impact=movement?'Antarlokasi dana • total kas dan alokasi tidak berubah':internal?'Alokasi internal • total kas tidak berubah':opening?'Penyesuaian saldo • bukan pemasukan rutin':correction?'Penyesuaian catatan iuran dan kas':trx.type==='Masuk'?'Penerimaan kas tercatat':'Pengeluaran kas tercatat';
       const status=trx.groupIssue?'Perlu verifikasi · data pasangan rusak':remote?(ready?((trx.correctionAudit||trx.hasCorrectionAudit)?'Tercatat · telah dikoreksi':'Tercatat di ledger'):'Salinan data terakhir'):'Contoh / mode lokal';
-      const dues=trx.duesMember&&Number.isInteger(trx.duesMonth)&&trx.duesMonth>=0&&trx.duesMonth<12?clean(trx.duesMember)+' · '+MONTHS_FULL[trx.duesMonth]+' '+(Number(trx.duesYear)||2026):'';
+      const dues=trx.groupDues||(trx.duesMember&&Number.isInteger(trx.duesMonth)&&trx.duesMonth>=0&&trx.duesMonth<12?clean(trx.duesMember)+' · '+MONTHS_FULL[trx.duesMonth]+' '+(Number(trx.duesYear)||2026):'');
       return {id:clean(trx.id),reference:trx.groupRef||'',title,impact:trx.groupIssue?'Pasangan transaksi tidak lengkap. Periksa Integrity Center.':impact,status,groupIssue:!!trx.groupIssue,kind:trx.groupIssue?'stale':remote?(ready?'recorded':'stale'):'demo',out:trx.groupKind!=='move'&&trx.type==='Keluar',amount:(trx.groupKind==='move'?'':trx.type==='Masuk'?'+':'−')+formatRupiah(trx.amount),date:clean(formatDateID(trx.date)),pocket:movement?'Tidak mengubah alokasi':clean(trx.pocketName||'Kas Utama'),category:clean(trx.category),method:internal?'Tidak berlaku (alokasi internal)':clean(trx.groupLocation||locationLabel(trx.method)),pic:clean(trx.pic),dues,description:clean(trx.description),attachment:clean(trx.receiptFile||'Tanpa lampiran')+((trx.correctionAudit||trx.hasCorrectionAudit)?' (lampiran asli sebelum koreksi)':'')};
     }
     function receiptFields(m){return [['Nomor referensi',m.reference||m.id],['Tanggal transaksi',m.date],['Kantong dana',m.pocket],['Kategori',m.category],['Lokasi dana',m.method],['PIC / Pelapor',m.pic],...(m.dues?[['Periode iuran',m.dues]]:[])];}
@@ -2467,19 +2475,32 @@ function applyLedgerActionCore_(source,action,p,id,today){
     function receiptLoadLogo(){return new Promise(resolve=>{const img=new Image();let timer;const done=v=>{clearTimeout(timer);img.onload=img.onerror=null;resolve(v);};img.onload=()=>done(img);img.onerror=()=>done(null);timer=setTimeout(()=>done(null),2500);img.src='./icon-192.png?v=16042';});}
     function receiptSetExportStatus(t){document.getElementById('rcpt-export-status').textContent=t;}
     async function prepareReceiptPNG(m,session){try{const logo=await receiptLoadLogo();if(session!==receiptSession)return;const canvas=receiptCanvas(m,logo);const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(session!==receiptSession)return;if(!blob)throw Error('Gambar tidak dapat dibuat.');receiptPNG=blob;document.getElementById('rcpt-download').disabled=false;let share=false;try{share=typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&navigator.canShare({files:[new File([blob],receiptFileName(m),{type:'image/png'})]});}catch{}const b=document.getElementById('rcpt-share');b.hidden=!share;b.disabled=!share;receiptSetExportStatus(share?'Struk siap disimpan atau dibagikan.':'Struk siap disimpan. Untuk berbagi gambar, lampirkan PNG secara manual.');}catch(e){if(session===receiptSession)receiptSetExportStatus('Gambar tidak tersedia. Anda masih dapat membagikan teks struk.');}}
+    function programReceiptRef_(t){return t.duesProgramId?String(t.id).match(/^TRX-(.+)-PG[1-9][0-9]*$/)?.[1]||'':'';}
+    function programReceiptGroup_(state,raw){
+      const ref=programReceiptRef_(raw),d=(state.duesPrograms||[]).find(x=>x.id===raw.duesProgramId);if(!ref||!d)return null;
+      const rows=state.transactions.filter(t=>t.duesProgramId===d.id&&programReceiptRef_(t)===ref),values=mpValues(d),periods=[...new Set(rows.map(t=>mpKey(t.duesYear,t.duesMonth)))].sort();
+      if(!rows.length)return null;
+      let valid=rows.every(t=>t.type==='Masuk'&&t.category==='Iuran Rutin'&&t.duesMember===d.name&&t.pocketId===d.pocketId&&t.date===raw.date&&t.pic===raw.pic&&t.receiptUrl===raw.receiptUrl&&t.receiptFile===raw.receiptFile&&['Tunai','Transfer'].includes(t.method)&&Number.isSafeInteger(t.amount)&&t.amount>0);
+      const breakdown=[];for(const k of periods){const v=values[k],legs=rows.filter(t=>mpKey(t.duesYear,t.duesMonth)===k),refs=v?.transactionIds||[v?.transactionId],sum=legs.reduce((n,t)=>n+t.amount,0);if(v?.mode!=='cash'||refs.length!==legs.length||new Set(refs).size!==refs.length||!legs.every(t=>refs.includes(t.id))||new Set(legs.map(t=>t.method)).size!==legs.length||sum!==v.amount)valid=false;breakdown.push(mpPeriodLabel(k)+' : '+formatRupiah(sum));}
+      if(!valid)return {...raw,groupIssue:true};
+      const cash=rows.filter(t=>t.method==='Tunai').reduce((n,t)=>n+t.amount,0),bank=rows.filter(t=>t.method==='Transfer').reduce((n,t)=>n+t.amount,0);
+      if(!Number.isSafeInteger(cash+bank))return {...raw,groupIssue:true};
+      return {...raw,groupKind:'program',groupRef:'TRX-'+ref,amount:cash+bank,groupLocation:[cash?locationLabel('Tunai')+' '+formatRupiah(cash):'',bank?locationLabel('Transfer')+' '+formatRupiah(bank):''].filter(Boolean).join(' / '),groupDues:d.name+' · '+periods.map(mpPeriodLabel).join(', '),description:'Iuran '+d.pocketName+' — '+breakdown.join('; ')+' (catatan aktif saat ini)'+(raw.description.includes(' · Penyesuaian: ')?' · Penyesuaian: '+raw.description.split(' · Penyesuaian: ')[1]:''),duesMonth:-1};
+    }
     function openReceiptModal(trxId) {
-      const raw=appState.transactions.find(t=>t.id===trxId);if(!raw)return;const identity=linkedIdentity_(raw),trx=logicalHistory_(appState.transactions).find(t=>t.id===trxId||(identity&&t.groupKind===identity.kind&&t.groupRef===identity.ref))||raw;
+      const raw=appState.transactions.find(t=>t.id===trxId);if(!raw)return;const identity=linkedIdentity_(raw),trx=programReceiptGroup_(appState,raw)||logicalHistory_(appState.transactions).find(t=>t.id===trxId||(identity&&t.groupKind===identity.kind&&t.groupRef===identity.ref))||raw;
       renderCorrectionAudit(raw);document.getElementById('rcpt-smart').hidden=!(smartReady()&&!trx.groupIssue&&(trx.groupKind==='split'||trx.category==='Pemindahan Dana'||(correctionAllowed(trx)&&!trx.duesMember)));const m=receiptModel(trx,REMOTE,onlineReady),session=++receiptSession;receiptCurrent=m;receiptPNG=null;
       for(const [id,value] of Object.entries({id:m.reference||m.id,merchant:m.title,amount:m.amount,date:m.date,pocket:m.pocket,category:m.category,method:m.method,pic:m.pic,desc:m.description,filename:m.attachment,dues:m.dues,impact:m.impact,'status-text':m.status}))document.getElementById('rcpt-'+id).textContent=value;
       document.getElementById('rcpt-status').dataset.kind=m.kind;document.getElementById('rcpt-amount').dataset.kind=m.out?'out':'in';document.getElementById('rcpt-dues-row').hidden=!m.dues;
       const link=document.getElementById('rcpt-link');link.classList.add('hidden');link.removeAttribute('href');link.removeAttribute('download');
       if(/^https:\/\/drive\.google\.com\//.test(trx.receiptUrl||'')||(!REMOTE&&/^data:(image\/(jpeg|png|webp|gif)|application\/pdf);base64,/.test(trx.receiptUrl||''))){link.href=trx.receiptUrl;if(trx.receiptUrl.startsWith('data:'))link.download=trx.receiptFile||'lampiran';link.classList.remove('hidden');}
-      document.getElementById('rcpt-download').disabled=true;const share=document.getElementById('rcpt-share');share.hidden=true;share.disabled=true;document.getElementById('rcpt-wa').disabled=!!m.groupIssue;receiptSetExportStatus(m.groupIssue?'Bukti belum tervalidasi. Ekspor dinonaktifkan sampai diperiksa di Integrity Center.':'Menyiapkan gambar struk…');
+      document.getElementById('rcpt-download').disabled=true;const share=document.getElementById('rcpt-share');share.hidden=true;share.disabled=true;document.getElementById('rcpt-wa').disabled=!!m.groupIssue;document.getElementById('rcpt-copy').disabled=!!m.groupIssue;receiptSetExportStatus(m.groupIssue?'Bukti belum tervalidasi. Ekspor dinonaktifkan sampai diperiksa di Integrity Center.':'Menyiapkan gambar struk…');
       const modal=document.getElementById('receipt-modal');modal.classList.remove('hidden');modal.classList.add('flex');modal.querySelector('.receipt-scroll').scrollTop=0;queueIcons();if(!m.groupIssue)void prepareReceiptPNG(m,session);
     }
     function closeReceiptModal(){++receiptSession;receiptCurrent=null;receiptPNG=null;const modal=document.getElementById('receipt-modal');modal.classList.add('hidden');modal.classList.remove('flex');document.getElementById('rcpt-link').removeAttribute('href');}
     function downloadReceiptPNG(){if(!receiptCurrent||!receiptPNG)return;let url;try{url=URL.createObjectURL(receiptPNG);const a=document.createElement('a');a.href=url;a.download=receiptFileName(receiptCurrent);document.body.append(a);a.click();a.remove();receiptSetExportStatus('Permintaan unduh PNG dikirim ke browser. Periksa folder unduhan.');}catch{receiptSetExportStatus('Unduhan tidak dapat dimulai. Coba bagikan teks.');}finally{if(url)setTimeout(()=>URL.revokeObjectURL(url),30000);}}
     async function shareReceiptPNG(){if(!receiptCurrent||!receiptPNG)return;const session=receiptSession;try{const file=new File([receiptPNG],receiptFileName(receiptCurrent),{type:'image/png'});if(!navigator.canShare?.({files:[file]})||typeof navigator.share!=='function')throw Error('not supported');await navigator.share({files:[file],title:'Bukti pencatatan ICSC Pocket'});if(session===receiptSession)receiptSetExportStatus('Struk diteruskan ke fitur berbagi perangkat.');}catch(e){if(session===receiptSession)receiptSetExportStatus(e.name==='AbortError'?'Berbagi dibatalkan.':'Tidak dapat berbagi gambar. Simpan PNG lalu lampirkan secara manual.');}}
+    async function copyReceiptText(){if(!receiptCurrent||receiptCurrent.groupIssue)return;const session=receiptSession;try{await navigator.clipboard.writeText(receiptText(receiptCurrent));if(session===receiptSession)receiptSetExportStatus('Teks struk disalin.');}catch(e){if(session===receiptSession)receiptSetExportStatus('Salin otomatis tidak tersedia. Gunakan Bagikan teks WhatsApp.');}}
     function shareReceiptWhatsApp(){if(!receiptCurrent||receiptCurrent.groupIssue)return;window.open('https://wa.me/?text='+encodeURIComponent(receiptText(receiptCurrent)),'_blank','noopener,noreferrer');}
 
     // =========================================================
@@ -2501,10 +2522,15 @@ function applyLedgerActionCore_(source,action,p,id,today){
       const amounts={};for(const p of [...periods].sort()){requireRule(mpPeriodAvailable(d,p),'Bulan tidak tersedia atau sudah tercatat.');requireRule(legacyNetForProgram_(state,d,p)<=0,'Setoran kas lama sudah tercatat. Periksa histori iuran.');amounts[p]=money(mpSettings(d,p).rate,true);}
       const total=money(Object.values(amounts).reduce((a,b)=>a+b,0),true);return {amounts,total};
     }
-    function quickProgramPayload(state,value,id,periods,date,method,pic,today){
+    function quickProgramPayload(state,value,id,periods,date,method,pic,today,options={}){
       const d=quickProgramsFor(state,value).find(x=>x.id===id);const r=quickProgramAmounts(state,d,periods);
-      requireRule(validDate(date)<=today&&['Tunai','Transfer'].includes(method),'Pilih tanggal penerimaan dan lokasi dana yang valid.');
-      return {mode:'programPayment',programId:d.id,periods:[...periods].sort(),amounts:r.amounts,rateMode:'historical',recordMode:'cash',method,date,pic:textValue(pic,'PIC',100),confirm:true};
+      requireRule(validDate(date)<=today&&['Tunai','Transfer','Split'].includes(method),'Pilih tanggal penerimaan dan lokasi dana yang valid.');
+      const amounts={...r.amounts};for(const [k,v] of Object.entries(options.amounts||{})){requireRule(Object.prototype.hasOwnProperty.call(amounts,k),'Periode penyesuaian tidak valid.');amounts[k]=money(v,true);}
+      const total=money(Object.values(amounts).reduce((a,b)=>a+b,0),true),changed=periods.some(k=>amounts[k]!==r.amounts[k]);
+      const p={mode:'programPayment',programId:d.id,periods:[...periods].sort(),amounts,rateMode:'historical',recordMode:'cash',method,date,pic:textValue(pic,'PIC',100),confirm:true};
+      if(changed)p.adjustReason=textValue(options.reason,'Alasan penyesuaian',200);
+      if(method==='Split'){p.splitCash=money(options.splitCash,true);p.splitBank=money(total-p.splitCash,true);}
+      return p;
     }
     function syncMemberDropdowns() {
       const sel=document.getElementById('trx-dues-member'),datalist=document.getElementById('icsc-members-datalist'),opnamePic=document.getElementById('opname-pic'),rows=quickMemberChoices(appState,todayID().slice(0,7));
@@ -2515,7 +2541,8 @@ function applyLedgerActionCore_(source,action,p,id,today){
     }
     function updateOpnamePic(){const sel=document.getElementById('opname-pic'),input=document.getElementById('opname-pic-manual'),manual=sel.value==='OTHER';input.classList.toggle('hidden',!manual);input.required=manual;if(!manual)input.value=sel.options[sel.selectedIndex]?.text||'';}
 
-    let trxIsDues=false, trxReturnFocus=null,quickMemberValue="",quickProgramId="",quickPeriods=new Set();
+    let trxIsDues=false, trxReturnFocus=null,quickMemberValue="",quickProgramId="",quickPeriods=new Set(),quickCustomAmounts={};
+    let programReceiptReady=false, lastTransactionPIC="", lastCommittedRequest="";
     let correctionId=null,correctionRevision=null,correctionReady=false,fundTransferReady=false,splitReady=false;
     function correctionRows(el,rows){el.replaceChildren();for(const [label,value] of rows){const div=document.createElement('div'),a=document.createElement('span'),b=document.createElement('strong');a.textContent=label;b.textContent=value;div.append(a,b);el.append(div);}}
     function correctionDetails(t){return [['Tanggal',formatDateID(t.date)],['Jenis',t.type],['Nominal',formatRupiah(t.amount)],['Kategori',t.category],['Lokasi',locationLabel(t.method)],['Kantong',t.pocketName],['Keterangan',t.description]];}
@@ -2540,7 +2567,7 @@ function applyLedgerActionCore_(source,action,p,id,today){
       document.getElementById('trx-date').max=todayID();document.getElementById('trx-date').value = todayID();
       clearTrxReceipt();
       document.getElementById('trx-method').value='';
-      document.getElementById('trx-pic').value='';
+      document.getElementById('trx-pic').value=lastTransactionPIC;
       document.getElementById('trx-amount').value = '';document.getElementById('trx-split-cash').value='';
       document.getElementById('trx-desc').value = '';
       document.getElementById('trx-dues-member').value = 'NONE';
@@ -2605,7 +2632,7 @@ function applyLedgerActionCore_(source,action,p,id,today){
     function setIncomeKind(isDues){
       trxIsDues=Boolean(isDues)&&val('trx-type-input')==='Masuk';
       const section=document.getElementById('dues-payment-section'),member=document.getElementById('trx-dues-member'),cat=document.getElementById('trx-category'),desc=document.getElementById('trx-desc');
-      section.classList.toggle('hidden',!trxIsDues);section.inert=!trxIsDues;const splitOption=document.querySelector('#trx-method option[value=Split]');if(splitOption){splitOption.disabled=trxIsDues||!splitReady;splitOption.textContent=splitReady?'Split tunai & rekening':'Split — perbarui backend';}
+      section.classList.toggle('hidden',!trxIsDues);section.inert=!trxIsDues;const splitOption=document.querySelector('#trx-method option[value=Split]');if(splitOption){splitOption.disabled=(trxIsDues&&!val('trx-dues-member').startsWith('program:'))||!splitReady;splitOption.textContent=splitReady?'Split tunai & rekening':'Split — perbarui backend';}
       document.getElementById('trx-kind-dues').setAttribute('aria-pressed',String(trxIsDues));document.getElementById('trx-kind-general').setAttribute('aria-pressed',String(!trxIsDues));
       if(trxIsDues){cat.value='Iuran Rutin';if(val('trx-method')==='Split')document.getElementById('trx-method').value='';handleDuesSelectionChange();}
       else{member.value='NONE';resetQuickProgram();setQuickForm(false);if(desc.value===lastAutoGeneratedDesc)desc.value='';lastAutoGeneratedDesc='';if(val('trx-type-input')==='Masuk'&&cat.value==='Iuran Rutin')cat.value='';document.getElementById('trx-dues-month').value='';}
@@ -2639,16 +2666,19 @@ function applyLedgerActionCore_(source,action,p,id,today){
       if(m.invalid)el.append(note('Saldo lokasi dana tidak mencukupi. Pilih lokasi lain atau ubah nominal.','error'));
     }
 
-    function resetQuickProgram(){quickMemberValue='';quickProgramId='';quickPeriods.clear();document.getElementById('trx-program-fields').hidden=true;document.getElementById('trx-program-period').hidden=true;}
+    function clearQuickCustom(){quickCustomAmounts={};const c=document.getElementById('trx-custom');c.hidden=true;c.open=false;document.getElementById('trx-adjust-reason').value='';document.getElementById('trx-custom-amounts').replaceChildren();}
+    function resetQuickProgram(){quickMemberValue='';quickProgramId='';quickPeriods.clear();clearQuickCustom();document.getElementById('trx-program-fields').hidden=true;document.getElementById('trx-program-period').hidden=true;}
     function setQuickForm(on){
       const amount=document.getElementById('trx-amount'),desc=document.getElementById('trx-desc');
-      if(amount.readOnly!==on){amount.value='';if(on&&document.getElementById('trx-receipt-file').files.length){clearTrxReceipt();showToast('Lampiran tidak dibawa ke pembayaran program.','error');}if(!on){document.getElementById('trx-pocket').value='';desc.value='';lastAutoGeneratedDesc='';}}
+      if(amount.readOnly!==on){amount.value='';if(document.getElementById('trx-receipt-file').files.length)clearTrxReceipt();if(!on){document.getElementById('trx-pocket').value='';desc.value='';lastAutoGeneratedDesc='';}}
       amount.readOnly=on;document.getElementById('trx-amount-help').hidden=!on;desc.required=!on;
-      for(const id of ['trx-general-heading','trx-general-fields','trx-desc-heading','trx-desc-wrap','trx-receipt-wrap'])document.getElementById(id).hidden=on;
+      for(const id of ['trx-general-heading','trx-general-fields','trx-desc-heading','trx-desc-wrap'])document.getElementById(id).hidden=on;
+      document.getElementById('trx-receipt-wrap').hidden=on&&!programReceiptReady;
+      const split=document.querySelector('#trx-method option[value=Split]');if(split){split.disabled=!splitReady||(trxIsDues&&(!on||!val('trx-dues-member').startsWith('program:')));if(split.disabled&&val('trx-method')==='Split')document.getElementById('trx-method').value='';}
       document.getElementById('trx-dues-month-wrap').hidden=on;
     }
     function quickProgramChanged(){
-      quickProgramId=val('trx-program');quickPeriods.clear();
+      quickProgramId=val('trx-program');quickPeriods.clear();clearQuickCustom();clearTrxReceipt();
       document.getElementById('trx-program-period').hidden=!quickProgramId;
       renderQuickMonths();
     }
@@ -2660,15 +2690,22 @@ function applyLedgerActionCore_(source,action,p,id,today){
           const key=mpKey(year,i),paid=!!mpValues(d)[key],legacy=legacyNetForProgram_(appState,d,key)>0,available=mpPeriodAvailable(d,key)&&!legacy,b=document.createElement('button');
           b.type='button';b.textContent=MONTHS_FULL[i].slice(0,3);b.disabled=!available;b.setAttribute('aria-pressed',String(quickPeriods.has(key)));b.setAttribute('aria-label',mpPeriodLabel(key)+(paid?' · tercatat':legacy?' · kas lama':!available?' · tidak tersedia':''));
           if(!available){const small=document.createElement('small');small.textContent=paid?'Tercatat':legacy?'Kas lama':'—';b.append(small);}
-          b.onclick=()=>{if(quickPeriods.has(key))quickPeriods.delete(key);else quickPeriods.add(key);renderQuickMonths();};grid.append(b);
+          b.onclick=()=>{if(quickPeriods.has(key)){quickPeriods.delete(key);delete quickCustomAmounts[key];}else quickPeriods.add(key);renderQuickMonths();};grid.append(b);
         }
       }
       const amount=document.getElementById('trx-amount'),hint=document.getElementById('trx-dues-hint'),pocket=document.getElementById('trx-pocket');
       pocket.value=d?d.pocketId:'';document.getElementById('trx-category').value='Iuran Rutin';
       amount.value='';document.getElementById('trx-program-selected').textContent=[...quickPeriods].sort().map(mpPeriodLabel).join(', ');
       hint.textContent=!d?'Pilih program / kantong.':!quickPeriods.size?'Pilih bulan yang belum tercatat. Pembayaran di muka hanya jika uang sudah diterima.':'Nominal mengikuti tarif historis bulan terpilih.';
-      if(d&&quickPeriods.size){try{amount.value=quickProgramAmounts(appState,d,[...quickPeriods]).total.toLocaleString('id-ID');}catch(ex){hint.textContent=ex.message;}}
+      const custom=document.getElementById('trx-custom'),container=document.getElementById('trx-custom-amounts');custom.hidden=!programReceiptReady||!d||!quickPeriods.size;container.replaceChildren();
+      if(d&&quickPeriods.size){for(const k of [...quickPeriods].sort()){const label=document.createElement('label'),field=document.createElement('input');label.className='block text-xs font-bold';label.textContent=mpPeriodLabel(k);field.className='w-full px-3 py-2 rounded-xl border border-stone-300 mt-1';field.inputMode='numeric';field.value=quickCustomAmounts[k]??mpSettings(d,k).rate.toLocaleString('id-ID');field.oninput=()=>{handleCurrencyInput(field);quickCustomAmounts[k]=field.value;updateQuickAmount();};label.append(field);container.append(label);}updateQuickAmount();}
+      else{custom.open=false;document.getElementById('trx-adjust-reason').value='';}
       refreshAllSearchableSelects();updateTransactionAllocationPreview();
+    }
+    function updateQuickAmount(){
+      const d=quickProgramsFor(appState,quickMemberValue).find(p=>p.id===quickProgramId),el=document.getElementById('trx-amount');
+      try{const r=quickProgramAmounts(appState,d,[...quickPeriods]);const total=money(Object.entries(r.amounts).reduce((n,[k,v])=>n+(Object.prototype.hasOwnProperty.call(quickCustomAmounts,k)?strictTeamRate(quickCustomAmounts[k]):v),0),true);el.value=total.toLocaleString('id-ID');}catch(e){el.value='';}
+      updateTransactionAllocationPreview();
     }
     function showQuickMember(value){
       setQuickForm(true);
@@ -2735,16 +2772,18 @@ function applyLedgerActionCore_(source,action,p,id,today){
       if(isDues&&p.type==='Masuk'){if(p.category!=='Iuran Rutin')return {id:'trx-category',message:'Pilih kategori Iuran Rutin untuk pembayaran anggota.'};if(!p.duesMember)return {id:'trx-dues-member',message:'Pilih anggota pembayar iuran.'};if(!/^(?:[0-9]|1[01])$/.test(String(month)))return {id:'trx-dues-month',message:'Pilih bulan iuran terlebih dahulu.'};}
       return null;
     }
+    function similarIncome_(rows,p){return logicalHistory_(rows).some(t=>!t.groupIssue&&!t.duesMember&&t.type==='Masuk'&&t.date===p.date&&t.amount===p.amount&&t.category===p.category&&t.pocketId===p.pocketId&&t.method===p.method&&String(t.description).trim().toLowerCase()===String(p.description).trim().toLowerCase());}
     async function submitTransaction(e) {
       e.preventDefault(); if(busy) return;
-      const type=val('trx-type-input'), m=val('trx-dues-member'), member=type==='Masuk'&&trxIsDues&&m!=='NONE'?appState.teamDues[Number(m)]:null;
+      const currentRevision=revisionToken,type=val('trx-type-input'), m=val('trx-dues-member'), member=type==='Masuk'&&trxIsDues&&m!=='NONE'?appState.teamDues[Number(m)]:null;
       if(type==='Masuk'&&trxIsDues&&m.startsWith('program:')){
         try{
-          const rev=revisionToken,p=quickProgramPayload(appState,m,quickProgramId,[...quickPeriods],val('trx-date'),val('trx-method'),val('trx-pic'),todayID());
+          const rev=revisionToken,p=quickProgramPayload(appState,m,quickProgramId,[...quickPeriods],val('trx-date'),val('trx-method'),val('trx-pic'),todayID(),{amounts:Object.fromEntries(Object.entries(quickCustomAmounts).map(([k,v])=>[k,strictTeamRate(v)])),reason:val('trx-adjust-reason'),splitCash:amt('trx-split-cash')});
           const d=quickProgramsFor(appState,m).find(x=>x.id===p.programId);const total=Object.values(p.amounts).reduce((a,b)=>a+b,0);
           if(!await askConfirm('Konfirmasi pembayaran',d.name+' · '+d.pocketName+' · '+p.periods.map(mpPeriodLabel).join(', ')+' · '+formatRupiah(total)+'. Pastikan seluruh uang sudah diterima.','Lanjut ke PIN'))return;
           if(rev!==revisionToken)return showToast('Data berubah. Tutup form dan buka kembali sebelum menyimpan.','error');
-          if(await mutate('UPDATE_DUES',p))closeTransactionModal();
+          const file=document.getElementById('trx-receipt-file').files[0];if((file||p.adjustReason)&&!programReceiptReady)return showToast('Perbarui backend untuk lampiran atau penyesuaian program.','error');
+          if(await mutate('UPDATE_DUES',p,file)){lastTransactionPIC=p.pic;closeTransactionModal();const ref=lastCommittedRequest,first=appState.transactions.find(t=>t.duesProgramId===p.programId&&programReceiptRef_(t)===ref);if(ref&&first)openReceiptModal(first.id);}
         }catch(ex){showToast(ex.message,'error');}return;
       }
       if(type==='Masuk'&&trxIsDues&&!member){const trigger=document.getElementById('ss-trigger-trx-dues-member');trigger?.setAttribute('aria-invalid','true');trigger?.focus({preventScroll:false});return showToast('Pilih anggota pembayar iuran terlebih dahulu.','error');}
@@ -2754,7 +2793,9 @@ function applyLedgerActionCore_(source,action,p,id,today){
       if(missing){const trigger=document.getElementById('ss-trigger-'+missing.id);trigger?.setAttribute('aria-invalid','true');trigger?.focus({preventScroll:false});return showToast(missing.message,'error');}
       try{applyLedgerAction(appState,'ADD_TRANSACTION',payload,'preview-'+Date.now(),todayID());}catch(err){return showToast(err.message,'error');}
       const file=document.getElementById('trx-receipt-file').files[0];
-      if(await mutate('ADD_TRANSACTION',payload,file)) closeTransactionModal();
+      if(payload.type==='Masuk'&&!payload.duesMember&&similarIncome_(appState.transactions,payload)&&!await askConfirm('Pemasukan serupa sudah tercatat','Periksa riwayat. Lanjutkan hanya jika ini penerimaan uang yang benar-benar berbeda.','Tetap catat'))return;
+      if(currentRevision!==revisionToken)return showToast('Data berubah. Buka ulang form.','error');
+      if(await mutate('ADD_TRANSACTION',payload,file)){lastTransactionPIC=payload.pic;closeTransactionModal();const ref=lastCommittedRequest,row=appState.transactions.find(t=>t.id==='TRX-'+ref||t.splitGroup==='TRX-'+ref);if(ref&&row)openReceiptModal(row.id);}
     }
 
     // =========================================================
@@ -3772,7 +3813,7 @@ function batchDuesApply(source,p,id,today,y){const original=source.teamDues.find
     let lastVerifiedDay='',lastVerifiedAt=null;
     function reusableRevision(){return onlineReady&&motionHasSnapshot&&appState.duesYear===duesYear&&lastVerifiedDay===todayID()&&/^[a-f0-9]{64}$/.test(revisionToken||'')?revisionToken:null;}
     function syncFreshness(unchanged){lastVerifiedDay=todayID();lastVerifiedAt=new Date();const el=document.getElementById('api-freshness');el.textContent='Refresh '+lastVerifiedAt.toLocaleTimeString('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',second:'2-digit'})+' WIB'+(unchanged?' · revisi sama':' · revisi terbaru');}
-    async function loadRemote(){if(!REMOTE||busy)return;window.icscLaunch?.start();const known=reusableRevision(),btn=document.getElementById('api-refresh');busy=true;onlineReady=false;btn.disabled=true;btn.setAttribute('aria-busy','true');statusText('Menghubungkan ke Google Sheets…');motionPending(true);try{const r=await apiCall('GET_ALL_STATE',undefined,undefined,undefined,known);const unchanged=r.unchanged===true;if(r.security?.multiYear!==true||(unchanged?(!known||r.revision!==known||r.year!==duesYear||appState.duesYear!==duesYear):r.state?.duesYear!==duesYear))throw new Error('Respons backend tidak sesuai. Muat ulang data.');if(!unchanged){appState=r.state;revisionToken=r.revision;}correctionReady=r.security?.transactionCorrection===true;fundTransferReady=r.security?.fundTransfer===true;splitReady=r.security?.transactionSplit===true;pinReady=r.security?.protocol===PIN_PROTOCOL&&r.security.configured===true&&r.security.locations===true&&r.security.duesReconciliation===true&&r.security.multiYear===true&&appState.duesYear===duesYear;document.getElementById('pin-change-btn').classList.toggle('hidden',!pinReady);motionPending(false);if(!unchanged){document.querySelectorAll('[id$="-modal"]').forEach(m=>{m.classList.add('hidden');m.classList.remove('flex');});refreshAllUI();motionHasSnapshot=true;}onlineReady=true;syncFreshness(unchanged);if(pendingWrite_())showToast('Ada penyimpanan sebelumnya yang belum pasti. Periksa riwayat sebelum mencatat lagi. ID: '+pendingWrite_(),'error');statusText(pinReady?'Online • Google Sheets • PIN Protected':'Online • hanya baca • PIN belum siap / backend lama');}catch(e){onlineReady=false;pinReady=false;motionPending(false,true);document.getElementById('api-freshness').textContent='Belum terverifikasi • muat ulang data';statusText('Koneksi gagal • perubahan diblokir. Muat ulang data.');if(!window.icscLaunch?.report(e.message))showToast(e.message,'error');}finally{busy=false;btn.disabled=false;btn.removeAttribute('aria-busy');window.icscLaunch?.finish(onlineReady);}}
+    async function loadRemote(){if(!REMOTE||busy)return;window.icscLaunch?.start();const known=reusableRevision(),btn=document.getElementById('api-refresh');busy=true;onlineReady=false;btn.disabled=true;btn.setAttribute('aria-busy','true');statusText('Menghubungkan ke Google Sheets…');motionPending(true);try{const r=await apiCall('GET_ALL_STATE',undefined,undefined,undefined,known);const unchanged=r.unchanged===true;if(r.security?.multiYear!==true||(unchanged?(!known||r.revision!==known||r.year!==duesYear||appState.duesYear!==duesYear):r.state?.duesYear!==duesYear))throw new Error('Respons backend tidak sesuai. Muat ulang data.');if(!unchanged){appState=r.state;revisionToken=r.revision;}correctionReady=r.security?.transactionCorrection===true;fundTransferReady=r.security?.fundTransfer===true;splitReady=r.security?.transactionSplit===true;programReceiptReady=r.security?.programReceipt===true;pinReady=r.security?.protocol===PIN_PROTOCOL&&r.security.configured===true&&r.security.locations===true&&r.security.duesReconciliation===true&&r.security.multiYear===true&&appState.duesYear===duesYear;document.getElementById('pin-change-btn').classList.toggle('hidden',!pinReady);motionPending(false);if(!unchanged){document.querySelectorAll('[id$="-modal"]').forEach(m=>{m.classList.add('hidden');m.classList.remove('flex');});refreshAllUI();motionHasSnapshot=true;}onlineReady=true;syncFreshness(unchanged);if(pendingWrite_())showToast('Ada penyimpanan sebelumnya yang belum pasti. Periksa riwayat sebelum mencatat lagi. ID: '+pendingWrite_(),'error');statusText(pinReady?'Online • Google Sheets • PIN Protected':'Online • hanya baca • PIN belum siap / backend lama');}catch(e){onlineReady=false;pinReady=false;motionPending(false,true);document.getElementById('api-freshness').textContent='Belum terverifikasi • muat ulang data';statusText('Koneksi gagal • perubahan diblokir. Muat ulang data.');if(!window.icscLaunch?.report(e.message))showToast(e.message,'error');}finally{busy=false;btn.disabled=false;btn.removeAttribute('aria-busy');window.icscLaunch?.finish(onlineReady);}}
     function readReceipt(file){return new Promise((resolve,reject)=>{if(file.size>5*1024*1024||!['image/jpeg','image/png','image/webp','image/gif','application/pdf'].includes(file.type))return reject(new Error('Lampiran JPG/PNG/WEBP/GIF/PDF maksimal 5 MB.'));const reader=new FileReader();reader.onerror=()=>reject(new Error('File gagal dibaca.'));reader.onload=()=>resolve({name:file.name,mime:file.type,base64:String(reader.result).split(',')[1]});reader.readAsDataURL(file);});}
     let savingInert=[],savingFocus=null;
     function setSavingUI(active,message){const layer=document.getElementById('saving-overlay');if(active){if(layer.classList.contains('hidden')){savingFocus=document.activeElement;savingInert=Array.from(document.body.children).filter(el=>el!==layer&&el.id!=='toast-container'&&el.tagName!=='SCRIPT'&&el.tagName!=='DATALIST').map(el=>[el,el.inert]);savingInert.forEach(([el])=>el.inert=true);layer.classList.remove('hidden');layer.classList.add('flex');layer.focus();}document.getElementById('saving-message').textContent=message||'Sedang mengirim perubahan ke database. Jangan tutup halaman.';}else{layer.classList.add('hidden');layer.classList.remove('flex');savingInert.forEach(([el,prior])=>el.inert=prior);savingInert=[];if(savingFocus&&savingFocus.isConnected)savingFocus.focus();savingFocus=null;}}
@@ -3787,9 +3828,9 @@ function batchDuesApply(source,p,id,today,y){const original=source.teamDues.find
     function pendingWrite_(){try{return globalThis.sessionStorage?.getItem(PENDING_WRITE_KEY)||pendingWriteMemory;}catch(e){return pendingWriteMemory;}}
     function setPendingWrite_(id){pendingWriteMemory=id;try{if(id)globalThis.sessionStorage?.setItem(PENDING_WRITE_KEY,id);else globalThis.sessionStorage?.removeItem(PENDING_WRITE_KEY);}catch(e){}}
     function acknowledgePendingWrite_(){const id=pendingWrite_();if(!id)return true;if(!globalThis.confirm?.('Penyimpanan sebelumnya belum pasti (ID '+id+'). Periksa riwayat dan saldo setelah muat ulang. Apakah Anda sudah memeriksanya dan ingin melanjutkan pencatatan baru?'))return false;setPendingWrite_('');return true;}
-    async function mutate(action,payload,file){if(busy||!onlineReady||!REMOTE||!pinReady){showToast('Perubahan diblokir. Koneksi dan PIN backend harus siap.','error','failed');return false;}if(!acknowledgePendingWrite_())return false;busy=true;let sent=false,confirmed=false,auth=null;const id=globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+    async function mutate(action,payload,file){lastCommittedRequest='';if(busy||!onlineReady||!REMOTE||!pinReady){showToast('Perubahan diblokir. Koneksi dan PIN backend harus siap.','error','failed');return false;}if(!acknowledgePendingWrite_())return false;busy=true;let sent=false,confirmed=false,auth=null;const id=globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
       try{auth=await askTreasurerPIN(action,payload);if(!auth)return false;statusText('Menyimpan…');setSavingUI(true,file?'Menyiapkan lampiran bukti…':'Memproses perubahan…');await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));if(file)payload.receipt=await readReceipt(file);if(action==='CHANGE_PIN')payload.newPin=auth.newPin;
-        setSavingUI(true,'Mengirim data dan menunggu konfirmasi Google Sheets…');setPendingWrite_(id);sent=true;const r=await apiCall(action,payload,id,auth.pin);confirmed=true;setPendingWrite_('');if(r.security?.protocol!==PIN_PROTOCOL||r.security.multiYear!==true||r.state.duesYear!==duesYear)throw new Error('Backend tidak mendukung otorisasi PIN.');appState=r.state;revisionToken=r.revision;pinReady=r.security.configured===true&&r.security.locations===true&&r.security.duesReconciliation===true&&r.security.multiYear===true&&r.state.duesYear===duesYear;refreshAllUI();statusText('Online • Google Sheets • tersimpan • PIN Protected');showToast(saveSuccessMessage(action,payload),'success','saved');return true;
+        setSavingUI(true,'Mengirim data dan menunggu konfirmasi Google Sheets…');setPendingWrite_(id);sent=true;const r=await apiCall(action,payload,id,auth.pin);confirmed=true;setPendingWrite_('');if(r.security?.protocol!==PIN_PROTOCOL||r.security.multiYear!==true||r.state.duesYear!==duesYear)throw new Error('Backend tidak mendukung otorisasi PIN.');appState=r.state;revisionToken=r.revision;pinReady=r.security.configured===true&&r.security.locations===true&&r.security.duesReconciliation===true&&r.security.multiYear===true&&r.state.duesYear===duesYear;refreshAllUI();lastCommittedRequest=id;statusText('Online • Google Sheets • tersimpan • PIN Protected');showToast(saveSuccessMessage(action,payload),'success','saved');return true;
       }catch(e){const result=classifySaveFailure(sent,e.code,confirmed);if(sent&&result!=='unknown')setPendingWrite_('');if(result==='unknown'||result==='refresh'){onlineReady=false;statusText('Perlu muat ulang dan periksa data sebelum mengulangi.');}else{if(e.code==='PIN_NOT_CONFIGURED'){pinReady=false;document.getElementById('pin-change-btn').classList.add('hidden');}statusText('Online • perubahan ditolak');}const message=confirmed?'Server mengonfirmasi penyimpanan, tetapi tampilan belum berhasil diperbarui. Muat ulang data.':result==='unknown'?'Jangan ulangi transaksi. Muat ulang dan periksa riwayat terlebih dahulu. ID: '+id+'. '+(e.message||''):result==='refresh'?'Data telah berubah. Muat ulang dan periksa sebelum mencoba lagi.':(e.message||'Perubahan tidak tersimpan. Periksa data dan coba kembali.');showToast(message,'error',result);return confirmed;}finally{if(auth){auth.pin='';auth.newPin='';}delete payload.newPin;busy=false;setSavingUI(false);}}
     function setupAccessibleModals(){
       const modals=[...document.querySelectorAll('[id$="-modal"]')].filter(m=>m.id!=='transaction-modal');
@@ -4004,6 +4045,7 @@ function batchDuesApply(source,p,id,today,y){const original=source.teamDues.find
       const search=document.getElementById('mp-search').value.trim().toLowerCase(),year=duesYear,model=mpMatrixModel_(all,appState.pockets||[],year,filter.value,search,todayID().slice(0,7)),list=model.rows;
       document.getElementById('mp-overview').innerHTML=`<div class="mp-stat"><div><small>Anggota · ${year}</small><strong>${model.memberCount}</strong></div><div><small>Aktif saat ini / histori</small><strong>${model.active} / ${list.length}</strong></div><div><small>Total setoran · ${year}</small><strong>${mpMoney(model.total)}</strong></div></div>`;
       const el=document.getElementById('mp-results');
+      if(document.getElementById('sr-panel')?.open)srRender(true);
       if(!Array.isArray(appState.duesPrograms)){el.innerHTML='<p class="mp-note">Perbarui backend untuk mengaktifkan Program Iuran.</p>';return;}
       if(!list.length){el.innerHTML='<p class="mp-note">Belum ada program pada periode ini. Tambahkan anggota atau program baru.</p>';return;}
       const mobile=duesMobile();
@@ -4169,6 +4211,70 @@ function smartCorrection_(source,p,id,today){
       document.getElementById('sc-operation')?.addEventListener('change',smartFieldsToggle);document.getElementById('sc-method')?.addEventListener('change',smartFieldsToggle);const result=await promise;if(!result)return;const a=ledgerTotals(appState),b=ledgerTotals(result.next),items=[['Total Kas',a.totalSaldo,b.totalSaldo],[locationLabel('Tunai'),a.tunai,b.tunai],[locationLabel('Transfer'),a.rekening,b.rekening],['Kas Utama',a.kasUtama,b.kasUtama],...result.next.pockets.map(k=>[k.name,appState.pockets.find(x=>x.id===k.id)?.current||0,k.current]).filter(r=>r[1]!==r[2])];
       const rows=items.map(([l,x,y])=>`<div class="mp-line"><span>${escapeHTML(l)}</span><strong>${mpMoney(x)} → ${mpMoney(y)}</strong></div>`).join('');const ok=await editDialog('Konfirmasi dampak koreksi',result.p.operation==='cancel'?'Catatan aktif akan dibatalkan. Salinan lengkap tersimpan di Riwayat Koreksi.':'Catatan aktif akan diganti dan salinan awal diarsipkan.',`<div class="mp-membercard">${rows}</div><label class="mp-check"><input type="checkbox" id="sc-confirm" required> Saya telah memeriksa bukti dan dampak saldo.</label>`,()=>{requireRule(document.getElementById('sc-confirm').checked&&revisionToken===rev&&smartReady(),'Konfirmasi atau muat ulang data.');return true;},'Lanjut ke PIN');if(!ok||revisionToken!==rev)return;if(await mutate('SMART_CORRECTION',result.p)){if(kind==='program'){if(mpPayment){mpPayment.periods=[];mpPayment.confirm=false;renderProgramProfile();}}else closeReceiptModal();}}
     async function openSmartLog(){document.getElementById('settings-menu').open=false;let result;try{result=await privateRequest_('GET_PRIVATE_AUDIT',{kind:'smart'},'Buka Riwayat Koreksi');}catch(e){return showToast(e.message,'error');}if(!result)return;if(!Array.isArray(result.logs))return showToast('Respons riwayat koreksi tidak valid.','error');const logs=result.logs;const display=logs.slice(0,50).map(e=>{let a,b;try{a=JSON.parse(e.before);b=JSON.parse(e.after);for(const x of [a,b])if(!x||!x.balances||!Number.isSafeInteger(x.balances.totalSaldo)||(x.transactions!==undefined&&(!Array.isArray(x.transactions)||x.transactions.some(t=>!t||typeof t!=='object'))))throw Error('Snapshot tidak valid');}catch{return '<p>Snapshot tidak valid. Periksa Integrity Center.</p>';}const summary=(x)=>{const t=x.transactions||[];return `${x.period?mpPeriodLabel(x.period)+' · ':''}${x.payment?mpMoney(x.payment.amount):t.length?t.map(v=>mpMoney(v.amount)+' '+locationLabel(v.method)).join(' / '):'Dibatalkan'} · Total kas ${mpMoney(x.balances.totalSaldo)}`;};return `<details class="mp-membercard"><summary><strong>${escapeHTML(e.date+' · '+(e.operation==='cancel'?'Pembatalan':'Koreksi')+' · '+e.kind)}</strong></summary><p class="mp-note">${escapeHTML(e.ref+' · '+e.pic+' · '+e.reason)}</p><p><strong>Sebelum:</strong> ${escapeHTML(summary(a))}</p><p><strong>Sesudah:</strong> ${escapeHTML(summary(b))}</p><details><summary>Snapshot lengkap</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px">${escapeHTML(JSON.stringify({sebelum:a,sesudah:b},null,2))}</pre></details></details>`;}).join('');await editDialog('Riwayat Koreksi','Menampilkan maksimal 50 perubahan terbaru. Arsip lengkap tersedia di Google Sheets / backup JSON.',display||'<p>Belum ada koreksi.</p>',()=>true,'Tutup');}
+
+    // Smart dues reminder. Read-only model; payment reuses existing programPayment/PIN flow.
+    let srLimit=10,srYear=null,srCurrent=null,srSnapshot=null,srMessageSnapshot=null;
+    function srModel(all,year,month,current,filter='all',search='',sort='amount'){
+      const end=mpKey(year,month),rows=[];
+      for(const [index,d] of all.entries()){
+        if(filter!=='all'&&d.pocketId!==filter||!d.name.toLowerCase().includes(search))continue;
+        const events=mpParsedLifecycle_(d);
+        let payments;try{payments=JSON.parse(d.payments||'{}');}catch(_){throw Error('Histori pembayaran tidak valid. Muat ulang data.');}
+        if(!events||!payments||typeof payments!=='object'||Array.isArray(payments))throw Error('Histori program tidak valid. Muat ulang data.');
+        const periods=[];
+        for(let i=0;i<12;i++){
+          const p=mpKey(year,i);if(p>end||p>current)break;
+          const settings=mpSettingsFromEvents_(d,p,events);
+          if(settings.status!=='active'||Object.prototype.hasOwnProperty.call(payments,p))continue;
+          if(!Number.isSafeInteger(settings.rate)||settings.rate<=0)throw Error('Tarif program tidak valid. Periksa data.');
+          periods.push({period:p,amount:settings.rate});
+        }
+        if(periods.length){const amount=periods.reduce((n,x)=>n+x.amount,0);if(!Number.isSafeInteger(amount))throw Error('Total tunggakan tidak valid.');rows.push({index,id:d.id,name:d.name,memberKey:d.memberId?'id:'+d.memberId:'name:'+mpMemberKey(d.name),pocketId:d.pocketId,pocketName:d.pocketName,periods,amount,inactive:mpSettingsFromEvents_(d,current,events).status!=='active'});}
+      }
+      rows.sort((a,b)=>(sort==='name'?0:sort==='months'?b.periods.length-a.periods.length:b.amount-a.amount)||a.name.localeCompare(b.name,'id',{sensitivity:'base'})||a.pocketName.localeCompare(b.pocketName,'id'));
+      return {rows,members:new Set(rows.map(x=>x.memberKey)).size,months:rows.reduce((n,x)=>n+x.periods.length,0),total:rows.reduce((n,x)=>n+x.amount,0)};
+    }
+    function srMessage(row,cutoff){return 'Halo '+row.name+', izin mengingatkan iuran '+row.pocketName+' yang belum tercatat hingga '+mpPeriodLabel(cutoff)+':\n'+row.periods.map(x=>'• '+mpPeriodLabel(x.period)+' — '+mpMoney(x.amount)).join('\n')+'\nTotal: '+mpMoney(row.amount)+'\nJika sudah membayar, mohon konfirmasi ke bendahara. Terima kasih.\n\nPantau saldo kas melalui link:\nhttps://icsc-pocket.vercel.app/';}
+    function srRender(reset=false){
+      const el=id=>document.getElementById(id),year=Number(duesYear),current=todayID().slice(0,7),m=el('sr-month'),list=el('sr-list'),summary=el('sr-summary'),more=el('sr-more');
+      if(!m||!list||!summary||!more)return;
+      if(reset||srYear!==year)srLimit=10;
+      if(srYear!==year||srCurrent!==current||!m.options.length){srYear=year;srCurrent=current;const max=year<Number(current.slice(0,4))?11:year===Number(current.slice(0,4))?Number(current.slice(5))-1:-1;m.replaceChildren(...Array.from({length:max+1},(_,i)=>new Option(MONTHS_FULL[i]+' '+year,String(i))));if(max>=0)m.value=String(max);}
+      srSnapshot=null;more.hidden=true;list.replaceChildren();summary.textContent='';
+      if(!onlineReady||!Array.isArray(appState.duesPrograms)){summary.textContent='Muat ulang data untuk melihat tunggakan.';return;}
+      if(!m.options.length){summary.textContent='Periode mendatang belum termasuk tunggakan.';return;}
+      try{
+        const month=Number(m.value),model=srModel(programList(),year,month,current,el('mp-filter').value||'all',el('mp-search').value.trim().toLowerCase(),el('sr-sort').value);
+        srSnapshot={state:appState,revision:revisionToken,day:todayID(),model,cutoff:mpKey(year,month)};
+        summary.innerHTML='<div class="mp-stat"><div><small>Anggota belum bayar</small><strong>'+model.members+'</strong></div><div><small>Bulan-program</small><strong>'+model.months+'</strong></div><div><small>Estimasi tunggakan</small><strong>'+mpMoney(model.total)+'</strong></div></div>';
+        const colors=mpMatrixPalette_(programList(),appState.pockets||[]);
+        list.className='sr-list-grid';
+        list.innerHTML=model.rows.slice(0,srLimit).map((r,i)=>{const accent=r.inactive?'#56616f':(colors.get(r.pocketId)||['#075493'])[0];return '<article class="sr-row" style="--mp-accent:'+accent+'"><header><div><strong>'+escapeHTML(r.name)+'</strong><p class="mp-note">'+escapeHTML(r.pocketName)+(r.inactive?' · Kini nonaktif':'')+'</p></div><span class="sr-amount">'+mpMoney(r.amount)+'</span></header><p class="mp-note">'+r.periods.length+' bulan · '+r.periods.map(x=>escapeHTML(mpPeriodLabel(x.period))).join(', ')+'</p><div class="sr-actions"><button type="button" class="mp-btn" onclick="srOpenMessage('+i+')">Ingatkan</button><button type="button" class="pk-btn primary" onclick="srOpenPayment('+i+')">Catat pembayaran</button></div></article>';}).join('')||'<p class="mp-note">Tidak ada bulan wajib yang belum tercatat untuk filter ini.</p>';
+        more.hidden=model.rows.length<=srLimit;
+      }catch(e){summary.textContent=e.message||'Rekap belum tersedia.';}
+    }
+    function srFresh(s){return !!s&&!busy&&onlineReady&&s.state===appState&&s.revision===revisionToken&&s.day===todayID();}
+    function srRow(i){if(!srFresh(srSnapshot)){showToast('Data berubah. Muat ulang rekap.','error');srRender(true);return null;}return srSnapshot.model.rows[i]||null;}
+    async function srOpenMessage(i){
+      const r=srRow(i);if(!r)return;srMessageSnapshot=srSnapshot;
+      const fields='<label class="block text-sm font-bold">Pesan WhatsApp<textarea id="sr-message" class="sr-message" rows="9">'+escapeHTML(srMessage(r,srSnapshot.cutoff))+'</textarea></label><p class="mp-note">Pilih penerima sendiri di WhatsApp. Pesan tidak dikirim otomatis.</p><div class="sr-actions"><button type="button" class="mp-btn" onclick="srShare(false)">Salin pesan</button><button type="button" class="pk-btn primary" onclick="srShare(true)">Buka WhatsApp</button></div>';
+      await editDialog('Pengingat iuran',r.name+' · '+r.pocketName,fields,()=>true,'Tutup');srMessageSnapshot=null;
+    }
+    async function srShare(send){
+      if(!srFresh(srMessageSnapshot))return showToast('Data berubah. Buka ulang pengingat.','error');
+      const area=document.getElementById('sr-message'),msg=area?.value.trim();if(!msg)return showToast('Pesan masih kosong.','error');
+      if(send){window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');return;}
+      try{if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(msg);return showToast('Pesan berhasil disalin.');}catch(_){}}area.select();if(!document.execCommand('copy'))throw Error('copy');showToast('Pesan berhasil disalin.');}catch(_){showToast('Salin teks secara manual.','error');}
+    }
+    function srOpenPayment(i){
+      const r=srRow(i);if(!r)return;
+      if(!pinReady)return showToast('PIN backend belum siap.','error');
+      const index=programList().findIndex(d=>d.id===r.id),d=programList()[index];
+      if(!d||!r.periods.every(x=>mpPeriodAvailable(d,x.period)))return showToast('Periode berubah. Muat ulang rekap.','error');
+      openProgramProfile(index);
+      if(mpPayment?.programId!==r.id)return;
+      mpPayment.periods=r.periods.map(x=>x.period);mpPayment.recordMode='cash';mpPayment.confirm=false;renderProgramProfile();queueNavigationArm();
+    }
 
     window.addEventListener('DOMContentLoaded', () => {
       setupAccessibleModals();
